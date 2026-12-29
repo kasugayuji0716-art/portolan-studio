@@ -72,13 +72,23 @@ export function Canvas({
   width,
   height,
   revision,
+  target,
 }: {
   html: string
   width: number
   height?: number
   revision?: number
+  target?: Kind
 }) {
   const box = useRef<HTMLDivElement>(null)
+  const frame = useRef<HTMLIFrameElement>(null)
+  function reveal() {
+    if (!target) return
+    const view = frame.current?.contentWindow
+    const section = frame.current?.contentDocument?.getElementById(target)
+    if (view && section) view.scrollTo(0, target === 'hero' ? 0 : section.offsetTop)
+  }
+  useEffect(reveal, [target, width])
   const [size, setSize] = useState({ width: 0, height: 0 })
   const [url, setUrl] = useState('')
   useEffect(() => {
@@ -101,7 +111,11 @@ export function Canvas({
       style={{ maxWidth: width, height: height ? height * scale : undefined }}
     >
       {scale > 0 && url && (
+        // Reuse would add a revoked blob URL to browser history on each keystroke.
         <iframe
+          key={url}
+          ref={frame}
+          onLoad={reveal}
           title="制作ページのプレビュー"
           sandbox="allow-same-origin"
           src={url}
@@ -132,8 +146,9 @@ export function About() {
         公開デモは入力語や記載順に応じて部品を選ぶルール方式です。入力は端末内だけで処理し、ページを再読み込みするとリセットされます。日程、料金などの補完値は架空です。予約ボタンは案内を開くだけです。
       </p>
       <p>
-        実際の LLM 生成は、手元で Node API と Ollama
-        を起動したときだけ選べます。モデルの応答も同じ形式で検査します。
+        「AI生成例」では、Mac
+        の端末内モデルで生成した記録とルールの案を比較できます。公開画面での再生成はルール方式です。ローカル開発版では、Node
+        API 経由で Apple Foundation Models または Ollama を使えます。
       </p>
       <div className="links">
         <a href="./architecture.html" target="_blank" rel="noreferrer">
@@ -148,11 +163,11 @@ export function About() {
     </div>
   )
 }
-export function Back({ onClick }: { onClick: () => void }) {
+export function Back({ onClick, modified }: { onClick: () => void; modified?: boolean }) {
   return (
     <button className="link" onClick={onClick}>
       <ChevronLeft />
-      構成に戻る
+      {modified ? '変更を取り消して戻る' : '構成に戻る'}
     </button>
   )
 }

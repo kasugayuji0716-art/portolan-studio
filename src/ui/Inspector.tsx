@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   ArrowDown,
   ArrowUp,
@@ -14,7 +13,6 @@ import {
 } from 'lucide-react'
 import { themes, type Block } from '../core/model'
 import { explain } from '../core/planner'
-import { planSchema } from '../core/schema'
 import { library, samples, scenery } from '../core/catalog'
 import { artwork } from '../core/render'
 import { Back, PartIcon } from './parts'
@@ -22,23 +20,19 @@ import type { Studio } from './useStudio'
 function Editor({ s, index }: { s: Studio; index: number }) {
   const { job } = s
   const plan = job.plan
-  const [block, set] = useState<Block>(plan.blocks[index])
-  const [action, rename] = useState(plan.action)
+  const { block, action } = s.editor!
+  const set = (block: Block) => s.setEditor({ block, action })
+  const rename = (action: string) => s.setEditor({ block, action })
   const kind = block.kind
   const fixed = kind === 'hero' || kind === 'cta'
   const name = library[kind].name
-  const modified = block !== plan.blocks[index] || action !== plan.action
+  const modified = s.modified
   function changeItem(i: number, patch: Partial<Block['items'][number]>) {
     set({ ...block, items: block.items.map((item, j) => (i === j ? { ...item, ...patch } : item)) })
   }
-  const next = planSchema.safeParse({
-    ...plan,
-    action,
-    blocks: plan.blocks.map((b) => (b.kind === kind ? block : b)),
-  })
   return (
     <div className="editform">
-      <Back onClick={() => s.setEdit(undefined)} />
+      <Back modified={modified} onClick={() => s.setEdit(undefined)} />
       <h2>
         <PartIcon kind={kind} />
         {name}を編集
@@ -128,6 +122,7 @@ function Editor({ s, index }: { s: Studio; index: number }) {
           </button>
           <button
             className="icon danger"
+            disabled={modified}
             aria-label="ページから外す"
             title="ページから外す"
             onClick={() =>
@@ -141,12 +136,8 @@ function Editor({ s, index }: { s: Studio; index: number }) {
           </button>
         </div>
       )}
-      {!next.success && <small>見出し、ボタン、各項目は空欄にできません。</small>}
-      <button
-        className="primary full"
-        disabled={!next.success || s.locked}
-        onClick={() => next.success && s.update(next.data, name + 'を更新しました')}
-      >
+      {!s.editedPlan && <small>見出し、ボタン、各項目は空欄にできません。</small>}
+      <button className="primary full" disabled={!s.editedPlan || s.busy} onClick={s.applyEdit}>
         <Check />
         変更を反映
       </button>
@@ -158,7 +149,7 @@ export function Inspector({ s, about, parts }: { s: Studio; about: () => void; p
   const { job, draft, edit } = s
   const active = job.plan.blocks.findIndex((b) => b.kind === edit)
   return (
-    <aside className="inspector" aria-label="ページ編集">
+    <aside id="inspector" key={edit ?? 'outline'} className="inspector" aria-label="ページ編集">
       <button
         className="icon close mobile"
         aria-label="編集パネルを閉じる"
@@ -182,9 +173,18 @@ export function Inspector({ s, about, parts }: { s: Studio; about: () => void; p
                   aria-label="生成方式"
                   disabled={s.busy}
                   value={s.mode}
-                  onChange={(e) => s.changeMode(e.target.value === 'ollama' ? 'ollama' : 'demo')}
+                  onChange={(e) =>
+                    s.changeMode(
+                      e.target.value === 'ollama'
+                        ? 'ollama'
+                        : e.target.value === 'apple'
+                          ? 'apple'
+                          : 'demo',
+                    )
+                  }
                 >
                   <option value="demo">デモ</option>
+                  <option value="apple">Mac 内 AI</option>
                   <option value="ollama">Ollama</option>
                 </select>
               ) : (
@@ -243,8 +243,19 @@ export function Inspector({ s, about, parts }: { s: Studio; about: () => void; p
             </div>
             <button className="primary full" disabled={s.busy} onClick={s.generate}>
               <Sparkles />
-              {s.generating ? '生成中…' : s.error ? '生成を再試行' : '構成を生成'}
+              {s.generating
+                ? '生成中…'
+                : s.error
+                  ? '生成を再試行'
+                  : job.source === 'recorded' && s.mode === 'demo'
+                    ? 'デモで再生成'
+                    : '構成を生成'}
             </button>
+            {s.generating && (
+              <button className="link cancel" onClick={s.cancel}>
+                生成をキャンセル
+              </button>
+            )}
             {s.error && (
               <p className="error" role="alert">
                 {s.error}
@@ -259,7 +270,13 @@ export function Inspector({ s, about, parts }: { s: Studio; about: () => void; p
               </div>
             ) : (
               <p className="hint">
-                {s.mode === 'demo' ? 'ルールベースのデモ・外部送信なし' : 'ローカル LLM ・ Ollama 使用'}
+                {s.mode === 'demo'
+                  ? job.source === 'recorded'
+                    ? '表示中は保存済みの AI 案です'
+                    : 'ルールベースのデモ・外部送信なし'
+                  : s.mode === 'apple'
+                    ? '端末内 LLM ・ Apple Foundation Models'
+                    : 'ローカル LLM ・ Ollama 使用'}
               </p>
             )}
           </div>

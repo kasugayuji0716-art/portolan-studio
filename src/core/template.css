@@ -150,12 +150,16 @@ h2 {
   white-space: pre-line;
   letter-spacing: 0.06em;
   text-wrap: balance;
+  word-break: auto-phrase;
 }
 h1 {
   font-size: clamp(38px, 4.85vw, 68px);
   line-height: 1.36;
   margin: 19px 0 21px;
   letter-spacing: 0.03em;
+}
+h1.compact {
+  font-size: min(3.9vw, 64px);
 }
 h2 {
   font-size: 34px;
@@ -311,6 +315,9 @@ footer {
     font-size: clamp(28px, 9vw, 45px);
     margin: 12px 0 14px;
     line-height: 1.38;
+  }
+  h1.compact {
+    font-size: min(8vw, 45px);
   }
   #hero p {
     font-size: 14px;

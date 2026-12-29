@@ -1,8 +1,20 @@
 import type { Brief, Plan } from './model'
 import { briefSchema, planSchema } from './schema'
 import { compose } from './planner'
+import type { Recording } from './proposal'
+import { library } from './catalog'
 
-export type Source = 'demo' | 'ollama'
+export type Generator = 'demo' | 'ollama' | 'apple'
+export type Source = Generator | 'recorded'
+export const sourceLabels: Record<Source, string> = {
+  demo: 'ルールベースのデモ',
+  ollama: 'Ollama',
+  apple: 'Mac で生成した AI 案',
+  recorded: '保存済みの AI 案',
+}
+export function generatorFor(source: Source): Generator {
+  return source === 'recorded' ? 'demo' : source
+}
 export const widths = { desktop: 1200, mobile: 390 } as const
 export type Device = keyof typeof widths
 export const devices: Device[] = ['desktop', 'mobile']
@@ -12,10 +24,13 @@ export interface Report {
   issues: string[]
   minTarget: number
   duration: number
+  button?: { left: number; width: number; right: number }
+  expanded?: number
 }
 export interface Version {
   brief: Brief
   source: Source
+  recording?: Recording
   plan: Plan
   revision: number
   fault: boolean
@@ -52,6 +67,40 @@ export function revise(job: Job, change: Partial<Omit<Version, 'revision'>>): Jo
     running: false,
   }
 }
+// Only the editable input is copied. A restored snapshot is a new revision.
+export function restore(job: Job, previous: Version): Job {
+  const { brief, plan, source, fault, recording } = previous
+  return revise(job, { brief, plan, source, fault, recording })
+}
+
+export function differences(before: Version, after: Version): string[] {
+  const changes: string[] = []
+  const a = before.plan,
+    b = after.plan
+  if (a.name !== b.name) changes.push('サイト名')
+  if (before.brief.request !== after.brief.request) changes.push('制作依頼')
+  if (before.source !== after.source) changes.push('生成方法')
+  if (a.theme !== b.theme) changes.push('テーマ')
+  if (a.action !== b.action) changes.push('ボタン文言')
+  if (before.fault !== after.fault) changes.push('スマホのボタン幅')
+  const prior = new Map(a.blocks.map((part) => [part.kind, part]))
+  const next = new Set(b.blocks.map((part) => part.kind))
+  for (const part of a.blocks) {
+    if (!next.has(part.kind)) changes.push(library[part.kind].name + 'を削除')
+  }
+  for (const part of b.blocks) {
+    const old = prior.get(part.kind)
+    if (!old) changes.push(library[part.kind].name + 'を追加')
+    else if (JSON.stringify(old) !== JSON.stringify(part))
+      changes.push(library[part.kind].name + 'の内容')
+  }
+  if (
+    [...prior.keys()].filter((k) => next.has(k)).join() !== [...next].filter((k) => prior.has(k)).join()
+  )
+    changes.push('部品の順序')
+  return changes
+}
+
 export function begin(job: Job): Job {
   return {
     ...job,

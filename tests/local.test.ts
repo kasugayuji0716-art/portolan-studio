@@ -1,6 +1,8 @@
 import { request } from 'node:http'
 import { once } from 'node:events'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
+import records from '../src/core/recordings.json'
+import { recordingSchema } from '../src/core/proposal'
 import { createPlanServer } from '../server/local'
 import { briefSchema, planSchema } from '../src/core/schema'
 
@@ -55,7 +57,8 @@ describe('共有スキーマ', () => {
 // Only the local HTTP boundary is real. No test needs a model or contacts Ollama.
 async function setup(model = 'qwen3:4b', timeoutMs = 1000) {
   const send = vi.fn<typeof fetch>()
-  const server = createPlanServer({ send, model, timeoutMs })
+  const native = vi.fn<typeof import('../server/apple').runOnDevice>()
+  const server = createPlanServer({ send, model, timeoutMs, native })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   onTestFinished(() => {
@@ -64,14 +67,14 @@ async function setup(model = 'qwen3:4b', timeoutMs = 1000) {
   const address = server.address()
   if (!address || typeof address === 'string') throw new Error('No local test address')
   const port = address.port
-  const post = (body = JSON.stringify(brief), headers = {}) =>
+  const post = (body = JSON.stringify(brief), headers = {}, path = '/api/plan') =>
     new Promise<{ status: number; data: unknown }>((resolve, reject) => {
       const req = request(
         {
           hostname: '127.0.0.1',
           port,
           method: 'POST',
-          path: '/api/plan',
+          path,
           headers: {
             host: 'localhost:5176',
             origin: 'http://localhost:5176',
@@ -88,7 +91,12 @@ async function setup(model = 'qwen3:4b', timeoutMs = 1000) {
       req.on('error', reject)
       req.end(body)
     })
-  return { send, post }
+  return {
+    send,
+    post,
+    native,
+    onDevice: () => post(JSON.stringify(records[0].brief), {}, '/api/plan/on-device'),
+  }
 }
 
 describe('POST /api/plan', () => {
@@ -178,5 +186,59 @@ describe('POST /api/plan', () => {
         }),
     )
     expect((await fixture.post()).status).toBe(504)
+  })
+})
+
+describe('POST /api/plan/on-device', () => {
+  it('実行先をリクエストで変更させず、端末内モデルの検証済み記録を返す', async () => {
+    const f = await setup()
+    f.native.mockResolvedValue(records[0].proposal)
+    const res = await f.onDevice()
+    expect(res.status).toBe(200)
+    const log = recordingSchema.parse(res.data)
+    expect(log.brief).toEqual(records[0].brief)
+    expect(log.proposal).toEqual(records[0].proposal)
+    expect(f.send).not.toHaveBeenCalled()
+    expect((await f.post(undefined, {}, '/api/plan/other')).status).toBe(404)
+    expect(
+      (await f.post(undefined, { origin: 'http://demo.invalid' }, '/api/plan/on-device')).status,
+    ).toBe(403)
+    expect(f.native).toHaveBeenCalledOnce()
+  })
+  it('未導入、未準備、壊れた生成物に対し別モデルで補完しない', async () => {
+    const f = await setup()
+    f.native
+      .mockRejectedValueOnce({ code: 'ENOENT' })
+      .mockRejectedValueOnce({ code: 69 })
+      .mockResolvedValueOnce({ ...records[0].proposal, action: '不明な命令' })
+      .mockRejectedValueOnce(new SyntaxError('private data'))
+      .mockRejectedValueOnce(new Error('private data'))
+    for (const status of [503, 503, 502, 502, 503]) {
+      const result = await f.onDevice()
+      expect(result.status).toBe(status)
+      expect(JSON.stringify(result)).not.toContain('private data')
+    }
+    expect(f.send).not.toHaveBeenCalled()
+  })
+  it('生成エンジンをまたいで同時実行を制限しタイムアウト後に再開できる', async () => {
+    const f = await setup('test', 150)
+    let signalStarted!: () => void
+    const started = new Promise<void>((resolve) => {
+      signalStarted = resolve
+    })
+    f.native
+      .mockImplementationOnce(
+        (_brief, signal) =>
+          new Promise((_resolve, reject) => {
+            signalStarted()
+            signal.addEventListener('abort', () => reject(signal.reason))
+          }),
+      )
+      .mockResolvedValueOnce(records[0].proposal)
+    const first = f.onDevice()
+    await started
+    expect((await f.post()).status).toBe(429)
+    expect((await first).status).toBe(504)
+    expect((await f.onDevice()).status).toBe(200)
   })
 })

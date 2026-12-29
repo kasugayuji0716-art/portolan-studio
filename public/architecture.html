@@ -196,7 +196,7 @@
       }
       .pair {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 16px;
       }
       .arrow {
@@ -430,10 +430,8 @@
     </header>
     <main>
       <div class="kicker">Portolan Studio　/　Architecture</div>
-      <h1>依頼から、確認したページを書き出すまで</h1>
-      <p>
-        春日裕次の個人開発作品。架空の体験ツアーを題材に、ページ制作と品質確認をひとつの手順にまとめました。
-      </p>
+      <h1>依頼から検証・承認まで</h1>
+      <p>架空のツアーを例に、構成案を作る処理、画面の自動検証、人が判断する箇所を示します。</p>
       <div class="line">
         <div class="toggle" role="group" aria-label="設計図の種類">
           <button id="overview" aria-pressed="true">全体の流れ</button>
@@ -447,14 +445,17 @@
             <div class="node">
               <span class="number">01</span>
               <h3>つくりたいページを伝える</h3>
-              <p>「親子で参加できる灯台ツアー。見どころと料金を載せたい」</p>
+              <p>
+                「親子で参加できる灯台の見学ツアー。見どころ、当日の流れ、参加料金を紹介し、予約につなげたい。」
+              </p>
             </div>
             <div class="arrow"></div>
             <div class="node mid">
               <span class="number">02</span>
               <h3>構成をつくり、人が編集する</h3>
               <p>
-                依頼から必要な部品を選び、見出しや料金、順序を調整します。部品はライブラリからも追加できます。
+                依頼に沿って部品を並べます。既存の AI
+                案からも始められます。人が見出しを直したり、部品を追加したりできます。
               </p>
             </div>
           </div>
@@ -468,13 +469,16 @@
             <div class="pair">
               <div class="sheet">
                 <h3>公開デモ</h3>
-                <p>日本語の語句、順序、数値を読み取る。</p>
-                <code>compose(brief)</code>
+                <p>自由入力は日本語のルールで処理。AI 生成例は保存した4件の JSON から組み立てます。</p>
+                <code>compose(brief)</code><br /><code>assemble(brief, proposal)</code>
               </div>
               <div class="sheet optional">
                 <h3>ローカル限定</h3>
-                <p>Node API 経由で Ollama に生成を依頼。</p>
-                <code>POST /api/plan</code>
+                <p>
+                  Node API から Swift を起動。端末内の Apple Foundation Models
+                  が構造化した提案を返します。
+                </p>
+                <code>POST /api/plan/on-device</code>
               </div>
             </div>
             <div class="join"></div>
@@ -482,7 +486,10 @@
               <span class="number">02</span>
               <h3>Zod で Plan を検査</h3>
               <code>Plan { name, theme, action, blocks[] }</code>
-              <p>7種類の型付き部品と固定 CSS で HTML を構築。編集ごとに版番号を進めます。</p>
+              <p>
+                依頼で指定された項目を優先し、部品の種類・順序・重複・文字数を検査。7種類の部品と共通 CSS
+                で HTML を組み立てます。
+              </p>
             </div>
           </div>
           <div class="fork"></div>
@@ -502,9 +509,12 @@
           <div class="node">
             <span class="number">03</span>
             <h3 id="decision">同じ版で両方合格</h3>
-            <p class="plain">画面のはみ出し、ボタンの重なりや高さ、移動先を検査します。</p>
+            <p class="plain">
+              初期表示と質問欄などを開いた状態で、はみ出し、ボタンの重なりや高さ、リンク先を検査します。
+            </p>
             <p class="tech">
-              別々の iframe で DOM を計測。版番号、試行番号、画面幅の一致する結果だけを採用します。
+              2つの iframe で初期状態と全 details 展開後の DOM
+              を計測。版番号、試行番号、画面幅の一致する結果だけを採用します。
             </p>
           </div>
           <div class="arrow"></div>
@@ -520,7 +530,7 @@
         <div class="note">
           <span class="kicker">Try a case</span>
           <h2>スマホだけ崩れたら？</h2>
-          <p>判定例を切り替えて、後の作業にどう影響するかを確認できます。</p>
+          <p>灯台ツアーの検証例です。条件を切り替えると、図に判定と次の操作が反映されます。</p>
           <div class="choices" role="group" aria-label="判定例">
             <button id="ok" aria-pressed="true">両方が合格</button>
             <button id="bad" aria-pressed="false">スマホで失敗</button>
@@ -528,22 +538,24 @@
           <div id="outcome" aria-live="polite">
             <h3 id="result">承認できる状態になります</h3>
             <p id="reason">
-              最後に人が日時や価格を確認します。承認後に1文字でも編集を反映すると、古い検証結果と承認は無効になります。
+              依頼と掲載予定の金額などに違いがあれば両方を表示し、人が確認します。承認後に編集を反映すると検証結果と承認は無効になります。
             </p>
           </div>
           <a href="./#console">コンソールで不具合を再現 ↗</a>
           <hr />
           <div class="plain">
-            <h3>何を自動化したか</h3>
+            <h3>AI の提案をどう使う？</h3>
             <p>
-              依頼文から部品を選ぶ作業と、PC・スマホの確認を自動化しました。料金や内容が適切かは、人が判断します。公開版はルールで構成を作ります。
+              灯台の例では、見出しに AI
+              の「親子で楽しむ灯台の旅」を採用。ボタンは「参加を申し込む」という提案を、予約が目的の依頼に合わせて「ツアーを予約」に変えます。
             </p>
           </div>
           <div class="tech">
-            <h3>2つの生成経路は選択式</h3>
+            <h3>モデルに任せる範囲</h3>
             <p>
-              公開ビルドに推論 API はありません。ローカルでは同じ形式に従う LLM
-              を選択可能です。形式違反、タイムアウト、接続失敗は明示し、結果を置き換えません。
+              Swift の <code>@Generable</code> で文案と部品候補を受け取ります。日時・料金・集合場所は
+              TypeScript
+              で依頼から抽出し、未指定なら架空の例を補います。形式違反、時間切れ、接続失敗では元の案を残します。
             </p>
             <a
               href="https://github.com/kasugayuji0716-art/portolan-studio/tree/main/src/core"
@@ -551,6 +563,20 @@
               >src/core の処理を読む ↗</a
             >
           </div>
+          <a href="./#compare">AI の提案と採用結果を比較 ↗</a>
+          <hr />
+          <h3>どこで動く？</h3>
+          <p>
+            公開デモの自由入力はブラウザ内のルールで処理します。AI の生成例は Mac
+            で取得した記録です。このサイトから推論 API は呼びません。
+          </p>
+          <p class="tech">
+            ローカルでは別の実装として <code>POST /api/plan</code> から Ollama に Plan
+            を直接要求できます。こちらは模擬応答での検証です。
+          </p>
+          <a href="https://github.com/kasugayuji0716-art/portolan-studio#local-ai"
+            >端末内 AI の再現手順 ↗</a
+          >
         </div>
       </div>
       <section class="details">
@@ -572,7 +598,7 @@
           <div>
             <h3>どこからやり直すかを示す</h3>
             <p>
-              実行ログに版、試行、問題の幅を残します。同じ条件での再試行と、修正して新版を測る操作を分けました。
+              同じ版での再試行と、修正後の再検証を分けました。直近12版からの復元も新版を作り、過去の承認は引き継ぎません。
             </p>
           </div>
         </div>
@@ -580,14 +606,17 @@
       <section class="read">
         <h2>テストと制約</h2>
         <p>
-          Vitest で構成選定、ローカル API の模擬応答、遅れて届く結果の破棄を検証。Playwright と Chrome
-          で生成からファイルの再表示、失敗と復帰をテストします。
+          Vitest で入力の解釈、API の異常系、遅れて届く結果の破棄を検証。Playwright と Chrome で PC
+          とスマホ幅の主要操作を確認します。Mac では
+          <code>npm run e2e:apple</code> で実モデルから保存した HTML の再表示までを試せます。
         </p>
         <p>
-          測るのは指定した2幅の初期表示です。全機種の見栄えや記述の正確さは保証しません。再読み込みで制作状態はリセットされます。予約・決済・外部送信は行いません。
+          スマホの確認は Chrome
+          の端末エミュレーションです。2幅の測定で全機種の見栄えや文章の正確さは保証できません。制作中の内容は再読み込みで消えます。予約・決済は行いません。
         </p>
         <div class="links">
           <a href="./screens/builder.png">PC画面</a><a href="./screens/builder-mobile.png">スマホ画面</a
+          ><a href="./screens/compare.png">AI 生成例</a><a href="./screens/review-mobile.png">承認画面</a
           ><a href="./screens/library.png">部品一覧</a><a href="./screens/console.png">失敗時の画面</a
           ><a href="https://github.com/kasugayuji0716-art/portolan-studio#readme">コードと再現手順 ↗</a>
         </div>
@@ -604,6 +633,10 @@
             el(first).setAttribute('aria-pressed', String(!on))
             el(second).setAttribute('aria-pressed', String(on))
             callback(on)
+            const mode = document.body.classList.contains('technical') ? 'data' : 'overview'
+            const example = document.body.classList.contains('problem') ? '-error' : ''
+            if (location.protocol === 'https:' || location.protocol === 'http:')
+              history.replaceState(null, '', '#' + mode + example)
           }
       }
       switchPair('overview', 'technical', (on) => document.body.classList.toggle('technical', on))
@@ -615,8 +648,16 @@
         el('result').textContent = on ? 'PC が合格でも承認を止めます' : '承認できる状態になります'
         el('reason').textContent = on
           ? '例では左余白が約27 px、ボタンの幅が430 px。合計457 px で画面から67 px はみ出します。固定幅を外すと、新しい版で両方を測り直せます。'
-          : '最後に人が日時や価格を確認します。承認後に1文字でも編集を反映すると、古い検証結果と承認は無効になります。'
+          : '依頼と掲載予定の金額などに違いがあれば両方を表示し、人が確認します。承認後に編集を反映すると検証結果と承認は無効になります。'
       })
+      function readView() {
+        const requested = location.hash
+        if (!/^#(data|overview)(-error)?$/.test(requested)) return
+        el(requested.startsWith('#data') ? 'technical' : 'overview').click()
+        el(requested.endsWith('-error') ? 'bad' : 'ok').click()
+      }
+      readView()
+      window.addEventListener('hashchange', readView)
     </script>
   </body>
 </html>

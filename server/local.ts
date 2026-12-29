@@ -1,6 +1,7 @@
 import { createServer, type IncomingMessage } from 'node:http'
 import { pathToFileURL } from 'node:url'
 import { z } from 'zod'
+import { runOnDevice, recordProposal } from './apple'
 import type { Brief } from '../src/core/model'
 import { briefSchema, planSchema } from '../src/core/schema'
 
@@ -26,7 +27,8 @@ async function readBrief(request: IncomingMessage) {
   if (!host || !allowedHosts.has(host) || origin !== `http://${host}`) {
     throw new ApiError(403, 'ローカル開発画面からのみ利用できます。')
   }
-  if (request.url !== '/api/plan') throw new ApiError(404, 'パスが不正です。')
+  if (request.url !== '/api/plan' && request.url !== '/api/plan/on-device')
+    throw new ApiError(404, 'パスが不正です。')
   if (request.method !== 'POST') throw new ApiError(405, 'POST を使用してください。')
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers['content-type'] ?? '')) {
     throw new ApiError(415, 'JSON 形式で送信してください。')
@@ -103,8 +105,36 @@ async function generate(brief: Brief, model: string, send: typeof fetch, signal:
   }
 }
 
+async function onDevice(brief: Brief, run: typeof runOnDevice, signal: AbortSignal) {
+  try {
+    return await recordProposal(brief, signal, run)
+  } catch (error) {
+    if (signal.aborted)
+      throw new ApiError(504, '生成が時間切れになりました。依頼を短くして再試行してください。')
+    const code = (error as NodeJS.ErrnoException)?.code
+    if (code === 'ENOENT')
+      throw new ApiError(
+        503,
+        '端末内モデル用のプログラムがありません。npm run build:apple を実行してください。',
+      )
+    if (String(code) === '69')
+      throw new ApiError(503, 'このMacの端末内モデルまたは日本語の準備ができていません。')
+    if (
+      error instanceof z.ZodError ||
+      error instanceof SyntaxError ||
+      code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER'
+    )
+      throw new ApiError(
+        502,
+        'モデル出力が指定の形式や長さを満たしません。文面を変えて再試行してください。',
+      )
+    throw new ApiError(503, '端末内の生成に失敗しました。モデルの利用状況と依頼内容を確認してください。')
+  }
+}
+
 export function createPlanServer({
   send = fetch,
+  native = runOnDevice,
   model = process.env.OLLAMA_MODEL ?? 'qwen3:4b',
   timeoutMs = 60_000,
 } = {}) {
@@ -120,7 +150,11 @@ export function createPlanServer({
       const signal = AbortSignal.any([client.signal, AbortSignal.timeout(timeoutMs)])
       busy = true
       try {
-        response.end(JSON.stringify(await generate(brief, model, send, signal)))
+        const result =
+          request.url === '/api/plan/on-device'
+            ? await onDevice(brief, native, signal)
+            : await generate(brief, model, send, signal)
+        response.end(JSON.stringify(result))
       } finally {
         busy = false
       }

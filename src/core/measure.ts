@@ -1,7 +1,7 @@
 import { widths, type Device, type Report } from './workflow'
 
 /** Read the browser's layout in CSS pixels, independent of the editor's zoom level. */
-function inspect(doc: Document, width: number) {
+function readLayout(doc: Document, width: number) {
   const issues: string[] = []
   const root = doc.documentElement
   if (root.clientWidth !== width || !doc.querySelector('h1'))
@@ -33,6 +33,32 @@ function inspect(doc: Document, width: number) {
   })
   if (!controls.length) throw new Error('検証するボタンが見つかりません。')
   return { width, contentWidth, minTarget: Math.floor(minTarget), issues }
+}
+
+export function inspect(doc: Document, width: number): Omit<Report, 'duration'> {
+  const initial = readLayout(doc, width)
+  const target = doc.querySelector('#hero .action')?.getBoundingClientRect()
+  const button = target
+    ? { left: Math.round(target.left), width: Math.round(target.width), right: Math.round(target.right) }
+    : undefined
+  // This document is isolated and removed after inspection. Opening the native
+  // controls catches overflow in content that does not participate in initial layout.
+  const toggles = doc.querySelectorAll('details')
+  for (const detail of toggles) detail.open = true
+  const expanded = readLayout(doc, width)
+  return {
+    width,
+    button,
+    expanded: toggles.length,
+    minTarget: Math.min(initial.minTarget, expanded.minTarget),
+    contentWidth: Math.max(initial.contentWidth, expanded.contentWidth),
+    issues: [
+      ...initial.issues,
+      ...expanded.issues
+        .filter((issue) => !initial.issues.includes(issue))
+        .map((issue) => '展開後 ・ ' + issue),
+    ],
+  }
 }
 
 export function measure(html: string, device: Device): Promise<Report> {

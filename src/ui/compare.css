@@ -1,0 +1,334 @@
+.page.comparison {
+  padding-top: 28px;
+}
+.comparison .pagehead {
+  margin-bottom: 19px;
+}
+.case-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+.case-choices button {
+  padding: 9px 13px 9px 10px;
+  gap: 12px;
+  text-align: left;
+  justify-content: start;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  min-width: 0;
+}
+.case-choices button[aria-pressed='true'] {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+  background: #f6fffb;
+}
+.case-choices img {
+  width: 68px;
+  height: 47px;
+  object-fit: cover;
+  object-position: 80% 45%;
+  border-radius: 7px;
+}
+.case-choices small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 11px;
+}
+.case-choices svg {
+  margin-left: auto;
+  background: var(--green);
+  border-radius: 50%;
+  color: white;
+  padding: 3px;
+  stroke-width: 3px;
+}
+.comparison .compare-request {
+  margin: 15px 0;
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  padding: 14px 18px;
+}
+.compare-request > svg {
+  color: var(--green);
+  margin-top: 2px;
+}
+.compare-request > span {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.compare-request > span svg {
+  width: 15px;
+}
+.comparison .compare-request h2 {
+  font-size: 13px;
+}
+.comparison .compare-request p {
+  color: var(--ink);
+  margin: 3px 0 0;
+  font-size: 14px;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.comparison .compare-output {
+  padding: 14px 17px 18px;
+}
+.toggle {
+  display: flex;
+  gap: 2px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 3px;
+  border-radius: 9px;
+}
+.toggle button {
+  font-size: 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  gap: 6px;
+  padding: 6px 11px;
+}
+.toggle svg {
+  width: 15px;
+  height: 15px;
+}
+.toggle button[aria-pressed='true'] {
+  background: white;
+  color: var(--green);
+  box-shadow: 0 1px 3px #19373524;
+}
+.comparison .example-canvas {
+  height: clamp(265px, calc(100dvh - 526px), 400px);
+  margin: 14px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.comparison .preview-caption {
+  font-size: 12px;
+}
+.example-actions {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: space-between;
+}
+.example-actions span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.decision,
+.copy-diff,
+.recording-data {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.comparison dl {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  font-size: 13px;
+  gap: 8px 5px;
+  line-height: 1.65;
+  margin: 11px 0 0;
+}
+.comparison dt {
+  color: var(--muted);
+}
+.comparison dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.comparison dd:last-child {
+  font-weight: 550;
+}
+.copy-diff dd:last-child {
+  font-weight: 400;
+}
+.compare-grid .decision p {
+  font-size: 12px;
+}
+.recording-data summary {
+  color: var(--green);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  list-style: none;
+}
+.recording-data summary::-webkit-details-marker {
+  display: none;
+}
+.recording-data summary svg:last-child {
+  margin-left: auto;
+}
+.recording-data[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.recording-data pre {
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+  max-height: 320px;
+  font-variant-numeric: tabular-nums;
+  overflow: auto;
+  padding: 15px;
+  background: #102e35;
+  color: #e2f9f4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 9px;
+  margin: 10px 0 0;
+}
+.comparison .compare-note {
+  font-size: 12px;
+  margin: 17px 0 0;
+}
+@media (max-width: 1050px) {
+  .case-choices img {
+    width: 45px;
+    height: 43px;
+  }
+  .case-choices button {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .compare-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .case-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .comparison .example-canvas {
+    height: 50vw;
+  }
+  .case-choices button {
+    padding: 8px;
+  }
+}
+@media (max-width: 580px) {
+  .case-choices {
+    gap: 9px;
+  }
+  .case-choices button {
+    font-size: 12px;
+    gap: 6px;
+    position: relative;
+  }
+  .case-choices small {
+    font-size: 10px;
+  }
+  .case-choices img {
+    width: 35px;
+    height: 35px;
+  }
+  .case-choices svg {
+    width: 14px;
+    height: 14px;
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    padding: 2px;
+  }
+  .page.comparison {
+    padding-top: 19px;
+  }
+  .comparison .compare-request {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    padding: 12px 15px;
+  }
+  .compare-request > svg {
+    display: none;
+  }
+  .compare-request > div {
+    display: contents;
+  }
+  .comparison .compare-request p {
+    grid-column: 1/-1;
+    grid-row: 2;
+    font-size: 13px;
+  }
+  .compare-request > span {
+    font-size: 11px;
+  }
+  .comparison .example-canvas {
+    height: 58vw;
+  }
+  .toggle button {
+    font-size: 11px;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .compare-output h2 {
+    font-size: 14px;
+  }
+  .example-actions {
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .example-actions button {
+    flex: auto;
+  }
+  .example-actions span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .toggle svg {
+    display: none;
+  }
+  .case-choices img {
+    width: 27px;
+  }
+  .case-choices button {
+    font-size: 11px;
+  }
+  .compare-output h2 {
+    font-size: 13px;
+  }
+}
+@media (min-width: 901px) and (max-height: 840px) {
+  .page.comparison {
+    padding-top: 20px;
+  }
+  .comparison .pagehead {
+    margin-bottom: 14px;
+  }
+  .comparison .pagehead p {
+    margin-top: 3px;
+  }
+  .comparison .compare-request {
+    padding: 11px 16px;
+    margin: 11px 0;
+  }
+  .comparison .example-canvas {
+    height: clamp(252px, calc(100dvh - 494px), 360px);
+  }
+  .comparison .example-actions {
+    margin-top: 12px;
+  }
+}

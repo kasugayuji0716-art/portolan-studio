@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import {
   Activity,
   ArrowUpRight,
+  Bot,
   Box,
   ChevronRight,
   CircleHelp,
@@ -17,12 +18,22 @@ import { devices, passed, widths, type Device } from './core/workflow'
 import { useStudio } from './ui/useStudio'
 import { About, Canvas, Dialog } from './ui/parts'
 import { Inspector } from './ui/Inspector'
+import { HistoryButton, VersionPicker } from './ui/History'
+import { Compare } from './ui/Compare'
 import { Library } from './ui/Library'
 import { ConsolePage, CtaIcon, Review, ScreenIcon, deviceTitle, nextText } from './ui/Review'
 import './ui/app.css'
 
+const narrowScreen = window.matchMedia('(max-width:800px)')
+function watchWidth(callback: () => void) {
+  narrowScreen.addEventListener('change', callback)
+  return () => narrowScreen.removeEventListener('change', callback)
+}
+const sources = { demo: 'デモ', recorded: '保存済み AI', apple: 'Mac 内 AI', ollama: 'Ollama' }
+
 const pages = [
   { key: 'builder', title: 'ビルダー', Icon: PanelsTopLeft },
+  { key: 'compare', title: 'AI生成例', Icon: Bot },
   { key: 'library', title: 'ライブラリ', Icon: Box },
   { key: 'console', title: 'コンソール', Icon: Activity },
 ] as const
@@ -34,11 +45,19 @@ export default function App() {
   const s = useStudio()
   const { job } = s
   const [page, setPage] = useState<Page>(current)
-  const [device, view] = useState<Device>(() =>
-    matchMedia('(max-width:800px)').matches ? 'mobile' : 'desktop',
-  )
+  const narrow = useSyncExternalStore(watchWidth, () => narrowScreen.matches)
+  const [device, view] = useState<Device>(narrow ? 'mobile' : 'desktop')
+  const drawerOpen = page === 'builder' && s.drawer && narrow
+  useEffect(() => {
+    if (!drawerOpen) return
+    document.querySelector<HTMLButtonElement>('#inspector .close')?.focus({ preventScroll: true })
+    return () =>
+      document
+        .querySelector<HTMLButtonElement>('[aria-controls="inspector"]')
+        ?.focus({ preventScroll: true })
+  }, [drawerOpen])
   const [focus, expand] = useState(false)
-  const [dialog, show] = useState<'about' | 'review' | 'rename' | null>(null)
+  const [dialog, show] = useState<'about' | 'review' | 'rename' | 'history' | null>(null)
   const [name, rename] = useState('')
   const close = () => show(null)
   function go(key: Page) {
@@ -54,7 +73,6 @@ export default function App() {
       expand(false)
       close()
       if (current() !== 'builder') {
-        s.setEdit(undefined)
         s.setDrawer(false)
       }
     }
@@ -76,15 +94,16 @@ export default function App() {
     return () => clearTimeout(timer)
   }, [s.notice, s.setNotice])
   const review = () => {
-    if (s.edit) {
+    if (s.modified) {
       s.setDrawer(true)
       s.setNotice('変更を反映するか、構成に戻ってください')
       return
     }
+    s.setEdit(undefined)
     show('review')
   }
   function changePage(key: Page) {
-    s.setEdit(undefined)
+    if (!s.modified) s.setEdit(undefined)
     go(key)
   }
   function builder() {
@@ -92,7 +111,7 @@ export default function App() {
     s.setDrawer(true)
   }
   function next() {
-    if (s.edit) {
+    if (s.modified) {
       review()
       return
     }
@@ -146,7 +165,7 @@ export default function App() {
         <main className={'workspace' + (s.drawer ? ' open' : '')}>
           <div className="curtain" onClick={() => s.setDrawer(false)} />
           <Inspector s={s} parts={() => changePage('library')} about={() => show('about')} />
-          <div className="workbench">
+          <div className="workbench" inert={drawerOpen}>
             <div className="toolbar">
               <div className="identity">
                 <button
@@ -161,6 +180,9 @@ export default function App() {
                   <Pencil />
                 </button>
                 <span className="tag">{state}</span>
+                <small className="origin-text">
+                  {sources[job.source]} · v{job.revision}
+                </small>
               </div>
               <div className="devices">
                 {devices.map((d) => (
@@ -177,6 +199,7 @@ export default function App() {
                 ))}
               </div>
               <div className="tools">
+                {s.history.length > 0 && <HistoryButton s={s} compact onClick={() => show('history')} />}
                 <button
                   className="icon"
                   aria-label={focus ? '通常表示に戻す' : 'プレビューを拡大'}
@@ -192,10 +215,25 @@ export default function App() {
               </div>
             </div>
             <div className={'surface ' + device}>
-              <Canvas html={s.html} width={widths[device]} revision={job.revision} />
+              <Canvas
+                html={s.preview}
+                width={widths[device]}
+                revision={job.revision}
+                target={s.target}
+              />
+              {s.modified && (
+                <span className="draft-note">
+                  {s.editedPlan ? '編集中 ・ 未反映' : '入力を確認してください'}
+                </span>
+              )}
             </div>
             <div className="workflow">
-              <button className="secondary mobile" onClick={() => s.setDrawer(true)}>
+              <button
+                className="secondary mobile"
+                aria-controls="inspector"
+                aria-expanded={drawerOpen}
+                onClick={() => s.setDrawer(true)}
+              >
                 <SlidersHorizontal />
                 依頼・編集
               </button>
@@ -229,13 +267,22 @@ export default function App() {
         </main>
       ) : (
         <main className="scroll" key={page}>
-          {page === 'library' ? (
+          {page === 'compare' ? (
+            <Compare
+              s={s}
+              builder={() => {
+                go('builder')
+                if (s.pending) s.setDrawer(true)
+              }}
+            />
+          ) : page === 'library' ? (
             <Library s={s} builder={builder} />
           ) : (
-            <ConsolePage s={s} review={review} builder={builder} />
+            <ConsolePage s={s} review={review} builder={builder} history={() => show('history')} />
           )}
         </main>
       )}
+      {dialog === 'history' && <VersionPicker s={s} close={close} applied={() => go('builder')} />}
       {dialog === 'about' && (
         <Dialog title="Portolan Studio の使い方" close={close}>
           <About />

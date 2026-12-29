@@ -42,9 +42,11 @@ const action = (plan: Plan) => `<a class="action" href="#cta">${escape(plan.acti
 function renderBlock(block: Block, plan: Plan) {
   const { kind, items } = block
   const heading = escape(block.title)
+  const titleLength = Array.from(block.title).length
+  const oneLine = titleLength >= 9 && titleLength <= 10 && !block.title.includes('\n')
   const description = block.body ? `<p>${escape(block.body)}</p>` : ''
   if (kind === 'hero')
-    return `<section id="hero"><div><small>${scenery[plan.theme].caption}</small><h1>${heading}</h1>${description}${action(plan)}</div></section>`
+    return `<section id="hero"><div><small>${scenery[plan.theme].caption}</small><h1${oneLine ? ' class="compact"' : ''}>${heading}</h1>${description}${action(plan)}</div></section>`
   const content = items
     .map(({ label, text }, i) => {
       const name = escape(label),

@@ -1,4 +1,6 @@
-import { questionsFor } from '../core/questions'
+import { HistoryButton } from './History'
+import { RecordingData } from './Compare'
+import { reviewFor } from '../core/questions'
 import {
   Activity,
   ArrowRight,
@@ -10,13 +12,23 @@ import {
   FileJson,
   FlaskConical,
   Monitor,
+  Pencil,
   RefreshCw,
   ScanLine,
   Smartphone,
   Wrench,
 } from 'lucide-react'
-import { dependencies, devices, passed, steps, widths, type Device, type Phase } from '../core/workflow'
-import { library } from '../core/catalog'
+import {
+  dependencies,
+  devices,
+  passed,
+  steps,
+  widths,
+  sourceLabels,
+  type Device,
+  type Phase,
+  type Report,
+} from '../core/workflow'
 import type { Studio } from './useStudio'
 
 export function ScreenIcon({ device }: { device: Device }) {
@@ -27,6 +39,43 @@ function Badge({ value }: { value: Phase }) {
   const type =
     value === '完了' ? 'done' : value === '要修正' ? 'error' : value === '待機中' ? 'waiting' : 'ready'
   return <span className={'badge ' + type}>{value}</span>
+}
+
+function ButtonMeasure({ result, prior }: { result: Report; prior?: Report }) {
+  const button = result.button
+  if (!button) return null
+  const excess = Math.max(0, button.right - result.width)
+  const previous = Math.max(0, (prior?.button?.right ?? 0) - result.width)
+  if (!excess && !previous) return null
+  const scale = Math.max(result.width, button.right, prior?.button?.right ?? 0)
+  const percent = (n: number) => (100 * n) / scale + '%'
+  return (
+    <div className="bounds" aria-label="スマホのボタン幅の計測">
+      <div className="heading">
+        <b>画面幅 {result.width} px</b>
+        <b className={excess ? 'error' : 'accent'}>
+          {excess ? excess + ' px 超過' : '修正後の超過 0 px'}
+        </b>
+      </div>
+      <div className="meter" aria-hidden="true">
+        <span className="viewport-limit" style={{ width: percent(result.width) }} />
+        <span
+          className="button-range"
+          style={{ left: percent(button.left), width: percent(button.width) }}
+        />
+        {excess > 0 && (
+          <span
+            className="button-excess"
+            style={{ left: percent(result.width), width: percent(excess) }}
+          />
+        )}
+      </div>
+      <small>
+        左端 {button.left} px ・ ボタン幅 {button.width} px ・ 右端 {button.right} px
+      </small>
+      {previous > 0 && !excess && <p>前の版ではボタンの右端が画面を {previous} px 超えていました。</p>}
+    </div>
+  )
 }
 
 export function Result({ s }: { s: Studio }) {
@@ -48,6 +97,12 @@ export function Result({ s }: { s: Studio }) {
                 <p>
                   実測幅 {result.contentWidth} px　最小操作高 {result.minTarget} px　{result.duration} ms
                 </p>
+                {d === 'mobile' && (
+                  <ButtonMeasure
+                    result={result}
+                    prior={s.history[0]?.fault ? s.history[0].reports.mobile : undefined}
+                  />
+                )}
                 {result.issues.length ? (
                   result.issues.map((issue, i) => (
                     <p key={i} className="error">
@@ -55,13 +110,15 @@ export function Result({ s }: { s: Studio }) {
                     </p>
                   ))
                 ) : (
-                  <p className="accent">横はみ出し・操作領域の重なり・高さ・リンク先に問題なし</p>
+                  <p className="accent">初期表示・開閉部品{result.expanded}件を開いた状態ともに合格</p>
                 )}
               </>
             ) : (
               <p>
                 {s.pending
-                  ? '依頼を反映してください。'
+                  ? s.modified
+                    ? '部品の編集を反映してください。'
+                    : '依頼を反映してください。'
                   : s.job.running
                     ? 'ブラウザで計測中…'
                     : 'まだ検証していません。'}
@@ -75,6 +132,7 @@ export function Result({ s }: { s: Studio }) {
 }
 
 export function nextText(s: Studio) {
+  if (s.modified) return '編集中の部品へ'
   if (s.pending) return '依頼を確認'
   if (s.job.running) return '検証中…'
   if (s.downloadable) return '書き出す'
@@ -91,7 +149,7 @@ export function CtaIcon({ s }: { s: Studio }) {
 }
 export function Review({ s, returnToBuilder }: { s: Studio; returnToBuilder: () => void }) {
   const { job } = s
-  const questions = questionsFor(job.brief, job.plan)
+  const { fields, questions } = reviewFor(job.brief, job.plan)
   if (s.pending)
     return (
       <div className="prose">
@@ -105,8 +163,7 @@ export function Review({ s, returnToBuilder }: { s: Studio; returnToBuilder: () 
   return (
     <>
       <p className="muted">
-        {job.plan.name}　v{job.revision} ・{' '}
-        {job.source === 'demo' ? 'ルールベースのデモ' : 'ローカル LLM'} ・ {job.plan.blocks.length} 部品
+        {job.plan.name}　v{job.revision} ・ {sourceLabels[job.source]} ・ {job.plan.blocks.length} 部品
       </p>
       <Result s={s} />
       {job.fault && (
@@ -142,12 +199,30 @@ export function Review({ s, returnToBuilder }: { s: Studio; returnToBuilder: () 
         </div>
       ) : passed(job) ? (
         <div className="prose">
-          <h3>内容の最終確認</h3>
-          <p>
-            構成は{job.plan.blocks.map((b) => library[b.kind].name).join('、')}
-            です。料金や日時などの仮の情報と、ボタン「{job.plan.action}
-            」を確認してください。編集すると再検証が必要です。
-          </p>
+          <div className="final-check">
+            <h3>内容の最終確認</h3>
+            <p>掲載する値を選ぶと、その部品を編集できます。</p>
+            <div className="publish-values">
+              {fields.map(({ kind, label, value, requested }) => (
+                <button
+                  type="button"
+                  key={kind}
+                  aria-label={label + 'を修正'}
+                  onClick={() => {
+                    s.setEdit(kind)
+                    returnToBuilder()
+                  }}
+                >
+                  <span>{label}</span>
+                  <span>
+                    {value}
+                    {requested && <strong>依頼の指定 ・ {requested}</strong>}
+                  </span>
+                  <Pencil aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
           {questions.length > 0 && (
             <div className="toverify">
               <b>依頼文から読み取れなかった情報</b>
@@ -191,10 +266,12 @@ export function Review({ s, returnToBuilder }: { s: Studio; returnToBuilder: () 
 export function ConsolePage({
   s,
   review,
+  history,
   builder,
 }: {
   s: Studio
   review: () => void
+  history: () => void
   builder: () => void
 }) {
   const { job, status } = s
@@ -204,25 +281,27 @@ export function ConsolePage({
         <div>
           <h1>実行コンソール</h1>
           <p>
-            {job.plan.name}　v{job.revision} ・ {job.source === 'demo' ? 'ルールベースのデモ' : 'Ollama'}{' '}
-            ・ 検証 {job.attempt} 回
+            {job.plan.name}　v{job.revision} ・ {sourceLabels[job.source]} ・ 検証 {job.attempt} 回
           </p>
         </div>
-        <button
-          className="primary"
-          disabled={s.busy}
-          onClick={
-            s.pending
-              ? builder
-              : () => {
-                  if (!passed(job)) s.validate(job.fault ? 'fix' : 'test')
-                  else review()
-                }
-          }
-        >
-          <CtaIcon s={s} />
-          {nextText(s)}
-        </button>
+        <div className="console-actions">
+          <HistoryButton s={s} onClick={history} />
+          <button
+            className="primary"
+            disabled={s.busy}
+            onClick={
+              s.pending
+                ? builder
+                : () => {
+                    if (!passed(job)) s.validate(job.fault ? 'fix' : 'test')
+                    else review()
+                  }
+            }
+          >
+            <CtaIcon s={s} />
+            {nextText(s)}
+          </button>
+        </div>
       </div>
       <section className="panel pipeline">
         <h2>
@@ -252,10 +331,12 @@ export function ConsolePage({
           PC
           とスマホを並行して測定します。両方が同じ版で合格すると承認できます。変更時に古い判定と承認を無効にします。
         </p>
+        {job.recording && <RecordingData recording={job.recording} />}
       </section>
       <div className="consolegrid">
         <div>
           <h2>画面ごとの検証結果</h2>
+          <p>横方向のはみ出し、操作部分の重なり、高さ 44 px 未満、リンク先の欠落を調べます。</p>
           <Result s={s} />
           <div className="panel reproduce">
             <h3>

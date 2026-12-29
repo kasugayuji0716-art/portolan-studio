@@ -1,11 +1,26 @@
+import {
+  customAction,
+  content,
+  datePattern,
+  dateOf,
+  meetingOf,
+  pricesIn,
+  timeOf,
+  formatTime,
+} from './facts'
 import type { Block, Brief, Kind, Plan } from './model'
 
-type Section = Exclude<Kind, 'hero' | 'cta'>
+export type Section = Exclude<Kind, 'hero' | 'cta'>
 const sections: Record<Section, RegExp> = {
   highlights: /見どころ|見所|魅力|特徴|こだわり|ポイント|体験内容|おすすめ|ハイライト/g,
-  schedule:
-    /日程|スケジュール|タイムテーブル|流れ|行程|所要時間|開催日|開催時間|\d{1,2}月\d{1,2}日|\d{1,2}(?:時|:\d{2})|(?<!徒歩|バス|\d)\d{1,3}分/g,
-  pricing: /料金|参加費|費用|価格|値段|金額|無料|[\d,]+円/g,
+  schedule: new RegExp(
+    datePattern.source +
+      '|' +
+      /日程|スケジュール|タイムテーブル|流れ|行程|所要時間|開催日|開催時間|\d{1,2}(?:時|:\d{2})|(?<!徒歩|バス|\d)\d{1,3}分/
+        .source,
+    'g',
+  ),
+  pricing: /料金|参加費|入場料|費用|価格|値段|金額|無料|[\d,]+\s*円/g,
   access: /アクセス|行き方|集合(?:場所|地点)?|会場|開催場所|地図|最寄り駅/g,
   faq: /よくある(?:ご)?質問|質問|FAQ|Q&A|持ち物|服装|雨天|キャンセル/gi,
 }
@@ -19,13 +34,6 @@ const reasons: Record<Kind, string> = {
   cta: '内容を読んだ人を次の行動へ導きます。',
 }
 
-const customAction = /(?:CTA|ボタン)(?:の)?(?:文言|テキスト)?(?:は|に|を|:)?\s*「([^」\n]{1,24})」/i
-
-// Button text such as 「空き日程を見る」 should not create a schedule section.
-function content(brief: Brief) {
-  return brief.request.normalize('NFKC').replace(customAction, '').trim()
-}
-
 export function explain(kind: Kind, brief: Brief): string {
   if (kind === 'hero' || kind === 'cta') return reasons[kind]
   const match = content(brief).match(sections[kind])?.[0]
@@ -33,7 +41,7 @@ export function explain(kind: Kind, brief: Brief): string {
 }
 
 // Keep the requested order. Scan backwards so 「料金とFAQは不要」 excludes both.
-function orderOf(request: string): Section[] {
+function orderOf(request: string, candidates?: Section[]): Section[] {
   const mentions = (Object.keys(sections) as Section[])
     .flatMap((kind) =>
       Array.from(request.matchAll(sections[kind]), (m) => ({
@@ -61,7 +69,7 @@ function orderOf(request: string): Section[] {
     const directive = suffix.split(/[。、,\n]/)[0]
     omitGroup =
       (omitGroup && /^(?:と|や|・|および|\/)$/.test(suffix)) ||
-      /不要|なし|無し|いらない|省[いくき略]|除[いくき外]|外[すし]|削除|載せない|入れない|表示しない/.test(
+      /不要|なし|無し|いらない|省[いくき略]|除[いくき外]|外[すし]|削除|載せ(?:ない|ず)|入れ(?:ない|ず)|含め(?:ない|ず)|表示し(?:ない|なく|ません)|掲載し(?:ない|なく|ません)/.test(
         directive,
       )
     if (omitGroup) omitted.add(kind)
@@ -78,7 +86,23 @@ function orderOf(request: string): Section[] {
     return included.sort((a, b) => a.priority - b.priority || a.index - b.index).map((e) => e.kind)
   }
   if (/(?:CTA|ボタン|ヒーロー)(?:だけ|のみ)/i.test(request)) return []
-  return (['highlights', 'schedule', 'pricing'] as const).filter((kind) => !omitted.has(kind))
+  return (candidates ?? (['highlights', 'schedule', 'pricing'] as const)).filter(
+    (kind) => !omitted.has(kind),
+  )
+}
+
+export function requestedSections(brief: Brief, candidates: Section[]) {
+  return orderOf(content(brief), candidates)
+}
+
+export function requestedAction(brief: Brief, proposed: string) {
+  const request = brief.request.normalize('NFKC')
+  if (
+    customAction.test(request) ||
+    /予約|資料請求|資料を請求|問[い]?合[わ]?せ|相談|申[し]?込|応募|購入|販売|登録/.test(request)
+  )
+    return actionFor(request)
+  return proposed
 }
 
 function actionFor(request: string): string {
@@ -191,38 +215,11 @@ function experience(request: string, name: string) {
   }
 }
 
-function formatTime(total: number) {
-  const hours = Math.floor(total / 60) % 24
-  return `${total >= 1440 ? '翌' : ''}${String(hours).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`
-}
-
-function clockMinutes(clock: RegExpMatchArray) {
-  const hour = clock[1] ? (Number(clock[2]) % 12) + (clock[1] === '午後' ? 12 : 0) : Number(clock[2])
-  return 60 * hour + Number(clock[3] ?? clock[5] ?? (clock[4] ? 30 : 0))
-}
-
 function schedule(request: string, event: ReturnType<typeof experience>) {
-  const clockPattern =
-    /(?<!\d)(午前|午後)?([01]?\d|2[0-3])(?:時(?!間)(?:([0-5]?\d)分|(半))?|:([0-5]\d))/g
-  const [clock, end] = request.matchAll(clockPattern)
-  const start = clock ? clockMinutes(clock) : event.start
-  let span = 0
-  if (
-    clock &&
-    end &&
-    /^\s*(?:~|〜|-|から)\s*$/.test(request.slice(clock.index + clock[0].length, end.index))
-  ) {
-    span = (clockMinutes(end) - start + 1440) % 1440
-  } else {
-    const duration = request
-      .replace(clockPattern, ' ')
-      .match(/(\d{1,2})時間(?:([0-5]?\d)分|(半))?|(?<!徒歩|バス|\d)(\d{1,3})分/)
-    if (duration) {
-      span = Number(duration[1] ?? 0) * 60 + Number(duration[2] ?? duration[4] ?? (duration[3] ? 30 : 0))
-    }
-  }
-  const minutes = span >= 5 && span <= 720 ? span : event.minutes
-  const date = request.match(/(?:\d{4}年)?\d{1,2}月\d{1,2}日/)?.[0]
+  const time = timeOf(request)
+  const start = time.start ?? event.start
+  const minutes = time.minutes ?? event.minutes
+  const date = dateOf(request)
   const buffer = Math.min(15, Math.round(minutes / 6))
   return {
     body: `${date ? date + ' ' : ''}${formatTime(start)}〜${formatTime(start + minutes)}（所要${minutes}分）`,
@@ -234,13 +231,10 @@ function schedule(request: string, event: ReturnType<typeof experience>) {
 
 function prices(request: string, fallback: number) {
   const yen = (n: number) => n.toLocaleString('ja-JP') + '円'
-  const amounts = request.matchAll(
-    /(?:(一般|大人|小学生|学生|子ども|こども|子供|親子(?:1組)?|1組|1名)(?:は|:|料金)?\s*)?(無料|\d{1,3}(?:,\d{3})+円|\d{1,8}円)/g,
-  )
-  const entries = Array.from(amounts, (m) =>
-    item(m[1] ?? 'お一人', m[2] === '無料' ? '無料' : yen(Number(m[2].replace(/[,円]/g, '')))),
-  )
-  if (entries.length) return entries.slice(0, 4)
+  const entries = pricesIn(request)
+  if (entries.length) return entries
+  if (/(?:料金|参加費|入場料)(?:は|:)?(?:未定|調整中|未確定|要確認)/.test(request))
+    return [item('参加費', '未定')]
   if (/親子|家族|子ども|子供/.test(request))
     return [item('大人', yen(fallback)), item('子ども', yen(fallback / 2))]
   return [item('お一人', yen(fallback))]
@@ -252,7 +246,8 @@ function prepare(brief: Brief) {
   const event = experience(request, name)
   const action = actionFor(brief.request.normalize('NFKC'))
   const meeting =
-    request.match(/集合(?:場所|地点)?(?:は|:|=)\s*([^、,。\s]{1,32})/)?.[1] ?? event.meeting
+    meetingOf(request) ??
+    (/集合(?:場所|地点)?(?:は|:)?(?:未定|調整中|後日|未確定)/.test(request) ? '未定' : event.meeting)
   const blocks: Record<Kind, Block> = {
     hero: { kind: 'hero', title: event.title, body: event.body, items: [] },
     highlights: { kind: 'highlights', title: '体験の見どころ', body: '', items: event.highlights },
