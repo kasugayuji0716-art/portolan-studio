@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTIwIDIgMyAyNWwxNy00WiIgZmlsbD0iIzExOWI4MCIvPjxwYXRoIGQ9Im0yMyA3IDE0IDE5LTE0LTRaIiBmaWxsPSIjMDA1OTRmIi8+PHBhdGggZD0ibTIgMzAgMTgtNiAxOCA2LTcgNkgxMFoiIGZpbGw9IiMwMDc5NjciLz48L3N2Zz4K"
+    />
+    <title>Portolan Studio | 設計図と技術判断</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --sea: #007665;
+        --ink: #152f3a;
+        --muted: #526674;
+        --edge: #dce5e7;
+        --light: #ecf7f3;
+        --wire: #8ab3ab;
+        color: var(--ink);
+        font:
+          14px/1.7 -apple-system,
+          BlinkMacSystemFont,
+          'Hiragino Sans',
+          'Yu Gothic',
+          sans-serif;
+        background: #f6f9fa;
+        -webkit-font-smoothing: antialiased;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      ol {
+        margin: 0;
+      }
+      a,
+      button {
+        font: inherit;
+        cursor: pointer;
+        color: var(--sea);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      header,
+      nav,
+      .toggle,
+      .line,
+      .choices,
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid var(--edge);
+        background: white;
+      }
+      nav,
+      main {
+        max-width: 1080px;
+        margin: auto;
+        width: 100%;
+        padding: 16px 28px;
+      }
+      nav a:first-child {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        letter-spacing: -0.6px;
+        color: var(--ink);
+        margin-right: auto;
+      }
+      nav svg {
+        width: 32px;
+      }
+      nav a:last-child {
+        background: var(--sea);
+        color: white;
+        padding: 7px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+      main {
+        padding-top: 42px;
+        padding-bottom: 48px;
+      }
+      .kicker,
+      .number {
+        font:
+          700 11px/1.4 'SFMono-Regular',
+          Menlo,
+          monospace;
+        letter-spacing: 0.14em;
+        color: var(--sea);
+        text-transform: uppercase;
+      }
+      h1 {
+        font:
+          700 clamp(24px, 3.4vw, 36px)/1.42 'Hiragino Sans',
+          sans-serif;
+        margin: 10px 0 13px;
+        letter-spacing: 0.01em;
+      }
+      p {
+        color: var(--muted);
+      }
+      h2 {
+        font-size: 20px;
+        margin-bottom: 8px;
+        letter-spacing: 0.015em;
+      }
+      h3 {
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .line {
+        justify-content: space-between;
+        margin: 29px 0 14px;
+      }
+      .toggle,
+      .choices {
+        gap: 4px;
+        border-radius: 10px;
+        padding: 4px;
+        background: #e5ecee;
+      }
+      button {
+        border: 1px solid transparent;
+        border-radius: 7px;
+        padding: 7px 18px;
+        color: var(--muted);
+        background: transparent;
+        font-size: 13px;
+      }
+      button[aria-pressed='true'] {
+        background: white;
+        border-color: var(--edge);
+        color: var(--sea);
+        box-shadow: 0 1px 3px #1233;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .draw,
+      .note,
+      .details,
+      .read {
+        background: white;
+        border: 1px solid var(--edge);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .draw {
+        padding: 28px;
+        background:
+          radial-gradient(#dbe5e9 1px, transparent 1px) 0 0/16px 16px,
+          #f1f5f6;
+      }
+      .node,
+      .sheet {
+        background: white;
+        border: 1px solid #ccdadc;
+        border-radius: 11px;
+        padding: 14px 17px;
+        box-shadow: 0 2px 4px #18313a07;
+        position: relative;
+      }
+      .node.mid {
+        background: #e1f4ef;
+        border-color: #a5d1c6;
+      }
+      .node .number {
+        float: right;
+        padding-top: 4px;
+      }
+      .node p,
+      .note p,
+      .details p,
+      .sheet p,
+      .read p {
+        font-size: 13px;
+        line-height: 1.8;
+        margin-top: 3px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .arrow {
+        height: 26px;
+        display: grid;
+        place-items: center;
+      }
+      .arrow::after {
+        content: '';
+        width: 2px;
+        height: 19px;
+        background: var(--wire);
+        box-shadow: 0 1px var(--wire);
+      }
+      .arrow::before {
+        content: '';
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        border: solid var(--wire);
+        border-width: 0 2px 2px 0;
+        transform: translateY(6px) rotate(45deg);
+      }
+      .fork,
+      .join {
+        height: 29px;
+        position: relative;
+        background: linear-gradient(var(--wire), var(--wire)) center top / 2px 15px no-repeat;
+      }
+      .fork:after,
+      .join:after {
+        content: '';
+        position: absolute;
+        left: calc(25% - 5px);
+        right: calc(25% - 5px);
+        bottom: 0;
+        height: 14px;
+        border: 2px solid var(--wire);
+        border-bottom: 0;
+        border-radius: 6px 6px 0 0;
+      }
+      .join {
+        transform: rotate(180deg);
+      }
+      .label {
+        display: inline-block;
+        font-weight: 600;
+        font-size: 11px;
+        padding: 2px 7px;
+        background: #e0f5eb;
+        color: #006755;
+        border-radius: 6px;
+        margin-top: 8px;
+      }
+      .problem .phone {
+        background: #fff2ec;
+        border-color: #e8ae96;
+      }
+      .problem .phone .label {
+        background: #ffe2d5;
+        color: #9e3618;
+      }
+      .problem .end,
+      .problem .end .number {
+        background: #f7f8f9;
+        color: #64747c;
+      }
+      .note h2 {
+        margin: 8px 0;
+      }
+      .choices {
+        margin: 18px 0;
+      }
+      .choices button {
+        flex: auto;
+        padding: 6px 10px;
+      }
+      .note hr {
+        margin: 20px 0;
+        border: 0;
+        border-top: 1px solid var(--edge);
+      }
+      #outcome {
+        min-height: 7.2em;
+      }
+      .note a {
+        display: inline-block;
+        margin-top: 12px;
+        font-size: 13px;
+      }
+      .details {
+        margin-top: 20px;
+      }
+      .why {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-top: 16px;
+      }
+      .read {
+        margin-top: 20px;
+      }
+      .read p {
+        margin: 9px 0;
+      }
+      .links {
+        margin-top: 15px;
+        font-size: 13px;
+        gap: 10px 21px;
+      }
+      .source {
+        font: 12px/1.7 monospace;
+        overflow-wrap: anywhere;
+      }
+      .technical .draw {
+        background-color: #eef5f7;
+      }
+      .tech,
+      .technical .plain {
+        display: none;
+      }
+      .technical .tech {
+        display: block;
+      }
+      .sheet.optional {
+        border-style: dashed;
+        border-color: #6f8c9d;
+      }
+      .sheet h3 {
+        font-size: 14px;
+      }
+      code {
+        color: #24635c;
+        font: 600 12px/1.7 monospace;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 850px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .why {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        #outcome {
+          min-height: 0;
+        }
+        .line {
+          margin-top: 20px;
+        }
+      }
+      @media (max-width: 600px) {
+        nav,
+        main {
+          padding: 15px;
+        }
+        nav {
+          gap: 8px;
+        }
+        nav a:first-child {
+          font-size: 15px;
+          gap: 5px;
+        }
+        nav svg {
+          width: 24px;
+        }
+        nav a:last-child {
+          padding: 6px 10px;
+          font-size: 12px;
+        }
+        nav .github {
+          display: none;
+        }
+        main {
+          padding-top: 26px;
+        }
+        .draw,
+        .note,
+        .details,
+        .read {
+          padding: 16px;
+        }
+        .grid {
+          gap: 14px;
+        }
+        .node,
+        .sheet {
+          padding: 11px 12px;
+        }
+        .node p,
+        .sheet p {
+          font-size: 12px;
+        }
+        .pair {
+          gap: 8px;
+        }
+        .line {
+          gap: 12px;
+        }
+        .line > p {
+          font-size: 12px;
+        }
+        h3 {
+          font-size: 14px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        button {
+          font-size: 12px;
+          padding: 6px 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="./"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 2 3 25l17-4Z" fill="#119b80" />
+            <path d="m23 7 14 19-14-4Z" fill="#00594f" />
+            <path d="m2 30 18-6 18 6-7 6H10Z" fill="#007967" /></svg
+          >Portolan Studio</a
+        >
+        <a class="github" href="https://github.com/kasugayuji0716-art/portolan-studio#readme"
+          >README ↗</a
+        >
+        <a href="./">デモを開く ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="kicker">Portolan Studio　/　Architecture</div>
+      <h1>依頼から、確認したページを書き出すまで</h1>
+      <p>
+        春日裕次の個人開発作品。架空の体験ツアーを題材に、ページ制作と品質確認をひとつの手順にまとめました。
+      </p>
+      <div class="line">
+        <div class="toggle" role="group" aria-label="設計図の種類">
+          <button id="overview" aria-pressed="true">全体の流れ</button>
+          <button id="technical" aria-pressed="false">データフロー</button>
+        </div>
+        <p>公開版はブラウザ内で完結します</p>
+      </div>
+      <div class="grid">
+        <div class="draw" aria-label="制作と検証の依存関係">
+          <div class="plain">
+            <div class="node">
+              <span class="number">01</span>
+              <h3>つくりたいページを伝える</h3>
+              <p>「親子で参加できる灯台ツアー。見どころと料金を載せたい」</p>
+            </div>
+            <div class="arrow"></div>
+            <div class="node mid">
+              <span class="number">02</span>
+              <h3>構成をつくり、人が編集する</h3>
+              <p>
+                依頼から必要な部品を選び、見出しや料金、順序を調整します。部品はライブラリからも追加できます。
+              </p>
+            </div>
+          </div>
+          <div class="tech">
+            <div class="node">
+              <span class="number">01</span>
+              <h3>React ・ 入力を検査</h3>
+              <code>Brief { name, request, theme }</code>
+            </div>
+            <div class="fork"></div>
+            <div class="pair">
+              <div class="sheet">
+                <h3>公開デモ</h3>
+                <p>日本語の語句、順序、数値を読み取る。</p>
+                <code>compose(brief)</code>
+              </div>
+              <div class="sheet optional">
+                <h3>ローカル限定</h3>
+                <p>Node API 経由で Ollama に生成を依頼。</p>
+                <code>POST /api/plan</code>
+              </div>
+            </div>
+            <div class="join"></div>
+            <div class="node mid">
+              <span class="number">02</span>
+              <h3>Zod で Plan を検査</h3>
+              <code>Plan { name, theme, action, blocks[] }</code>
+              <p>7種類の型付き部品と固定 CSS で HTML を構築。編集ごとに版番号を進めます。</p>
+            </div>
+          </div>
+          <div class="fork"></div>
+          <div class="pair">
+            <div class="node">
+              <h3>PC</h3>
+              <p>1,200 px</p>
+              <span class="label">合格</span>
+            </div>
+            <div class="node phone">
+              <h3>スマホ</h3>
+              <p>390 px</p>
+              <span id="phone" class="label">合格</span>
+            </div>
+          </div>
+          <div class="join"></div>
+          <div class="node">
+            <span class="number">03</span>
+            <h3 id="decision">同じ版で両方合格</h3>
+            <p class="plain">画面のはみ出し、ボタンの重なりや高さ、移動先を検査します。</p>
+            <p class="tech">
+              別々の iframe で DOM を計測。版番号、試行番号、画面幅の一致する結果だけを採用します。
+            </p>
+          </div>
+          <div class="arrow"></div>
+          <div class="node end">
+            <span class="number">04</span>
+            <h3 id="end">人が内容を承認して保存</h3>
+            <p class="plain">単独で開ける HTML と検証記録をダウンロード。</p>
+            <p class="tech">
+              <code>approved === revision</code> かつ両方合格なら HTML と JSON を出力できます。
+            </p>
+          </div>
+        </div>
+        <div class="note">
+          <span class="kicker">Try a case</span>
+          <h2>スマホだけ崩れたら？</h2>
+          <p>判定例を切り替えて、後の作業にどう影響するかを確認できます。</p>
+          <div class="choices" role="group" aria-label="判定例">
+            <button id="ok" aria-pressed="true">両方が合格</button>
+            <button id="bad" aria-pressed="false">スマホで失敗</button>
+          </div>
+          <div id="outcome" aria-live="polite">
+            <h3 id="result">承認できる状態になります</h3>
+            <p id="reason">
+              最後に人が日時や価格を確認します。承認後に1文字でも編集を反映すると、古い検証結果と承認は無効になります。
+            </p>
+          </div>
+          <a href="./#console">コンソールで不具合を再現 ↗</a>
+          <hr />
+          <div class="plain">
+            <h3>何を自動化したか</h3>
+            <p>
+              依頼文から部品を選ぶ作業と、PC・スマホの確認を自動化しました。料金や内容が適切かは、人が判断します。公開版はルールで構成を作ります。
+            </p>
+          </div>
+          <div class="tech">
+            <h3>2つの生成経路は選択式</h3>
+            <p>
+              公開ビルドに推論 API はありません。ローカルでは同じ形式に従う LLM
+              を選択可能です。形式違反、タイムアウト、接続失敗は明示し、結果を置き換えません。
+            </p>
+            <a
+              href="https://github.com/kasugayuji0716-art/portolan-studio/tree/main/src/core"
+              class="source"
+              >src/core の処理を読む ↗</a
+            >
+          </div>
+        </div>
+      </div>
+      <section class="details">
+        <h2>実装で重視したこと</h2>
+        <div class="why">
+          <div>
+            <h3>生成結果を扱いやすくする</h3>
+            <p>
+              モデルが返すのは部品と文言の組み合わせです。種類、順番、文字数を検査し、利用者の文字列は
+              HTML として実行しません。
+            </p>
+          </div>
+          <div>
+            <h3>見たページと保存物を揃える</h3>
+            <p>
+              プレビュー、検証、保存で同じ生成処理を使います。画像もファイルに含め、外部の画像配信やフォントに依存しません。
+            </p>
+          </div>
+          <div>
+            <h3>どこからやり直すかを示す</h3>
+            <p>
+              実行ログに版、試行、問題の幅を残します。同じ条件での再試行と、修正して新版を測る操作を分けました。
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="read">
+        <h2>テストと制約</h2>
+        <p>
+          Vitest で構成選定、ローカル API の模擬応答、遅れて届く結果の破棄を検証。Playwright と Chrome
+          で生成からファイルの再表示、失敗と復帰をテストします。
+        </p>
+        <p>
+          測るのは指定した2幅の初期表示です。全機種の見栄えや記述の正確さは保証しません。再読み込みで制作状態はリセットされます。予約・決済・外部送信は行いません。
+        </p>
+        <div class="links">
+          <a href="./screens/builder.png">PC画面</a><a href="./screens/builder-mobile.png">スマホ画面</a
+          ><a href="./screens/library.png">部品一覧</a><a href="./screens/console.png">失敗時の画面</a
+          ><a href="https://github.com/kasugayuji0716-art/portolan-studio#readme">コードと再現手順 ↗</a>
+        </div>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id)
+      function switchPair(first, second, callback) {
+        for (const [id, on] of [
+          [first, false],
+          [second, true],
+        ])
+          el(id).onclick = () => {
+            el(first).setAttribute('aria-pressed', String(!on))
+            el(second).setAttribute('aria-pressed', String(on))
+            callback(on)
+          }
+      }
+      switchPair('overview', 'technical', (on) => document.body.classList.toggle('technical', on))
+      switchPair('ok', 'bad', (on) => {
+        document.body.classList.toggle('problem', on)
+        el('phone').textContent = on ? '67 px 超過' : '合格'
+        el('decision').textContent = on ? 'スマホのボタンを修正' : '同じ版で両方合格'
+        el('end').textContent = on ? '承認と出力は保留' : '人が内容を承認して保存'
+        el('result').textContent = on ? 'PC が合格でも承認を止めます' : '承認できる状態になります'
+        el('reason').textContent = on
+          ? '例では左余白が約27 px、ボタンの幅が430 px。合計457 px で画面から67 px はみ出します。固定幅を外すと、新しい版で両方を測り直せます。'
+          : '最後に人が日時や価格を確認します。承認後に1文字でも編集を反映すると、古い検証結果と承認は無効になります。'
+      })
+    </script>
+  </body>
+</html>
