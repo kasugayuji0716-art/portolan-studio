@@ -16,7 +16,7 @@ export default function Missing() {
         <p>Portolan Studio</p>
         <h1>ページが見つかりません</h1>
         <p>
-          <a href={home}>完成サイトに戻る</a>　<a href={library}>部品ライブラリを開く</a>
+          <a href={home}>制作デモに戻る</a>　<a href={library}>部品ライブラリを開く</a>
         </p>
       </body>
     </html>

@@ -1,6 +1,7 @@
 import { Frame } from '../../src/Shell'
 import { Legacy } from '../../src/Series/Display'
-import { Home } from '../../src/Series/Collection'
+import { Desk } from '../../src/Commission/Desk'
+import { review } from '../../../registry/v6/contract'
 import stock from '../../../registry/v4/index.json'
 import trace from '../../../works/trace.json'
 
@@ -9,7 +10,7 @@ export default function Page() {
   return (
     <Frame view="preview">
       <Legacy parts={parts} jobIds={trace.jobs.map((j) => j.id)}>
-        <Home />
+        <Desk id="tomachi" plan={review('tomachi')} />
       </Legacy>
     </Frame>
   )

@@ -1,15 +1,15 @@
 import { notFound } from 'next/navigation'
 import { Library } from '../../../../../src/Library'
-import { groups } from '../../../../../src/inventory'
+import { libraryGroups } from '../../../../../src/inventory'
 
 export const dynamicParams = false
 type Props = { params: Promise<{ category: string }> }
 export function generateStaticParams() {
-  return groups.map((g) => ({ category: g.id }))
+  return libraryGroups.map((g) => ({ category: g.id }))
 }
 async function find({ params }: Props) {
   const { category } = await params
-  return groups.find((g) => g.id === category) ?? notFound()
+  return libraryGroups.find((g) => g.id === category) ?? notFound()
 }
 export async function generateMetadata(props: Props) {
   return { title: (await find(props)).name + ' | 部品ライブラリ' }

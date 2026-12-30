@@ -23,7 +23,7 @@ import {
   Layers3,
   ChevronsUp,
 } from 'lucide-react'
-import { groupUrl, partUrl, library } from '../paths'
+import { groupUrl, library } from '../paths'
 import type { Summary, Group, Level } from './inventory'
 import { hasExample } from './demoIds'
 import s from './library.module.css'
@@ -46,10 +46,10 @@ type Props = {
   parts: Summary[]
   levels: Record<Level, string>
   group: Group | ''
-  version: string
+  reused: number
 }
 const normal = (str: string) => str.normalize('NFKC').trim().toLowerCase()
-export function Gallery({ categories, parts, levels, group, version }: Props) {
+export function Gallery({ categories, parts, levels, group, reused }: Props) {
   const ready = useReady()
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState('')
@@ -100,7 +100,7 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
   const categoryName = (id: Group) => categories.find((c) => c.id === id)!.name
   const filtered = parts.filter((p) => {
     if (interactive && !hasExample(p.id)) return false
-    if ((group && p.category !== group) || (level && p.level !== level) || (standalone && p.usesContext))
+    if ((group && p.category !== group) || (level && p.level !== level) || (standalone && !p.portable))
       return false
     const fields = normal([p.name, p.id, p.purpose, categoryName(p.category), levels[p.level]].join(' '))
     return terms.every((q) => fields.includes(q))
@@ -131,7 +131,7 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
         </nav>
         <div className={s.version}>
           <Layers3 size={15} />
-          OPEN YARD <span>v{version}</span>
+          案件間で共用 <span>{reused}部品</span>
         </div>
       </aside>
       <section className={s.results} aria-label="部品一覧">
@@ -207,7 +207,7 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
                 checked={interactive}
                 onChange={(e) => update(query, level, standalone, e.target.checked)}
               />
-              動作を試せる
+              詳細で動作を試せる
             </label>
             <label className={s.check}>
               <input
@@ -216,14 +216,14 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
                 checked={standalone}
                 onChange={(e) => update(query, level, e.target.checked)}
               />
-              見学プランの状態に依存しない
+              共用部品のみ
             </label>
           </div>
         </div>
         {filtered.length ? (
           <div className={s.grid}>
             {filtered.map((p, i) => (
-              <a key={p.id} href={partUrl(p.id)} className={s.card} data-part={p.id}>
+              <a key={p.id} href={p.url} className={s.card} data-part={p.id}>
                 <div className={s.stage}>
                   <div className={s.picture}>
                     <Image

@@ -1,3 +1,6 @@
+import { entries } from '../../registry/v6/catalog'
+import { commissions } from '../../works/commissions/clients'
+import { deliverables } from '../commissions/assets'
 import { keys } from '../../works/series/briefs'
 import { outputPaths } from '../../registry/v5/routes'
 import { seriesFiles } from '../series/assets'
@@ -21,23 +24,29 @@ const routes = new Set([
   '_not-found/',
   '404/',
   ...outputPaths(),
+  ...commissions.map((id) => 'work/' + id + '/'),
   ...keys.map((k) => 'design/' + k + '/'),
   'open-yard/',
   'open-yard/guide/',
   'open-yard/afternoon/',
   'library/',
   'patterns/',
+  'examples/',
+  ...entries.map((id) => 'library/section/' + id + '/'),
+  ...commissions.filter((id) => id !== 'tomachi').map((id) => 'brief/' + id + '/'),
   ...log.jobs.map((j) => 'record/' + j.id + '/'),
   ...Object.keys(stock.categories).map((g) => 'library/category/' + g + '/'),
   ...stock.parts.map((p) => 'library/' + p.id + '/'),
 ])
 const assets = new Set([
   ...seriesFiles,
+  ...deliverables,
   '404.html',
   'cover.jpg',
   'mark.svg',
   'architecture.html',
   'composition.html',
+  'approach.html',
   'THIRD_PARTY_NOTICES.txt',
   ...[
     'yard.css',
@@ -109,7 +118,7 @@ for (const file of Object.keys(files)) {
   else {
     const html = await readFile(from, 'utf8')
     if (
-      !['architecture.html', 'composition.html'].includes(file) &&
+      !['architecture.html', 'composition.html', 'approach.html'].includes(file) &&
       !html.includes(home + '_next/static/')
     )
       throw Error('Next.js 出力の欠落 ' + file)
@@ -122,7 +131,15 @@ const links = await auditLinks(target, contents)
 console.log('HTMLの参照先を確認', links)
 await writeFile(
   join(config.run, 'manifest.json'),
-  json({ source: config.source, v4: config.v4, v5: config.v5, routes: [...routes], links, contents }),
+  json({
+    source: config.source,
+    v4: config.v4,
+    v5: config.v5,
+    v6: config.v6,
+    routes: [...routes],
+    links,
+    contents,
+  }),
 )
 if (existsSync('release')) await rename('release', join(config.run, 'previous-' + Date.now()))
 await rename(target, 'release')

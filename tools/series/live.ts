@@ -5,6 +5,7 @@ import { publicUrl } from '../../studio/paths'
 import { offline, origin } from '../next/browser'
 import { sha } from '../edition/astra'
 import { json } from '../yard/stock'
+import { commissions } from '../../works/commissions/clients'
 import { keys } from '../../works/series/briefs'
 
 // Use software rasterization on both sides. GPU photo sampling can vary across first loads.
@@ -43,7 +44,7 @@ async function capture(source: 'local' | 'pages', route: string, width: number, 
     serviceWorkers: 'block',
     locale: 'ja-JP',
   })
-  const name = route.split('/')[1] || 'gallery'
+  const name = route.replace(/\/$/, '').replace('/', '-') || 'studio'
   const record = (suffix: string) =>
     page
       .screenshot({
@@ -71,7 +72,17 @@ async function capture(source: 'local' | 'pages', route: string, width: number, 
     const response = await page.goto((source === 'local' ? origin : publicUrl) + route)
     if (!response?.ok()) throw Error('取得できないページ ' + route)
     await page
-      .locator(route ? '#top[data-ready=true]' : '.ss-switch button:enabled')
+      .locator(
+        route.startsWith('work/')
+          ? '.commission[data-ready=true]'
+          : route.startsWith('sites/')
+            ? '#top[data-ready=true]'
+            : route === 'library/'
+              ? 'input[type=search]:enabled'
+              : route === 'examples/'
+                ? '.ss-switch button:enabled'
+                : '[data-project-ready=true]',
+      )
       .first()
       .waitFor()
     await ready(page)
@@ -101,7 +112,15 @@ async function capture(source: 'local' | 'pages', route: string, width: number, 
   }
 }
 try {
-  for (const route of ['', ...keys.map((k) => 'sites/' + k + '/')]) {
+  for (const route of [
+    '',
+    'brief/kasane/',
+    'brief/misakino/',
+    'library/',
+    'examples/',
+    ...commissions.map((k) => 'work/' + k + '/'),
+    ...keys.map((k) => 'sites/' + k + '/'),
+  ]) {
     for (const [width, height] of [
       [390, 844],
       [1440, 900],

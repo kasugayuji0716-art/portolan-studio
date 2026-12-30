@@ -1,0 +1,331 @@
+{
+  "library": "42254ec6e19b57338d79e4ca8641c23fe31b8c8c",
+  "modelCallsDuringVerification": 0,
+  "commands": [
+    "npm test",
+    "npm run build:public",
+    "npm run e2e",
+    "npm run brief:review -- --match",
+    "npm run series:review -- --match",
+    "npm run yard:surfaces"
+  ],
+  "unit": 157,
+  "interaction": {
+    "pc": 25,
+    "mobileTouchEmulation": 25
+  },
+  "commissions": {
+    "browser": "159.0.8154.113",
+    "raster": [
+      "--disable-gpu",
+      "--disable-partial-raster"
+    ],
+    "count": 96,
+    "widths": [
+      320,
+      360,
+      375,
+      390,
+      412,
+      430,
+      490,
+      540,
+      561,
+      610,
+      720,
+      740,
+      760,
+      761,
+      768,
+      800,
+      801,
+      820,
+      880,
+      900,
+      901,
+      960,
+      970,
+      971,
+      1024,
+      1140,
+      1180,
+      1280,
+      1366,
+      1440,
+      1536,
+      1920
+    ],
+    "issues": [],
+    "matched": {
+      "ArrivalStory.jpg": "0d415c23e29c581c705f1be4883d4bda9e9b49c1f33370a348b56eb10d440811",
+      "CupRange.jpg": "254eb009722336fd33c9f6dee0c693d9e84804c78b590a77fea133566bed2a76",
+      "DuskCover.jpg": "af288af9b783b4901694b9d31e213e396e42023c0ea4eda0975645eaf2e0e6c1",
+      "FirstNinety.jpg": "151b17675882c096c010e9d4ca7680e4e9ae48fb74cc4724d2fc53f37b211130",
+      "ShiftCover.jpg": "e9cf84a95468d0c1fbb9ff726ff4a6cd050bdd53e41b1ee44dca27d1c62cb8ee",
+      "StayPlanner.jpg": "a06a4387ed9fdfc3e359929bf35965546a8c1cc5a669c9aa49de2461863d2d2e",
+      "SupplyQuote.jpg": "77adea62c6db12da058d49cd3a1fb8e6fc4cea7b8950c17698bea5200d2d4d3e",
+      "TourPrep.jpg": "a53adb1a81dba7e9c606e0a722665eef11b05f6eab145298bddfc21755ab03f8",
+      "TradeCover.jpg": "34b34d03a750b013360079e20d0aed8efa66337dddf1a65f5e3f0f9afc5425d5",
+      "kasane-action.jpg": "588b1efa2eb3ef4065c109d326f6f8e1bc3ae98a299748e9f21d7db30b27cfca",
+      "kasane-desktop.jpg": "a1453dd56fa5cb3166348b808de18c37d0c8379d75284c10c3e954dc7cc79e3a",
+      "kasane-mobile.jpg": "e7477307903d3db756ae427e487efe4f85f83b39b32f5b61532c4368fd55c1af",
+      "misakino-action.jpg": "c92bd2f65c58a0b271ec1071c14ee9324d11e35881f76dae862e10e83e41694e",
+      "misakino-desktop.jpg": "ee932969a354c360b7321562cf146c31822731897f6e199668e5dab6245b94cc",
+      "misakino-mobile.jpg": "0517bdd1423f51c5bac192369c3c7eed99ddf7405e0923dc4f9b64329728667b",
+      "tomachi-action.jpg": "cd917db6e61594509ec53e06a9c31ac0eb85512ae3f2b00e80974693e6fd95f3",
+      "tomachi-desktop.jpg": "e7a419891fddca6b4c3f705f0d7beda3fce61a9f489a0e8f21fc01e44d83c4fe",
+      "tomachi-mobile.jpg": "7baa6190662182a48dc5b0bf8984f2ee29379e8d9c9b48f04b6dece36548178b"
+    }
+  },
+  "studio": {
+    "browser": "159.0.8154.113",
+    "modelCalls": 0,
+    "matched": [
+      {
+        "route": "sites/sen/",
+        "width": 390,
+        "reference": "sen-A-390.jpg",
+        "sha256": "a3539565542100a54d98b89941a204f71451edfff111782acbdd1f41cf3ae374",
+        "match": true
+      },
+      {
+        "route": "sites/sen/",
+        "width": 1440,
+        "reference": "sen-A-1440.jpg",
+        "sha256": "4c9d40d9f0fa49660a477327cdb3c54fe9b19df7f432d2a64cedc4c6452faeb5",
+        "match": true
+      },
+      {
+        "route": "sites/tohaku/",
+        "width": 390,
+        "reference": "tohaku-B-390.jpg",
+        "sha256": "3921d02d7784c6468d9a4d2cf0d1f5e20185ab974e654e58a92fbe4c4c90204c",
+        "match": true
+      },
+      {
+        "route": "sites/tohaku/",
+        "width": 1440,
+        "reference": "tohaku-B-1440.jpg",
+        "sha256": "0304083ff7746dce51c0274af526dbd67767bc9595c81c8ae4d0fed3adffc032",
+        "match": true
+      },
+      {
+        "route": "sites/cuepin/",
+        "width": 390,
+        "reference": "cuepin-A-390.jpg",
+        "sha256": "94f745a7703483b997fdf51fea0fac83004f54b8fc6e50bb600be54b91f1d8b7",
+        "match": true
+      },
+      {
+        "route": "sites/cuepin/",
+        "width": 1440,
+        "reference": "cuepin-A-1440.jpg",
+        "sha256": "d997c4f824216413f0c192753744eaa3b1a96664954c81b683bd1c86640971de",
+        "match": true
+      }
+    ],
+    "widths": [
+      320,
+      360,
+      375,
+      390,
+      430,
+      540,
+      620,
+      700,
+      701,
+      740,
+      741,
+      768,
+      820,
+      880,
+      910,
+      911,
+      1024,
+      1200,
+      1280,
+      1440,
+      1920
+    ],
+    "seen": [
+      {
+        "route": "",
+        "viewports": 21,
+        "maxControls": 23
+      },
+      {
+        "route": "brief/kasane/",
+        "viewports": 21,
+        "maxControls": 23
+      },
+      {
+        "route": "brief/misakino/",
+        "viewports": 21,
+        "maxControls": 23
+      },
+      {
+        "route": "examples/",
+        "viewports": 21,
+        "maxControls": 25
+      },
+      {
+        "route": "design/sen/",
+        "viewports": 21,
+        "maxControls": 54
+      },
+      {
+        "route": "design/tohaku/",
+        "viewports": 21,
+        "maxControls": 53
+      },
+      {
+        "route": "design/cuepin/",
+        "viewports": 21,
+        "maxControls": 51
+      },
+      {
+        "route": "patterns/",
+        "viewports": 21,
+        "maxControls": 200
+      },
+      {
+        "route": "patterns/#ChoiceGroup",
+        "viewports": 21,
+        "maxControls": 200
+      },
+      {
+        "route": "approach.html",
+        "viewports": 21,
+        "maxControls": 12
+      },
+      {
+        "route": "approach.html#data",
+        "viewports": 21,
+        "maxControls": 12
+      },
+      {
+        "route": "composition.html",
+        "viewports": 21,
+        "maxControls": 17
+      },
+      {
+        "route": "composition.html#data",
+        "viewports": 21,
+        "maxControls": 16
+      },
+      {
+        "route": "composition.html#stock",
+        "viewports": 21,
+        "maxControls": 15
+      },
+      {
+        "route": "sites/sen/",
+        "viewports": 21,
+        "maxControls": 19
+      },
+      {
+        "route": "sites/sen/studio/",
+        "viewports": 21,
+        "maxControls": 12
+      },
+      {
+        "route": "sites/sen/works/louvre/",
+        "viewports": 21,
+        "maxControls": 11
+      },
+      {
+        "route": "sites/sen/works/grove/",
+        "viewports": 21,
+        "maxControls": 11
+      },
+      {
+        "route": "sites/sen/works/edge/",
+        "viewports": 21,
+        "maxControls": 11
+      },
+      {
+        "route": "sites/sen/works/cut/",
+        "viewports": 21,
+        "maxControls": 11
+      },
+      {
+        "route": "sites/tohaku/",
+        "viewports": 21,
+        "maxControls": 22
+      },
+      {
+        "route": "sites/tohaku/kiln/",
+        "viewports": 21,
+        "maxControls": 13
+      },
+      {
+        "route": "sites/tohaku/pieces/bisque/",
+        "viewports": 21,
+        "maxControls": 13
+      },
+      {
+        "route": "sites/tohaku/pieces/steep/",
+        "viewports": 21,
+        "maxControls": 13
+      },
+      {
+        "route": "sites/tohaku/pieces/jar/",
+        "viewports": 21,
+        "maxControls": 13
+      },
+      {
+        "route": "sites/tohaku/pieces/vessel/",
+        "viewports": 21,
+        "maxControls": 13
+      },
+      {
+        "route": "sites/cuepin/",
+        "viewports": 21,
+        "maxControls": 14
+      },
+      {
+        "route": "sites/cuepin/pricing/",
+        "viewports": 21,
+        "maxControls": 18
+      },
+      {
+        "route": "sites/cuepin/review/",
+        "viewports": 21,
+        "maxControls": 18
+      }
+    ],
+    "total": 609,
+    "problems": []
+  },
+  "libraryAndRecords": {
+    "browser": "159.0.8154.113",
+    "states": 90,
+    "widths": [
+      320,
+      375,
+      390,
+      460,
+      476,
+      620,
+      701,
+      768,
+      791,
+      911,
+      1001,
+      1024,
+      1101,
+      1161,
+      1191,
+      1281,
+      1440,
+      1920
+    ],
+    "total": 1620,
+    "issues": []
+  },
+  "links": {
+    "html": 107,
+    "localReferences": 4115,
+    "externalLinks": 119
+  }
+}

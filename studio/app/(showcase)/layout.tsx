@@ -8,12 +8,15 @@ import '../../src/Series/series.css'
 export const viewport: Viewport = { themeColor: '#ffffff' }
 export const metadata: Metadata = {
   metadataBase: new URL(publicUrl),
-  title: { default: 'Portolan Studio | Astra 6.3のサイト制作事例', template: '%s | Portolan Studio' },
+  title: {
+    default: 'Portolan Studio | 依頼の背景から設計するAIサイトビルダー',
+    template: '%s | Portolan Studio',
+  },
   description:
-    '建築・陶器・校正サービスの3案件から、Astra 6.3が構成とコピーを生成。完成した15ページと、別案、再利用した部品、検証の記録を公開しています。',
+    '依頼主の事業を理解し、訪問者が迷う理由から訴求と構成を決める。Astra 6.3によるサイト設計と動く出力、カテゴリ別の部品ライブラリを確認できます。',
   openGraph: {
-    title: 'Portolan Studio | Astra 6.3と3つのサイト',
-    description: '完成サイトから部品を切り出し、次の依頼に使う。3サイトの制作と検証の記録。',
+    title: 'Portolan Studio | 依頼の背景からサイトを設計する',
+    description: '依頼主の事業、訪問者の迷い、Astra 6.3の設計判断と完成サイトを見比べる制作デモ。',
     images: [publicUrl + 'cover.jpg'],
     locale: 'ja_JP',
     type: 'website',

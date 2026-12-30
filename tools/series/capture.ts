@@ -107,9 +107,14 @@ const strict = process.argv.includes('--match')
 const seen: { route: string; viewports: number; maxControls: number }[] = []
 const targets = [
   '',
+  'brief/kasane/',
+  'brief/misakino/',
+  'examples/',
   ...keys.map((k) => 'design/' + k + '/'),
   'patterns/',
   'patterns/#ChoiceGroup',
+  'approach.html',
+  'approach.html#data',
   'composition.html',
   'composition.html#data',
   'composition.html#stock',
@@ -133,7 +138,9 @@ try {
       await page.evaluate(() => {
         document.querySelectorAll('details').forEach((el) => (el.open = true))
       })
-    if (route.startsWith('design/') || !route)
+    if (!route || route.startsWith('brief/'))
+      await page.locator('[data-project-ready=true]').waitFor({ timeout: 6500 })
+    if (route.startsWith('design/') || route === 'examples/')
       await page.locator('.ss-switch button:enabled').first().waitFor({ timeout: 6500 })
     let maxControls = 0
     for (const width of widths) {

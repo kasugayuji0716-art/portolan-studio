@@ -1,5 +1,15 @@
 # 制作する人のための手順
 
+## 依頼主から始める制作デモ
+
+[架空の依頼書](clients.md)と[業務条件](../works/commissions/terms.ts)を先に確認します。依頼主と訪問者、事業の課題と訪問者が自分で決めたいことを混ぜないでください。
+
+- `npm run brief -- tomachi` で、使用できる部品、根拠となる問い、業務条件、写真IDと出力用スキーマを表示します。選択肢は `tomachi`、`kasane`、`misakino` です。外部に送信しません。
+- `npm run brief -- tomachi proposal.json` で、案件1件分の提案を検査します。見出しと原稿は目視でも確認してください。[保存済みの案](../works/commissions/plans.json)はAstra 6.3の制作セッションで設計したものです。
+- `npm run brief -- --check` は依頼と資料を照合します。部品の追加・撮影・固定は [v6 の手順](../registry/v6/README.md) にまとめました。
+
+## 以前のCodex CLIによる制作実験
+
 [公開版](https://kasugayuji0716-art.github.io/portolan-studio/) では完成ページと制作記録を見られます。以下の処理は手元で動かします。サンプルはすべて架空です。秘密情報や、実在する依頼者・組織のデータは使わないでください。
 
 ## 3サイトを生成・比較する

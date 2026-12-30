@@ -40,9 +40,17 @@
     "recipes": 3,
     "layouts": 7
   },
+  "v6": {
+    "revision": "42254ec6e19b57338d79e4ca8641c23fe31b8c8c",
+    "digest": "ffdfa18941db5da835d2f70b739271f3f373f54fb4157830326758b2438552e6",
+    "version": "6.0.0",
+    "files": 34,
+    "sections": 9,
+    "screens": 18
+  },
   "links": {
-    "html": 91,
-    "localReferences": 3557,
-    "externalLinks": 117
+    "html": 107,
+    "localReferences": 4115,
+    "externalLinks": 119
   }
 }

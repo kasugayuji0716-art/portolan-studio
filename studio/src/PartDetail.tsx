@@ -10,6 +10,7 @@ import {
   FileCode2,
   Network,
 } from 'lucide-react'
+import { entries, modules, stockLink } from '../../registry/v6/catalog'
 import { traitsFor, portable } from '../../registry/v5/relations'
 import { Frame } from './Shell'
 import { Specimen } from './Specimen'
@@ -111,10 +112,11 @@ function landing(key: string, p: Part) {
 }
 export function PartDetail({ part: p }: { part: Part }) {
   const bind = traitsFor(p.id)
+  const consumers = entries.filter((k) => modules[k].parts.some((part) => part === p.id))
   const group = p.category as Group
   const neighbours = parts.filter((item) => item.category === group && p.id !== item.id)
   return (
-    <Frame view="library">
+    <Frame view="part">
       <nav className={s.breadcrumbs} aria-label="現在地">
         <a href={library}>部品ライブラリ</a>
         <ChevronRight size={15} />
@@ -219,6 +221,21 @@ export function PartDetail({ part: p }: { part: Part }) {
             </a>
             <Relation title="この部品を使う親" ids={p.parents} />
             <Relation title="組み込んだ子部品" ids={p.components} />
+            {!!consumers.length && (
+              <section className={s.relation}>
+                <h3>制作デモでの採用先</h3>
+                {consumers.map((k) => (
+                  <a key={k} className={s.dependency} href={stockLink(k)}>
+                    <Box size={15} />
+                    <span>
+                      {modules[k].name}
+                      <code>{k}</code>
+                    </span>
+                    <ChevronRight size={15} />
+                  </a>
+                ))}
+              </section>
+            )}
             {!p.components.length && (
               <p className={s.leaf}>
                 <CornerDownRight size={14} />

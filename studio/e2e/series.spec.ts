@@ -8,7 +8,7 @@ async function enter(page: Page, route: string) {
 }
 
 test('3つの完成例を切り替え、採用案と別案を比較できる', async ({ page, isMobile }) => {
-  await page.goto('./')
+  await page.goto('./examples/')
   await expect(page.locator('.ss-card')).toHaveCount(3)
   await expect(page.locator('input,textarea,[contenteditable=true]')).toHaveCount(0)
   await fits(page)

@@ -8,6 +8,9 @@
   },
   "scripts": {
     "dev": "tsx tools/next/prepare.ts && cd studio && NEXT_TELEMETRY_DISABLED=1 next dev --hostname localhost --port 3184",
+    "brief:register": "tsx tools/commissions/register.ts",
+    "brief:review": "tsx tools/commissions/capture.ts",
+    "brief": "tsx tools/commissions/brief.ts",
     "series:input": "tsx tools/series/generate.ts",
     "series:check": "tsx tools/series/check.ts",
     "series:compare": "tsx tools/series/compare.tsx",

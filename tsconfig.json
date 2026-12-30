@@ -42,7 +42,10 @@
     "tools/next",
     "tools/series",
     "works/series",
-    "registry/v5"
+    "registry/v5",
+    "works/commissions",
+    "tools/commissions",
+    "registry/v6"
   ],
   "exclude": [
     "node_modules",

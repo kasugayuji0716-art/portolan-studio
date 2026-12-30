@@ -12,12 +12,12 @@ import {
 import { repo, home } from '../paths'
 
 export function Header({ view }: { view: string }) {
-  const legacy = view === 'studio' || view === 'library'
-  const tab = view === 'design' ? 'studio' : view === 'patterns' ? 'library' : view
+  const legacy = view === 'studio' || view === 'part'
+  const tab = view === 'design' ? 'studio' : view === 'patterns' || view === 'part' ? 'library' : view
   const tabs = [
-    ['preview', '完成サイト', PanelsTopLeft],
-    ['studio', '制作記録', Workflow],
+    ['preview', '制作デモ', PanelsTopLeft],
     ['library', '部品ライブラリ', Boxes],
+    ['studio', '実行記録', Workflow],
   ] as const
   return (
     <>
@@ -31,17 +31,11 @@ export function Header({ view }: { view: string }) {
             <span>Portolan Studio</span>
           </a>
           <span className="brand-sub">AIサイトビルダー</span>
-          <nav aria-label="作品を見てみる">
+          <nav aria-label="メインメニュー">
             {tabs.map(([id, label, Icon]) => (
               <a
                 key={id}
-                href={
-                  id === 'library'
-                    ? home + (legacy ? 'library/' : 'patterns/')
-                    : id === 'studio'
-                      ? home + (legacy ? 'record/brief/' : 'design/sen/')
-                      : home
-                }
+                href={id === 'library' ? home + 'library/' : id === 'studio' ? home + 'examples/' : home}
                 aria-current={tab === id ? 'page' : undefined}
               >
                 <Icon size={17} />
@@ -50,7 +44,16 @@ export function Header({ view }: { view: string }) {
             ))}
           </nav>
           <div className="external-nav">
-            <a href={home + (legacy ? 'architecture.html' : 'composition.html')}>
+            <a
+              href={
+                home +
+                (legacy
+                  ? 'architecture.html'
+                  : view === 'design' || view === 'patterns'
+                    ? 'composition.html'
+                    : 'approach.html')
+              }
+            >
               <FileText size={17} />
               設計図
               <ArrowUpRight size={14} />
@@ -78,9 +81,8 @@ export function Footer() {
             <BookOpen size={16} />
             README
           </a>
-          <a href={home + 'composition.html#data'}>データフロー</a>
-          <a href={repo + '/blob/main/works/series/photography.json'}>写真の出典</a>
-          <a href={home + 'THIRD_PARTY_NOTICES.txt'}>ライセンス</a>
+          <a href={home + 'approach.html#data'}>データフロー</a>
+          <a href={home + 'THIRD_PARTY_NOTICES.txt'}>写真の出典・ライセンス</a>
         </nav>
       </div>
     </footer>
@@ -99,7 +101,7 @@ export function Frame({
   view,
   children,
 }: {
-  view: 'preview' | 'studio' | 'library' | 'design' | 'patterns'
+  view: 'preview' | 'studio' | 'library' | 'design' | 'patterns' | 'part'
   children: ReactNode
 }) {
   return (

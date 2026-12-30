@@ -1,3 +1,4 @@
+import { entries } from '../../registry/v6/catalog'
 import { demoIds } from '../../studio/src/demoIds'
 import { chromium, type Page } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -27,6 +28,10 @@ const surfaces = [
   ...Object.keys(stock.categories).map((g) => ({
     path: 'library/category/' + g + '/',
     selector: 'a[data-part]',
+  })),
+  ...entries.map((id) => ({
+    path: 'library/section/' + id + '/',
+    selector: '[data-preview="' + id + '"]',
   })),
   ...stock.parts.map((p) => ({
     path: 'library/' + p.id + '/',

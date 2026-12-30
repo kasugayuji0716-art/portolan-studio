@@ -233,11 +233,11 @@ export default function Page() {
             <h1>部品の組み合わせ</h1>
           </div>
           <a className="ss-outline" href={library}>
-            元の43部品と動作見本 <ArrowRight size={16} />
+            カテゴリ別のパーツ集 <ArrowRight size={16} />
           </a>
         </div>
         <p className="ss-lede">
-          Astraが選ぶ16種類のセクションと、3案件から登録した組版部品です。名前を開くと、前後の相性、必要な親要素、実際の採用先を確認できます。
+          共通部品を組み合わせる条件と、制作で追加した組版の例です。名前を開くと、前後の相性、必要な親要素、実際の採用先を確認できます。
         </p>
         <nav className="ss-anchors" aria-label="部品の種類">
           {[

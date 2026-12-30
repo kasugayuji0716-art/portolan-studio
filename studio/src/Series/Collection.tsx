@@ -14,7 +14,7 @@ const tasks: Record<Brand, string> = {
   cuepin: '写真に届いた指摘を開き、修正版を承認して記録を保存。人数別の料金も試算できる。',
 }
 export const patterns = home + 'patterns/'
-export function Home() {
+export function History() {
   const cards = keys.map((brand) => ({
     brand,
     adopt: getCase(brand).review.adopt,
@@ -25,13 +25,17 @@ export function Home() {
     <div className="series ss-home">
       <Selection cards={cards} />
       <p className="ss-smallnote">
-        制作ツールは記録を公開しています。完成サイトはログイン・課金なしで試せます。閲覧中にAIの呼び出しはありません。
+        閲覧中にAIは呼び出しません。登録不要の完成例と、
+        <a className="ss-file" href={home + '#preview/home'}>
+          工房見学の初期デモ <ArrowRight size={15} />
+        </a>
+        を試せます。
       </p>
       <section className="ss-index">
         <h2>仕組みをたどる</h2>
         <div>
           {[
-            [Layers3, '部品と組み合わせ', '役割と相性、使える条件、3案件の使用例。', patterns],
+            [Layers3, '部品の組み合わせ', '役割と相性、組み合わせの条件と使用例。', patterns],
             [
               Network,
               '生成から公開まで',
@@ -41,9 +45,9 @@ export function Home() {
             [FileCode2, '実装と再現手順', '実回答、検証結果、ローカルでの再構成。', repo + '#readme'],
             [
               LayoutGrid,
-              '最初の事例 OPEN YARD',
-              '43部品を抽出した工房見学サイトと制作記録。',
-              home + '#preview/home',
+              '検査で止まった工程を追う',
+              '工房見学の制作記録。依存関係と修正後の再検査。',
+              home + 'record/layout/',
             ],
           ].map(([Icon, label, copy, url]) => (
             <a key={String(label)} href={String(url)}>
@@ -306,7 +310,7 @@ export function Case({ brand }: { brand: Brand }) {
                 全体の設計図 <ArrowRight size={15} />
               </a>
               <a className="ss-file" href={library}>
-                従来の43部品 <ArrowRight size={15} />
+                カテゴリ別の部品集 <ArrowRight size={15} />
               </a>
             </div>
           </section>

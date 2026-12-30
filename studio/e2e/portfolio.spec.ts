@@ -253,14 +253,14 @@ test('the independently opened event and course pages follow one plan', async ({
   await expect(glass(page).last()).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('filters 43 components by category, level and Japanese or TypeScript search', async ({
+test('filters components by category, level and Japanese or TypeScript search', async ({
   page,
   isMobile,
 }) => {
   await page.goto('./#library')
   await expect(page).toHaveURL(/\/library\/$/)
   const cards = page.locator('a[data-part]')
-  await expect(cards).toHaveCount(43)
+  await expect(cards).toHaveCount(68)
   const search = page.getByRole('searchbox')
   const choose = async (id: string) => {
     if (isMobile) await page.getByRole('combobox', { name: '部品カテゴリ' }).selectOption(id)
@@ -276,9 +276,9 @@ test('filters 43 components by category, level and Japanese or TypeScript search
   await expect(active).toBeChecked()
   await expect(cards).toHaveCount(10)
   await active.uncheck()
-  const free = page.getByRole('checkbox', { name: '見学プランの状態に依存しない' })
+  const free = page.getByRole('checkbox', { name: '共用部品のみ' })
   await free.check()
-  await expect(cards).toHaveCount(28)
+  await expect(cards).toHaveCount(8)
   await free.uncheck()
   await choose('actions')
   await expect(cards).toHaveCount(4)

@@ -30,7 +30,7 @@ export function Legacy({
     <>
       <div className="return-gallery">
         <a href={home}>
-          全作品に戻る <ArrowRight size={16} />
+          制作デモに戻る <ArrowRight size={16} />
         </a>
       </div>
       <Preview parts={parts} jobIds={jobIds} />
@@ -103,14 +103,12 @@ export function Selection({ cards }: { cards: Card[] }) {
         <div>
           <p className="ss-eyebrow">
             <i />
-            Astra 6.3　/　Next.js・TypeScript
+            Codex CLI　/　Astra 6.3
           </p>
-          <h1>
-            <span>ひとつのライブラリから、</span>
-            <span>3つのサイトへ。</span>
-          </h1>
+          <h1>生成と検証の記録</h1>
           <p>
-            Astraが構成・写真・文章を決めた架空の3案件です。完成サイトを試して、別案と採用理由も確認できます。
+            以前の制作でCodex
+            CLIに渡した架空の依頼です。制作記録から初回の回答、別案の比較、修正の理由を確認できます。
           </p>
         </div>
         <Screens mobile={mobile} change={change} />

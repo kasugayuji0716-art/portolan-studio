@@ -1,8 +1,8 @@
 import { ArrowUpRight, LibraryBig } from 'lucide-react'
 import { Frame } from './Shell'
 import { Gallery } from './Gallery'
-import { parts, groups, levels, summarize, revision, version, type Group } from './inventory'
-import { repo, home } from '../paths'
+import { items, libraryGroups, levels, type Group } from './inventory'
+import { home } from '../paths'
 import s from './library.module.css'
 
 export function Library({ group = '' }: { group?: Group | '' }) {
@@ -12,28 +12,23 @@ export function Library({ group = '' }: { group?: Group | '' }) {
         <div>
           <p className="eyebrow">
             <LibraryBig size={16} />
-            OPEN YARD <span>/</span> Next.js + TypeScript
+            Next.js <span>/</span> TypeScript
           </p>
           <h1>
-            部品ライブラリ <span>{parts.length}</span>
+            部品ライブラリ <span>{items.length}</span>
           </h1>
         </div>
-        <a className="secondary" href={repo + '/tree/' + revision + '/registry/v4'}>
-          GitHub<span className={s.long}>の正本</span>
+        <a className="secondary" href={home + 'patterns/'}>
+          組み合わせ<span className={s.long}>の条件</span>
           <ArrowUpRight size={16} />
         </a>
       </div>
-      <div className="ss-older">
-        <a href={home + 'patterns/'}>
-          3案件の組み合わせと採用先を見る <ArrowUpRight size={16} />
-        </a>
-      </div>
       <Gallery
-        categories={groups}
-        parts={parts.map(summarize)}
+        categories={libraryGroups}
+        parts={items}
         levels={levels}
         group={group}
-        version={version}
+        reused={items.filter((p) => p.portable).length}
       />
     </Frame>
   )
