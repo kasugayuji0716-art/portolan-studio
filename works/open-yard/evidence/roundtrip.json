@@ -1,0 +1,152 @@
+{
+  "workSha256": "b1785902ca2f967643b7ded0135f0f8411e1b65f29a22d83ef160a8676f063e0",
+  "registrySha256": "d9f35b2134e71ea5ac758227ba6a57ba10fe9e4dd263a2169b6143191be18223",
+  "htmlWithoutBundleName": {
+    "index.html": "5146b754cad5ed972f1614e33684e33b31446bcfbaefe59665d0e9fe38c656ee",
+    "guide/index.html": "a499ab331564fc5c85066342ce8230b61203e8aee0668479cf1cf4f6acbfe728"
+  },
+  "resources": [
+    {
+      "css": "design-fb1f4907e2.css",
+      "js": "reader-da4e27229e.js"
+    },
+    {
+      "css": "design-fb1f4907e2.css",
+      "js": "reader-473d5c6bdd.js"
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "renderer": "chrome --disable-gpu",
+  "results": [
+    {
+      "page": "index",
+      "width": 1440,
+      "height": 3767,
+      "controls": 45,
+      "images": 8,
+      "leadTarget": 61.59375,
+      "issues": [],
+      "png": "b7fe30a568592d888de123f79e89fb44616c129fd0942460e06796d12ca5ca59",
+      "compared": [
+        "b7fe30a568592d888de123f79e89fb44616c129fd0942460e06796d12ca5ca59"
+      ]
+    },
+    {
+      "page": "index",
+      "width": 390,
+      "height": 5711,
+      "controls": 42,
+      "images": 8,
+      "leadTarget": 48,
+      "issues": [],
+      "png": "3b07c0841a7d7a2bf1fca4ce813414f290c80778df4b025665d4a02976e57a0f",
+      "compared": [
+        "3b07c0841a7d7a2bf1fca4ce813414f290c80778df4b025665d4a02976e57a0f"
+      ]
+    },
+    {
+      "page": "index",
+      "width": 320,
+      "height": 5569,
+      "controls": 42,
+      "images": 8,
+      "leadTarget": 48,
+      "issues": [],
+      "png": "16ef1eb0c026874fc011acf776c8cfe186ce8603548b5df6566ea3c99649b0df",
+      "compared": [
+        "16ef1eb0c026874fc011acf776c8cfe186ce8603548b5df6566ea3c99649b0df"
+      ]
+    },
+    {
+      "page": "index",
+      "width": 768,
+      "height": 4023,
+      "controls": 42,
+      "images": 8,
+      "leadTarget": 48,
+      "issues": [],
+      "png": "bd6a164ec6e52e4eacfbc0e285bb6b0e5e389e24e3975558fe0b98d06dbc1e6b",
+      "compared": [
+        "bd6a164ec6e52e4eacfbc0e285bb6b0e5e389e24e3975558fe0b98d06dbc1e6b"
+      ]
+    },
+    {
+      "page": "index",
+      "width": 1024,
+      "height": 4035,
+      "controls": 45,
+      "images": 8,
+      "leadTarget": 54.1875,
+      "issues": [],
+      "png": "fad6c9608b27d579fc6c00ec2a2f8c37bb4abaf36212aecf06f8d3a06ff0916e",
+      "compared": [
+        "fad6c9608b27d579fc6c00ec2a2f8c37bb4abaf36212aecf06f8d3a06ff0916e"
+      ]
+    },
+    {
+      "page": "guide",
+      "width": 1440,
+      "height": 3107,
+      "controls": 15,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "png": "e39b94c413429049a31c887603ff45580432aaf2970fa6a46e4be2f8fd22e6c0",
+      "compared": [
+        "e39b94c413429049a31c887603ff45580432aaf2970fa6a46e4be2f8fd22e6c0"
+      ]
+    },
+    {
+      "page": "guide",
+      "width": 390,
+      "height": 3251,
+      "controls": 12,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "png": "61a794e5d23042b0d6da5a4aa89eb8c25561df57d2d302e6c3706b1fb5adf6dc",
+      "compared": [
+        "61a794e5d23042b0d6da5a4aa89eb8c25561df57d2d302e6c3706b1fb5adf6dc"
+      ]
+    },
+    {
+      "page": "guide",
+      "width": 320,
+      "height": 3245,
+      "controls": 12,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "png": "b77476dc62250aa90bd43422a99e2fb13022bd1a561e132b1679117e929ff7c4",
+      "compared": [
+        "b77476dc62250aa90bd43422a99e2fb13022bd1a561e132b1679117e929ff7c4"
+      ]
+    },
+    {
+      "page": "guide",
+      "width": 768,
+      "height": 3848,
+      "controls": 12,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "png": "7801676969b83a2b2845a41af111d193540ab1de18230b42b8fc6f057250f876",
+      "compared": [
+        "7801676969b83a2b2845a41af111d193540ab1de18230b42b8fc6f057250f876"
+      ]
+    },
+    {
+      "page": "guide",
+      "width": 1024,
+      "height": 2559,
+      "controls": 15,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "png": "e684f05452d8b7a68aea7ab510fac2fa81e3a5e7118536d77797d8c94083d3e8",
+      "compared": [
+        "e684f05452d8b7a68aea7ab510fac2fa81e3a5e7118536d77797d8c94083d3e8"
+      ]
+    }
+  ]
+}

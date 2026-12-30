@@ -1,0 +1,331 @@
+{
+  "version": "3.0.0",
+  "sourceCommit": "094beca9ea31a234b65a3d985fc5128b35fe6b28",
+  "model": "gpt-6.3-astra",
+  "origin": "session",
+  "decision": "金工からガラスへ移れることを完成ページで確認してから、単独で差し替えられる動作を部品として切り出す。時刻の判定は一か所で共有し、見た目の規則と一緒に版を固定する。",
+  "workSha256": "b1785902ca2f967643b7ded0135f0f8411e1b65f29a22d83ef160a8676f063e0",
+  "parts": [
+    {
+      "id": "Poster",
+      "name": "6工房の写真ポスター",
+      "from": "adapt",
+      "source": [
+        "kouba",
+        "scene-carousel"
+      ],
+      "reason": "何の催しかを最初の写真で示す。日時は写真を送っても消さず、見ている工房の見学回に直接移れるようにする。",
+      "contract": "写真に対応する工房へ移動する。写真を切り替えてもイベントの日付を残す。",
+      "file": "Poster.tsx",
+      "inside": [],
+      "needs": [
+        "context"
+      ],
+      "usedBy": [
+        "Site"
+      ]
+    },
+    {
+      "id": "Schedule",
+      "name": "日別の見学一覧",
+      "from": "observe",
+      "source": [
+        "renew",
+        "paired-comparison"
+      ],
+      "reason": "工房名を知らなくても何が見られるかで選べるよう、動作を見出しにする。時刻・所要時間・料金を同じ順番で並べる。",
+      "contract": "種類を絞り、別の日に切り替えても、すでに選んだ見学回を残す。",
+      "file": "Schedule.tsx",
+      "inside": [],
+      "needs": [
+        "context",
+        "plan",
+        "VisitCard"
+      ],
+      "usedBy": [
+        "Site"
+      ]
+    },
+    {
+      "id": "VisitCard",
+      "name": "見学回と移動判定",
+      "from": "new",
+      "source": [
+        "route"
+      ],
+      "reason": "時間と価格を並べるだけでは、前の回から歩けるか分からない。移動の不足分と追加できる別の回をその場で知らせる。",
+      "contract": "前後両方の予定に対して徒歩時間を含めて判定する。移動不足や満席の回は保存しない。",
+      "file": "VisitCard.tsx",
+      "inside": [
+        "Advice"
+      ],
+      "needs": [
+        "plan",
+        "context"
+      ],
+      "usedBy": [
+        "Site"
+      ]
+    },
+    {
+      "id": "VisitDetails",
+      "name": "作業の見どころ",
+      "from": "observe",
+      "source": [
+        "renew"
+      ],
+      "reason": "一覧を離れずに、道具の写真とその場で見てほしい瞬間を読めるようにする。",
+      "contract": "詳細を閉じたら、元の写真にフォーカスを戻す。",
+      "file": "VisitDetails.tsx",
+      "inside": [],
+      "needs": [
+        "context",
+        "Panel",
+        "plan"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide"
+      ]
+    },
+    {
+      "id": "PlanSheet",
+      "name": "二日分の見学プラン",
+      "from": "new",
+      "source": [
+        "route"
+      ],
+      "reason": "工房を選んだ順にかかわらず、実際に歩く順に表示する。混雑した会場でも時刻を見返せるよう、テキストに保存できるようにする。",
+      "contract": "二日分を時系列で出す。移動の合計は日をまたがず、保存内容と表示を合わせる。",
+      "file": "PlanSheet.tsx",
+      "inside": [
+        "DownloadPlan"
+      ],
+      "needs": [
+        "context",
+        "plan",
+        "Panel"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide"
+      ]
+    },
+    {
+      "id": "FirstVisit",
+      "name": "午前コースへの入口",
+      "from": "observe",
+      "source": [
+        "route",
+        "landscape-introduction"
+      ],
+      "reason": "時間から選べない人には、制作中の素材と二軒を回る提案を並べて見せる。",
+      "contract": "初めての人を同じサイト内の午前コースに案内する。",
+      "file": "FirstVisit.tsx",
+      "inside": [],
+      "needs": [
+        "context"
+      ],
+      "usedBy": [
+        "Site"
+      ]
+    },
+    {
+      "id": "MorningWalk",
+      "name": "二軒を巡る午前コース",
+      "from": "new",
+      "source": [
+        "route"
+      ],
+      "reason": "最初の一軒を決めづらい人に、開始から移動、次の見学までの一例を示す。二軒とも入る場合だけ予定をまとめて追加する。",
+      "contract": "一軒でも予定が合わない場合は、元の見学プランに何も追加しない。",
+      "file": "MorningWalk.tsx",
+      "inside": [],
+      "needs": [
+        "context",
+        "plan"
+      ],
+      "usedBy": [
+        "Guide"
+      ]
+    },
+    {
+      "id": "FieldGuide",
+      "name": "会場と当日の案内",
+      "from": "adapt",
+      "source": [
+        "visitor-information"
+      ],
+      "reason": "会場と費用は開かずに読める位置へ。予定の扱いなど詳しい説明は、必要なときに開けるようにする。",
+      "contract": "会期と費用は常に表示し、補足は個別に開閉できる。",
+      "file": "FieldGuide.tsx",
+      "inside": [],
+      "needs": [
+        "context"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide"
+      ]
+    },
+    {
+      "id": "YardHeader",
+      "name": "日付と見学プラン",
+      "from": "adapt",
+      "source": [
+        "kouba",
+        "section-navigation"
+      ],
+      "reason": "来場中は予定の確認が繰り返される。案内の深い位置からも自分の予定をすぐ開けるようにする。",
+      "contract": "今見ているページを考慮したリンクと、端末上の見学回の件数を表示する。",
+      "file": "YardHeader.tsx",
+      "inside": [],
+      "needs": [
+        "context",
+        "Mark"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide"
+      ]
+    },
+    {
+      "id": "YardFooter",
+      "name": "催事の注記と操作結果",
+      "from": "adapt",
+      "source": [
+        "site-footer"
+      ],
+      "reason": "架空の催事で予約は成立しないことを両ページに残す。声で読み上げる選択結果の案内も一つにまとめる。",
+      "contract": "どのページでも催事の注記があり、冒頭へ戻れる。",
+      "file": "YardFooter.tsx",
+      "inside": [],
+      "needs": [
+        "context",
+        "Mark"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide"
+      ]
+    }
+  ],
+  "entries": {
+    "Site": [
+      "plan",
+      "context",
+      "Mark",
+      "YardHeader",
+      "Poster",
+      "VisitCard",
+      "Schedule",
+      "FirstVisit",
+      "FieldGuide",
+      "YardFooter",
+      "Panel",
+      "PlanSheet",
+      "VisitDetails",
+      "Site"
+    ],
+    "Guide": [
+      "plan",
+      "context",
+      "Mark",
+      "YardHeader",
+      "MorningWalk",
+      "FieldGuide",
+      "YardFooter",
+      "Panel",
+      "PlanSheet",
+      "VisitDetails",
+      "Guide"
+    ]
+  },
+  "dependencies": {
+    "context": [
+      "plan"
+    ],
+    "plan": [],
+    "Poster": [
+      "context"
+    ],
+    "Schedule": [
+      "context",
+      "plan",
+      "VisitCard"
+    ],
+    "VisitCard": [
+      "plan",
+      "context"
+    ],
+    "VisitDetails": [
+      "context",
+      "Panel",
+      "plan"
+    ],
+    "PlanSheet": [
+      "context",
+      "plan",
+      "Panel"
+    ],
+    "FirstVisit": [
+      "context"
+    ],
+    "MorningWalk": [
+      "context",
+      "plan"
+    ],
+    "FieldGuide": [
+      "context"
+    ],
+    "YardHeader": [
+      "context",
+      "Mark"
+    ],
+    "YardFooter": [
+      "context",
+      "Mark"
+    ],
+    "Mark": [],
+    "Panel": [],
+    "Site": [
+      "context",
+      "YardHeader",
+      "Poster",
+      "Schedule",
+      "FirstVisit",
+      "FieldGuide",
+      "YardFooter",
+      "PlanSheet",
+      "VisitDetails"
+    ],
+    "Guide": [
+      "context",
+      "YardHeader",
+      "MorningWalk",
+      "FieldGuide",
+      "YardFooter",
+      "PlanSheet",
+      "VisitDetails"
+    ]
+  },
+  "files": {
+    "FieldGuide.tsx": "3cb08528b92c8db8089f9ef5c47ce2ce8fc809a13580cf260fe07b39756d68b4",
+    "FirstVisit.tsx": "71da1f4ffa344815466a213416d4ff2691296d39fe30648c0cb1502842bb57fe",
+    "Guide.tsx": "1db7ccd8ab4ccda7f018e8ed9293e5d2cb34f8d51a31de27801aa33a7b4d9329",
+    "Mark.tsx": "8ee44dbb851bb9f6c5fd5690f1df2a3d14618b0f3e7b8f08a36e3eaaabdffde4",
+    "MorningWalk.tsx": "963e5039544377a5053f18dd8b3320e5d5bffb4e425421d57a5df754214c2f16",
+    "Panel.tsx": "052bc20ad7d603cd61e5b7eb1d0101f62c378ff1bd5a8322b071cfd46f7ce307",
+    "PlanSheet.tsx": "9a1af13f478e57c81f1c762f0fccc7b9b12124ae03a1d052d305e96c32ab6838",
+    "Poster.tsx": "27679a049f00b2df43ffb6082d205a40445c51ac88647ec1728aa27559dfbc4f",
+    "Schedule.tsx": "8fbc5fb242f166c3a95bfbd8a362d6b0db62dd4e68310535d41453df4b623d7c",
+    "Site.tsx": "9e571421c01b9ee1587f3a4edf322823fe4c5a0637978e32debf1229f942dd85",
+    "VisitCard.tsx": "6a12feace8f9ab25c9ee401bebb3b6dec581de61eab23feff95e9c5ab65fa77b",
+    "VisitDetails.tsx": "dd402c11eef97e9183754de7771a4c9a8b16787b83467150057666dbdd1658d3",
+    "YardFooter.tsx": "c81ab0d837e430392d7a2c3c0049089b49ce07468cad57ba83f498d717081be1",
+    "YardHeader.tsx": "b8ca95546f30b20b502a124107c9901e2423520d56fa1757f9ac3b7ba5831fb2",
+    "context.tsx": "22839fd88f36aaabb85075b015479c9169fffdb534e4cb9e0aa8085f2f424aed",
+    "plan.ts": "23d1658b8a88c902cd401950999273cd2184484b93a99956574ce5d52d8c9e2e",
+    "yard.css": "fb1f4907e20c79525ba609855a4d64b0130b72c0bdc550984baf294bfbf6207b"
+  }
+}

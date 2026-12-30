@@ -70,7 +70,12 @@ export function render(view: View, content: string, resource: { js: string; css:
 <body><div id="event">${content}</div><script type="application/json" id="payload">${json}</script><script type="module" src="${base}${resource.js}"></script></body></html>
 `
 }
-export async function produce(out: string, directory = root + '/production', site = data()) {
+export async function produce(
+  out: string,
+  directory = root + '/production',
+  site = data(),
+  pages = { Site, Guide },
+) {
   const js = await jsFor(directory)
   const css = await readFile(join(directory, 'yard.css'), 'utf8')
   await mkdir(out, { recursive: true })
@@ -84,12 +89,12 @@ export async function produce(out: string, directory = root + '/production', sit
   await cp(root + '/media', join(out, 'media'), { recursive: true })
   await cp(root + '/mark.svg', join(out, 'mark.svg'))
   const view = { site, base: './', guide: false }
-  await writeFile(join(out, 'index.html'), render(view, renderToString(<Site {...view} />), names))
+  await writeFile(join(out, 'index.html'), render(view, renderToString(<pages.Site {...view} />), names))
   const other = { ...view, guide: true, base: '../' }
   await mkdir(join(out, 'guide'), { recursive: true })
   await writeFile(
     join(out, 'guide/index.html'),
-    render(other, renderToString(<Guide {...other} />), names),
+    render(other, renderToString(<pages.Guide {...other} />), names),
   )
   return names
 }

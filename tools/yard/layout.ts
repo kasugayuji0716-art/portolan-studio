@@ -97,7 +97,8 @@ export const sizes = [
   { width: 1024, height: 768 },
 ]
 export async function checkLayouts(inputs: string[], record: string, steps = sizes) {
-  const browser = await chromium.launch({ channel: 'chrome' })
+  // Default GPU rasterization varies even for repeated renders of the same large glyphs.
+  const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-gpu'] })
   const results = []
   await mkdir(record, { recursive: true })
   try {
@@ -136,16 +137,23 @@ export async function checkLayouts(inputs: string[], record: string, steps = siz
           if (!(await page.locator('.oy-transfer').innerText()).includes('12分'))
             info.issues.push('徒歩時間不一致')
           info.issues = [...new Set(info.issues)]
-          if (index === 0) results.push({ page: directory ? 'guide' : 'index', ...info, png: sha(shot) })
+          if (index === 0)
+            results.push({
+              page: directory ? 'guide' : 'index',
+              ...info,
+              png: sha(shot),
+              compared: [] as string[],
+            })
           if (index > 0) {
             if (info.issues.length) throw Error(name + ' 組み立て後の問題 ' + info.issues.join('/'))
+            results.at(-1)!.compared.push(sha(shot))
             if (!snapshots[0].equals(shot)) throw Error(name + ' 画面が一致しません。')
           }
           await page.close()
         }
       }
     }
-    return { browser: browser.version(), results }
+    return { browser: browser.version(), renderer: 'chrome --disable-gpu', results }
   } finally {
     await browser.close()
   }

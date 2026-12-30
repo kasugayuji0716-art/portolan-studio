@@ -30,7 +30,9 @@
     "edition:reuse": "tsx tools/edition/commission.ts",
     "edition:rebuild": "tsx tools/edition/build.ts",
     "yard:draft": "tsx tools/yard/draft.ts",
-    "yard:check": "tsx tools/yard/check.ts"
+    "yard:check": "tsx tools/yard/check.ts",
+    "yard:extract": "tsx tools/yard/register.ts",
+    "yard:compare": "npm run yard:extract && tsx tools/yard/roundtrip.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

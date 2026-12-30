@@ -1,0 +1,43 @@
+{
+  "model": "gpt-6.3-astra",
+  "origin": "session",
+  "sourceCommit": "094beca9ea31a234b65a3d985fc5128b35fe6b28",
+  "decision": "金工からガラスへ移れることを完成ページで確認してから、単独で差し替えられる動作を部品として切り出す。時刻の判定は一か所で共有し、見た目の規則と一緒に版を固定する。",
+  "extras": [
+    {
+      "block": "FirstVisit",
+      "name": "午前コースへの入口",
+      "from": "observe",
+      "source": ["route", "landscape-introduction"],
+      "reason": "時間から選べない人には、制作中の素材と二軒を回る提案を並べて見せる。"
+    },
+    {
+      "block": "MorningWalk",
+      "name": "二軒を巡る午前コース",
+      "from": "new",
+      "source": ["route"],
+      "reason": "最初の一軒を決めづらい人に、開始から移動、次の見学までの一例を示す。二軒とも入る場合だけ予定をまとめて追加する。"
+    },
+    {
+      "block": "YardFooter",
+      "name": "催事の注記と操作結果",
+      "from": "adapt",
+      "source": ["site-footer"],
+      "reason": "架空の催事で予約は成立しないことを両ページに残す。声で読み上げる選択結果の案内も一つにまとめる。"
+    }
+  ],
+  "parts": [
+    { "id": "Poster", "inside": [], "contract": "写真に対応する工房へ移動する。写真を切り替えてもイベントの日付を残す。" },
+    { "id": "Schedule", "inside": [], "contract": "種類を絞り、別の日に切り替えても、すでに選んだ見学回を残す。" },
+    { "id": "VisitCard", "inside": ["Advice"], "contract": "前後両方の予定に対して徒歩時間を含めて判定する。移動不足や満席の回は保存しない。" },
+    { "id": "VisitDetails", "inside": [], "contract": "詳細を閉じたら、元の写真にフォーカスを戻す。" },
+    { "id": "PlanSheet", "inside": ["DownloadPlan"], "contract": "二日分を時系列で出す。移動の合計は日をまたがず、保存内容と表示を合わせる。" },
+    { "id": "FirstVisit", "inside": [], "contract": "初めての人を同じサイト内の午前コースに案内する。" },
+    { "id": "MorningWalk", "inside": [], "contract": "一軒でも予定が合わない場合は、元の見学プランに何も追加しない。" },
+    { "id": "FieldGuide", "inside": [], "contract": "会期と費用は常に表示し、補足は個別に開閉できる。" },
+    { "id": "YardHeader", "inside": [], "contract": "今見ているページを考慮したリンクと、端末上の見学回の件数を表示する。" },
+    { "id": "YardFooter", "inside": [], "contract": "どのページでも催事の注記があり、冒頭へ戻れる。" }
+  ],
+  "internal": ["Mark", "Panel"],
+  "entries": ["Site", "Guide"]
+}

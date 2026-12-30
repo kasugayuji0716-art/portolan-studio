@@ -17,6 +17,7 @@
   "include": [
     "src",
     "registry/src",
+    "registry/v3",
     "scripts",
     "server",
     "tests",
