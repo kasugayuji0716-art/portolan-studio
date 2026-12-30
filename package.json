@@ -24,7 +24,9 @@
     "edition:preview": "tsx tools/edition/preview.ts",
     "edition:serve": "vite preview --host localhost --port 5178 --strictPort --outDir out",
     "edition:finish": "tsx tools/edition/finish.ts",
-    "edition:check": "tsx tools/edition/inspect.ts"
+    "edition:check": "tsx tools/edition/inspect.ts",
+    "edition:divide": "tsx tools/edition/divide.ts",
+    "edition:extract": "tsx tools/edition/register.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

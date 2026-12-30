@@ -1,0 +1,64 @@
+{
+  "inputCommit": "960c9448f5f4b15be989e146617f868b8a7a79f9",
+  "registrySha256": "559905686fcc3dc2b16b621d89417e2c1dbfe9999d1a5f75bf66ddb495218655",
+  "compositionSha256": "eca1ba41d6f91c7feeb3d35b5994ca0a364520bce69283dce29ca7bdf04df162",
+  "files": {
+    "index.html": "3caa659b7589a5d09ef3e0636a294efe7b5ae258b6ef5b0e1d02fd1ac2b157f3",
+    "style.css": "63a0f3032a742e42d9aaebb9d285bfb6f5cb71504b23d9abd7ec88168595142e",
+    "reader.js": "78ac876a29e52a73b8edc99f82d1733f21a2ee616eb7fa39940217bcf864de65",
+    "media/kiri.webp": "6b6f5c50c61def9097c99fc2264c66ee93b98973ac5ac8b40289de7377423adc",
+    "media/yoi.webp": "f457a070dbc7e9276d84045a742f5b7e8bb16243f9ee618456dd985a4493ecbe",
+    "media/michi.webp": "7b87181f889baf11868c139d17edc84d6c2b3682a2e09f5b1a75f9807818e379",
+    "media/ura.webp": "d1c3b8abb5d32397dd57568f74bf860d70e90e64fec890fdfa151111789eb7f1",
+    "media/nami.webp": "a402608bcffe833d5b0f2c00dcfdc9ee538025a175d93cfdd69128278ef7a051",
+    "media/niwa.webp": "8bab8ca8b3c402b0f45876e541ca2141b6d138fec726392be2ed97362cd11089",
+    "media/akari.webp": "a1fdbe4d67255de3a2ad374a5f5851b694951da3bee60090ec5ac78c169b512d",
+    "media/sara.webp": "a36a78e596adb722fd6d87408512d10dce6cdbf49e0b807459bea2c832af3d33",
+    "media/cha.webp": "75f7399dd30fce4bbee8267496968c33fb54213e2894c9cf7c49bdb4f4d8a7c1",
+    "media/shoji.webp": "680fe31f146828a21fe1eb2517fa7df5a2c9c68d29078af7e38044614b610faf"
+  },
+  "method": "Chrome · same viewport, full-page PNG byte comparison",
+  "browser": "159.0.8154.113",
+  "widths": [
+    {
+      "width": 1440,
+      "height": 8034,
+      "controls": 21,
+      "images": 10,
+      "issues": [],
+      "pngSha256": "8ada7132fbee7bdf631cd15329e4bfe69ab1ff0675e2d40ec7f7b332fddea44d"
+    },
+    {
+      "width": 390,
+      "height": 8624,
+      "controls": 18,
+      "images": 10,
+      "issues": [],
+      "pngSha256": "bf7f3386c8865bac70af32b3aafb0316883c503871cfc631f900d99a3bb080e2"
+    },
+    {
+      "width": 320,
+      "height": 8114,
+      "controls": 18,
+      "images": 10,
+      "issues": [],
+      "pngSha256": "557c9ff79b3f892fc6554107212a43e470af0a3aa2626b0cdb8c2117a0c1d870"
+    },
+    {
+      "width": 768,
+      "height": 6569,
+      "controls": 21,
+      "images": 10,
+      "issues": [],
+      "pngSha256": "64dc3afb6a08c789a679a0b78078926229007648b727fa4e28c653689bbfa794"
+    },
+    {
+      "width": 1024,
+      "height": 6681,
+      "controls": 21,
+      "images": 10,
+      "issues": [],
+      "pngSha256": "7bdf21d9e01cb4fe90b6baafd6d61616118272b99a2cd37bc2ee5b1a2ff02e51"
+    }
+  ]
+}

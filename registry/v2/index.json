@@ -1,0 +1,1219 @@
+{
+  "contract": "portolan.parts/2",
+  "version": "2.0.0",
+  "snapshot": "960c9448f5f4b15be989e146617f868b8a7a79f9",
+  "sourceDocument": "3caa659b7589a5d09ef3e0636a294efe7b5ae258b6ef5b0e1d02fd1ac2b157f3",
+  "approach": "各章を独立して再利用できる8部品に分け、時刻と横罫で読み進める流れを統一します。写真と代替テキスト、見出しと写真、表示時刻と機械可読時刻は対応させ、リンク先の変更はページ内の参照関係を保つ場合に限ります。",
+  "cssSha256": "63a0f3032a742e42d9aaebb9d285bfb6f5cb71504b23d9abd7ec88168595142e",
+  "readerSha256": "78ac876a29e52a73b8edc99f82d1733f21a2ee616eb7fa39940217bcf864de65",
+  "parts": [
+    {
+      "id": "section-navigation",
+      "name": "章別ナビゲーション",
+      "segments": [
+        "s01"
+      ],
+      "basis": [
+        "azumi",
+        "itinerary"
+      ],
+      "reasoning": "主要な章への入口と時刻付きの目次は、同じページ内の移動を支えるため一つの部品として扱います。",
+      "responsive": "PCでは主要項目を横に並べ、スマホでは時刻付きの開閉式目次にまとめて44px以上の操作領域を確保します。",
+      "editable": [
+        "label",
+        "destination",
+        "text"
+      ],
+      "invariant": "共通する項目の名称とリンク先を両方のナビゲーションで一致させ、目次の順序を本文に合わせます。",
+      "position": "header",
+      "slots": [
+        {
+          "key": "mast-place-destination",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "mast-place-label",
+          "kind": "label",
+          "element": "a"
+        },
+        {
+          "key": "span-text",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "span-text-2",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "mast-nav-label",
+          "kind": "label",
+          "element": "nav"
+        },
+        {
+          "key": "a-destination",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "a-destination-2",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-2",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "a-destination-3",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-3",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "a-destination-4",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-4",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "span-text-3",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "nav-label",
+          "kind": "label",
+          "element": "nav"
+        },
+        {
+          "key": "a-destination-5",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-5",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "small-text",
+          "kind": "text",
+          "element": "small"
+        },
+        {
+          "key": "a-destination-6",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-6",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "small-text-2",
+          "kind": "text",
+          "element": "small"
+        },
+        {
+          "key": "a-destination-7",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-7",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "small-text-3",
+          "kind": "text",
+          "element": "small"
+        },
+        {
+          "key": "a-destination-8",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-8",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "small-text-4",
+          "kind": "text",
+          "element": "small"
+        },
+        {
+          "key": "a-destination-9",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-9",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "small-text-5",
+          "kind": "text",
+          "element": "small"
+        }
+      ],
+      "templateSha256": "489af7cdb517ad9b07319112f08a0854953ee6eb738c5445ed500cd0180e6420",
+      "anchors": [
+        "top"
+      ],
+      "links": [
+        "arrival",
+        "rooms",
+        "table",
+        "guide",
+        "morning"
+      ],
+      "behaviors": [
+        "menu"
+      ]
+    },
+    {
+      "id": "scene-carousel",
+      "name": "時間で巡る表紙",
+      "segments": [
+        "s02"
+      ],
+      "basis": [
+        "azumi",
+        "aonagi",
+        "horizon"
+      ],
+      "reasoning": "三つの風景と時刻、共通の見出し、写真送りの操作が連動して最初の印象を作るため、表紙全体を一つにまとめます。",
+      "responsive": "PCでは主被写体の上方に見出しを置き、スマホでは右寄りの縦書きにして被写体を避け、左下の時刻と右下の44px以上の操作領域を保ちます。",
+      "editable": [
+        "photo",
+        "text",
+        "clock",
+        "destination",
+        "label"
+      ],
+      "invariant": "共通の見出しを残し、手動操作に合わせて写真、代替テキスト、時刻、場面名、現在位置を同期させます。",
+      "position": "main",
+      "slots": [
+        {
+          "key": "cover-photo-src",
+          "kind": "src",
+          "element": "img"
+        },
+        {
+          "key": "cover-photo-alt",
+          "kind": "alt",
+          "element": "img"
+        },
+        {
+          "key": "time-clock",
+          "kind": "clock",
+          "element": "time"
+        },
+        {
+          "key": "span-text",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "cover-photo-src-2",
+          "kind": "src",
+          "element": "img"
+        },
+        {
+          "key": "cover-photo-alt-2",
+          "kind": "alt",
+          "element": "img"
+        },
+        {
+          "key": "time-clock-2",
+          "kind": "clock",
+          "element": "time"
+        },
+        {
+          "key": "span-text-2",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "cover-photo-src-3",
+          "kind": "src",
+          "element": "img"
+        },
+        {
+          "key": "cover-photo-alt-3",
+          "kind": "alt",
+          "element": "img"
+        },
+        {
+          "key": "time-clock-3",
+          "kind": "clock",
+          "element": "time"
+        },
+        {
+          "key": "span-text-3",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "inn-name-text",
+          "kind": "text",
+          "element": "h1"
+        },
+        {
+          "key": "p-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "cover-read-destination",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "span-text-4",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "button-label",
+          "kind": "label",
+          "element": "button"
+        },
+        {
+          "key": "button-label-2",
+          "kind": "label",
+          "element": "button"
+        }
+      ],
+      "templateSha256": "0150e7aad32f86962cf8626e06152cf072ce6633bc00478c5c91912d87d23cb8",
+      "anchors": [
+        "inn-name"
+      ],
+      "links": [
+        "arrival"
+      ],
+      "behaviors": [
+        "cycle"
+      ]
+    },
+    {
+      "id": "landscape-introduction",
+      "name": "全景と近景の導入",
+      "segments": [
+        "s03"
+      ],
+      "basis": [
+        "editorial",
+        "aonagi",
+        "itinerary",
+        "story"
+      ],
+      "reasoning": "場所を紹介する文章と遠景から細部へ視線を移す二枚の写真で、独立した導入章を構成できます。",
+      "responsive": "PCでは見出しと本文を並べて横長の主写真に縦長の近景を添え、スマホでは文章を先に読める順に積みながら写真の大小を保ちます。",
+      "editable": [
+        "text",
+        "clock",
+        "photo"
+      ],
+      "invariant": "章の時刻と見出しに続けて場所の全景を示し、同じ場所の細部を補助写真と短い一文で伝えます。",
+      "position": "main",
+      "slots": [
+        {
+          "key": "time-clock",
+          "kind": "clock",
+          "element": "time"
+        },
+        {
+          "key": "span-text",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "arrival-title-text",
+          "kind": "text",
+          "element": "h2"
+        },
+        {
+          "key": "arrival-title-text-2",
+          "kind": "text",
+          "element": "h2"
+        },
+        {
+          "key": "p-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-2",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-3",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-4",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-5",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-6",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "img-src",
+          "kind": "src",
+          "element": "img"
+        },
+        {
+          "key": "img-alt",
+          "kind": "alt",
+          "element": "img"
+        },
+        {
+          "key": "span-text-2",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "span-text-3",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "img-src-2",
+          "kind": "src",
+          "element": "img"
+        },
+        {
+          "key": "img-alt-2",
+          "kind": "alt",
+          "element": "img"
+        },
+        {
+          "key": "arrival-verse-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "arrival-verse-text-2",
+          "kind": "text",
+          "element": "p"
+        }
+      ],
+      "templateSha256": "dd73e848d00555fbba75a74cb3347c637d9fee2996281fcb86ff69b7ed30dd46",
+      "anchors": [
+        "arrival",
+        "arrival-title"
+      ],
+      "links": [],
+      "behaviors": []
+    },
+    {
+      "id": "paired-comparison",
+      "name": "二項目の比較",
+      "segments": [
+        "s04"
+      ],
+      "basis": [
+        "gallery",
+        "key-facts",
+        "itinerary"
+      ],
+      "reasoning": "二つの候補と共通の料金条件をまとめることで、写真、仕様、価格を同じ基準で比較できます。",
+      "responsive": "PCでは二列を等幅にして写真と仕様の位置をそろえ、スマホでは各候補を同じ項目順で縦に並べて両方を常時表示します。",
+      "editable": [
+        "text",
+        "clock",
+        "photo",
+        "destination"
+      ],
+      "invariant": "各候補の写真と名称を対応させ、仕様の順序と料金単位を統一し、共通条件と詳細へのリンクを比較の末尾に置きます。",
+      "position": "main",
+      "slots": [
+        {
+          "key": "time-clock",
+          "kind": "clock",
+          "element": "time"
+        },
+        {
+          "key": "span-text",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "rooms-title-text",
+          "kind": "text",
+          "element": "h2"
+        },
+        {
+          "key": "p-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-2",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-3",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "img-src",
+          "kind": "src",
+          "element": "img"
+        },
+        {
+          "key": "img-alt",
+          "kind": "alt",
+          "element": "img"
+        },
+        {
+          "key": "garden-name-text",
+          "kind": "text",
+          "element": "h3"
+        },
+        {
+          "key": "p-text-4",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "rooms-text-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "dt-text",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "dd-text",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "dd-text-2",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "dt-text-2",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "dd-text-3",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "dt-text-3",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "dd-text-4",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "span-text-2",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "strong-text",
+          "kind": "text",
+          "element": "strong"
+        },
+        {
+          "key": "small-text",
+          "kind": "text",
+          "element": "small"
+        },
+        {
+          "key": "img-src-2",
+          "kind": "src",
+          "element": "img"
+        },
+        {
+          "key": "img-alt-2",
+          "kind": "alt",
+          "element": "img"
+        },
+        {
+          "key": "light-name-text",
+          "kind": "text",
+          "element": "h3"
+        },
+        {
+          "key": "p-text-5",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "rooms-text-text-2",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "dt-text-4",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "dd-text-5",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "dd-text-6",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "dt-text-5",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "dd-text-7",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "dt-text-6",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "dd-text-8",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "span-text-3",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "strong-text-2",
+          "kind": "text",
+          "element": "strong"
+        },
+        {
+          "key": "small-text-2",
+          "kind": "text",
+          "element": "small"
+        },
+        {
+          "key": "p-text-6",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "paper-link-destination",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "paper-link-text",
+          "kind": "text",
+          "element": "a"
+        }
+      ],
+      "templateSha256": "6eff8e02f510667eedebf116a65d26d7c8f4c3a0e064a25414e550b6823d5dd6",
+      "anchors": [
+        "rooms",
+        "rooms-title",
+        "garden-name",
+        "light-name"
+      ],
+      "links": [
+        "guide"
+      ],
+      "behaviors": []
+    },
+    {
+      "id": "evening-story",
+      "name": "夕景の二場面",
+      "segments": [
+        "s05"
+      ],
+      "basis": [
+        "editorial",
+        "aonagi",
+        "itinerary",
+        "story"
+      ],
+      "reasoning": "夕食と食後を同じ背景の中で大小の写真と二つの時刻でつなぎ、一続きの体験として読めるためです。",
+      "responsive": "PCでは主写真と本文を並べて小さな写真を次の場面に添え、スマホでは各写真と対応する文章を近づけて時系列に積みます。",
+      "editable": [
+        "photo",
+        "text",
+        "clock"
+      ],
+      "invariant": "濃色の背景を章全体に敷き、最初の場面を主見出しと大きな写真で、後の場面を小見出しと小さな写真で示します。",
+      "position": "main",
+      "slots": [
+        {
+          "key": "img-src",
+          "kind": "src",
+          "element": "img"
+        },
+        {
+          "key": "img-alt",
+          "kind": "alt",
+          "element": "img"
+        },
+        {
+          "key": "figcaption-text",
+          "kind": "text",
+          "element": "figcaption"
+        },
+        {
+          "key": "time-clock",
+          "kind": "clock",
+          "element": "time"
+        },
+        {
+          "key": "span-text",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "supper-title-text",
+          "kind": "text",
+          "element": "h2"
+        },
+        {
+          "key": "supper-title-text-2",
+          "kind": "text",
+          "element": "h2"
+        },
+        {
+          "key": "supper-prose-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "supper-prose-text-2",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-2",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "img-src-2",
+          "kind": "src",
+          "element": "img"
+        },
+        {
+          "key": "img-alt-2",
+          "kind": "alt",
+          "element": "img"
+        },
+        {
+          "key": "supper-smalltime-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "time-clock-2",
+          "kind": "clock",
+          "element": "time"
+        },
+        {
+          "key": "h3-text",
+          "kind": "text",
+          "element": "h3"
+        },
+        {
+          "key": "p-text-3",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-4",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-5",
+          "kind": "text",
+          "element": "p"
+        }
+      ],
+      "templateSha256": "2c64c565426e21f1db48d6bf84903e6876e45f4e7e7cffb57c9ede2e10af5c8e",
+      "anchors": [
+        "table",
+        "supper-title"
+      ],
+      "links": [],
+      "behaviors": []
+    },
+    {
+      "id": "portrait-story",
+      "name": "縦写真と朝の物語",
+      "segments": [
+        "s06"
+      ],
+      "basis": [
+        "editorial",
+        "aonagi",
+        "itinerary",
+        "story"
+      ],
+      "reasoning": "一枚の縦写真を中心に朝の情景と次の予定を伝え、実用案内へ誘導する章として独立しています。",
+      "responsive": "PCでは本文と縦写真を左右に配置し、スマホでは一列にして写真の縦構図とキャプションの近さを保ちます。",
+      "editable": [
+        "text",
+        "clock",
+        "destination",
+        "photo"
+      ],
+      "invariant": "明るい余白の中で主見出しと縦写真を対応させ、次の予定を別の時刻付き小見出しで示してから案内へつなぎます。",
+      "position": "main",
+      "slots": [
+        {
+          "key": "time-clock",
+          "kind": "clock",
+          "element": "time"
+        },
+        {
+          "key": "span-text",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "morning-title-text",
+          "kind": "text",
+          "element": "h2"
+        },
+        {
+          "key": "morning-title-text-2",
+          "kind": "text",
+          "element": "h2"
+        },
+        {
+          "key": "p-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-2",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-3",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "time-clock-2",
+          "kind": "clock",
+          "element": "time"
+        },
+        {
+          "key": "span-text-2",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "p-text-4",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "paper-link-destination",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "paper-link-text",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "img-src",
+          "kind": "src",
+          "element": "img"
+        },
+        {
+          "key": "img-alt",
+          "kind": "alt",
+          "element": "img"
+        },
+        {
+          "key": "figcaption-text",
+          "kind": "text",
+          "element": "figcaption"
+        }
+      ],
+      "templateSha256": "951da1ba46443169ce336f81be56309f6d9dab8467b1dc552269addefc366b74",
+      "anchors": [
+        "morning",
+        "morning-title"
+      ],
+      "links": [
+        "guide"
+      ],
+      "behaviors": []
+    },
+    {
+      "id": "visitor-information",
+      "name": "利用条件と補足案内",
+      "segments": [
+        "s07"
+      ],
+      "basis": [
+        "key-facts",
+        "questions",
+        "invitation"
+      ],
+      "reasoning": "利用判断に必要な条件と任意で確認する補足をまとめ、候補の比較へ戻れる案内として再利用できます。",
+      "responsive": "PCでは導入と条件一覧を左右に分け、スマホでは導入、条件一覧、開閉式の補足の順に並べて項目名と値の対応を保ちます。",
+      "editable": [
+        "text",
+        "destination"
+      ],
+      "invariant": "料金単位と主要条件は常に表示し、補足だけを開閉式にして、名称、料金、時刻を対応する章と一致させます。",
+      "position": "main",
+      "slots": [
+        {
+          "key": "stay-eyebrow-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "stay-title-text",
+          "kind": "text",
+          "element": "h2"
+        },
+        {
+          "key": "p-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-2",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "p-text-3",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "paper-link-destination",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "paper-link-text",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "dt-text",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "span-text",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "strong-text",
+          "kind": "text",
+          "element": "strong"
+        },
+        {
+          "key": "span-text-2",
+          "kind": "text",
+          "element": "span"
+        },
+        {
+          "key": "strong-text-2",
+          "kind": "text",
+          "element": "strong"
+        },
+        {
+          "key": "small-text",
+          "kind": "text",
+          "element": "small"
+        },
+        {
+          "key": "dt-text-2",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "dd-text",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "dt-text-3",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "dd-text-2",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "dt-text-4",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "dd-text-3",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "small-text-2",
+          "kind": "text",
+          "element": "small"
+        },
+        {
+          "key": "dt-text-5",
+          "kind": "text",
+          "element": "dt"
+        },
+        {
+          "key": "dd-text-4",
+          "kind": "text",
+          "element": "dd"
+        },
+        {
+          "key": "small-text-3",
+          "kind": "text",
+          "element": "small"
+        },
+        {
+          "key": "h3-text",
+          "kind": "text",
+          "element": "h3"
+        },
+        {
+          "key": "summary-text",
+          "kind": "text",
+          "element": "summary"
+        },
+        {
+          "key": "p-text-4",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "summary-text-2",
+          "kind": "text",
+          "element": "summary"
+        },
+        {
+          "key": "p-text-5",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "summary-text-3",
+          "kind": "text",
+          "element": "summary"
+        },
+        {
+          "key": "p-text-6",
+          "kind": "text",
+          "element": "p"
+        }
+      ],
+      "templateSha256": "ce05b39d7d0d90e6253948bd6daef9acc59c73ab29b3ff0dbeedacb48c7c4b09",
+      "anchors": [
+        "guide",
+        "stay-title"
+      ],
+      "links": [
+        "rooms"
+      ],
+      "behaviors": [
+        "disclosure"
+      ]
+    },
+    {
+      "id": "site-footer",
+      "name": "末尾の案内と注記",
+      "segments": [
+        "s08"
+      ],
+      "basis": [
+        "invitation",
+        "original"
+      ],
+      "reasoning": "読み終えた人が各章や表紙へ戻る操作と、サイトの性質を伝える注記をページ末尾の役割としてまとめます。",
+      "responsive": "PCでは名称、章へのリンク、先頭へ戻る操作を横に並べ、スマホではリンクを折り返しても末尾の注記と重ならないようにします。",
+      "editable": [
+        "label",
+        "destination",
+        "text"
+      ],
+      "invariant": "名称と上向きの操作は同じページ先頭を参照し、章へのリンクの後に作品の位置づけと受付の有無を明記します。",
+      "position": "footer",
+      "slots": [
+        {
+          "key": "colophon-brand-destination",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "colophon-brand-label",
+          "kind": "label",
+          "element": "a"
+        },
+        {
+          "key": "p-text",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "small-text",
+          "kind": "text",
+          "element": "small"
+        },
+        {
+          "key": "colophon-nav-label",
+          "kind": "label",
+          "element": "nav"
+        },
+        {
+          "key": "a-destination",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "a-destination-2",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-2",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "a-destination-3",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-3",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "a-destination-4",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-4",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "a-destination-5",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "a-text-5",
+          "kind": "text",
+          "element": "a"
+        },
+        {
+          "key": "colophon-up-destination",
+          "kind": "destination",
+          "element": "a"
+        },
+        {
+          "key": "colophon-up-label",
+          "kind": "label",
+          "element": "a"
+        },
+        {
+          "key": "p-text-2",
+          "kind": "text",
+          "element": "p"
+        },
+        {
+          "key": "small-text-2",
+          "kind": "text",
+          "element": "small"
+        }
+      ],
+      "templateSha256": "b9f28a6c18e09fc88013d2887f8c466e20aa2ec96e1602fed8525d84cdf39f78",
+      "anchors": [],
+      "links": [
+        "top",
+        "arrival",
+        "rooms",
+        "table",
+        "morning",
+        "guide"
+      ],
+      "behaviors": []
+    }
+  ]
+}
