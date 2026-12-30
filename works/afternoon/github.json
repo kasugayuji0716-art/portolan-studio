@@ -1,0 +1,33 @@
+{
+  "base": {
+    "mode": "github",
+    "revision": "1c629092caaf08d1e908e41ca5e376f01ca1bdec",
+    "digest": "60c7d106a6a7d360fe70139763ccb11e7eb5de8bba3a2b150a168998d524d540",
+    "files": 18,
+    "components": 10
+  },
+  "supplement": {
+    "mode": "github",
+    "revision": "853d27bbe704b46e0b668ab0f2e751d59e0b4bce",
+    "digest": "0c341d427cc50972cd337cf75d501b8f0b0a4cffd330079c6ee9f1e6bcb6d374",
+    "files": 4,
+    "component": "CourseCompare",
+    "reused": [
+      "YardHeader",
+      "FieldGuide",
+      "YardFooter",
+      "PlanSheet",
+      "VisitDetails"
+    ]
+  },
+  "assets": {
+    "event": {
+      "css": "design-fb1f4907e2.css",
+      "js": "reader-9c1689875a.js"
+    },
+    "afternoon": {
+      "js": "reader-2eb78c0190.js",
+      "css": "design-28ee4b20ef.css"
+    }
+  }
+}

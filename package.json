@@ -7,7 +7,7 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "vite --host localhost --port 5176 --strictPort",
+    "dev": "npm run build && npm run preview",
     "bridge": "tsx server/astra.ts",
     "bridge:codex": "tsx server/astra.ts --codex",
     "references:read": "tsx registry/src/harvest.ts",
@@ -15,9 +15,9 @@
     "registry:pack": "tsx registry/src/pack.ts",
     "check": "tsc --noEmit",
     "test": "vitest run --dir tests",
-    "build": "npm run check && vite build && tsx scripts/pack-site.ts",
-    "preview": "vite preview --host localhost --port 4176 --strictPort",
-    "e2e": "playwright test",
+    "build": "npm run check && npm run build:gallery && tsx tools/yard/deliver.ts",
+    "preview": "vite preview --config studio/vite.config.ts",
+    "e2e": "playwright test --config playwright.yard.config.ts",
     "e2e:bridge": "PORTOLAN_BRIDGE_TEST=1 playwright test",
     "edition:prompt": "tsx tools/edition/create.ts",
     "edition:generate": "tsx tools/edition/create.ts --generate",
@@ -39,7 +39,19 @@
     "yard:apply": "tsx tools/yard/afternoon.ts",
     "yard:promote": "tsx tools/yard/promote.ts",
     "yard:feature-check": "tsx tools/yard/inspect-feature.ts",
-    "yard:feature-compare": "npm run yard:promote && tsx tools/yard/replay-feature.ts"
+    "yard:feature-compare": "npm run yard:promote && tsx tools/yard/replay-feature.ts",
+    "dev:archive": "vite --host localhost --port 5176 --strictPort",
+    "preview:archive": "vite preview --host localhost --port 4176 --strictPort",
+    "build:archive": "npm run check && vite build && tsx scripts/pack-site.ts",
+    "e2e:archive": "playwright test",
+    "build:gallery": "vite build --config studio/vite.config.ts",
+    "yard:run": "tsx tools/yard/pipeline.ts",
+    "yard:approve": "tsx tools/yard/reviewed.ts",
+    "yard:capture": "tsx tools/yard/capture.ts",
+    "build:public": "npm run check && npm run build:gallery && tsx tools/yard/deliver.ts --github",
+    "e2e:live": "PORTOLAN_LIVE=1 playwright test --config playwright.yard.config.ts",
+    "yard:surfaces": "tsx tools/yard/surfaces.ts",
+    "verify:live": "tsx tools/yard/verify-live.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

@@ -1,0 +1,384 @@
+{
+  "mode": "github",
+  "kind": "verification-replay",
+  "jobs": [
+    {
+      "id": "brief",
+      "label": "依頼と参考先",
+      "requires": [],
+      "attempts": 1,
+      "state": "passed"
+    },
+    {
+      "id": "design",
+      "label": "Astra の構成案",
+      "requires": [
+        "brief"
+      ],
+      "attempts": 1,
+      "state": "passed"
+    },
+    {
+      "id": "facts",
+      "label": "徒歩時間の確認",
+      "requires": [
+        "brief"
+      ],
+      "attempts": 2,
+      "state": "passed"
+    },
+    {
+      "id": "draft",
+      "label": "完成サイトの組み立て",
+      "requires": [
+        "design",
+        "facts"
+      ],
+      "attempts": 1,
+      "state": "passed"
+    },
+    {
+      "id": "layout",
+      "label": "Chrome で画面検査",
+      "requires": [
+        "draft"
+      ],
+      "attempts": 2,
+      "state": "passed"
+    },
+    {
+      "id": "registry",
+      "label": "部品の抽出と照合",
+      "requires": [
+        "layout"
+      ],
+      "attempts": 1,
+      "state": "passed"
+    },
+    {
+      "id": "campaign",
+      "label": "午後の特集を追加",
+      "requires": [
+        "registry",
+        "facts"
+      ],
+      "attempts": 1,
+      "state": "passed"
+    },
+    {
+      "id": "compare",
+      "label": "再構成と操作の比較",
+      "requires": [
+        "campaign"
+      ],
+      "attempts": 1,
+      "state": "passed"
+    },
+    {
+      "id": "package",
+      "label": "書き出し候補の固定",
+      "requires": [
+        "compare"
+      ],
+      "attempts": 1,
+      "state": "passed"
+    }
+  ],
+  "events": [
+    {
+      "id": "brief",
+      "attempt": 1,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "brief",
+      "attempt": 1,
+      "state": "passed",
+      "note": "3ページを観察。要求と出典の対応を照合。"
+    },
+    {
+      "id": "design",
+      "attempt": 1,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "design",
+      "attempt": 1,
+      "state": "passed",
+      "note": "gpt-6.3-astra の保存済み判断を検査。7件の主要部品と6工房のコピー。"
+    },
+    {
+      "id": "facts",
+      "attempt": 1,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "facts",
+      "attempt": 1,
+      "state": "failed",
+      "note": "未確認の経路 forge:glass"
+    },
+    {
+      "id": "draft",
+      "attempt": 0,
+      "state": "blocked",
+      "note": "facts"
+    },
+    {
+      "id": "layout",
+      "attempt": 0,
+      "state": "blocked",
+      "note": "draft"
+    },
+    {
+      "id": "registry",
+      "attempt": 0,
+      "state": "blocked",
+      "note": "layout"
+    },
+    {
+      "id": "campaign",
+      "attempt": 0,
+      "state": "blocked",
+      "note": "registry, facts"
+    },
+    {
+      "id": "compare",
+      "attempt": 0,
+      "state": "blocked",
+      "note": "campaign"
+    },
+    {
+      "id": "package",
+      "attempt": 0,
+      "state": "blocked",
+      "note": "compare"
+    },
+    {
+      "id": "facts",
+      "attempt": 1,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "draft",
+      "attempt": 0,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "layout",
+      "attempt": 0,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "registry",
+      "attempt": 0,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "campaign",
+      "attempt": 0,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "compare",
+      "attempt": 0,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "package",
+      "attempt": 0,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "facts",
+      "attempt": 2,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "facts",
+      "attempt": 2,
+      "state": "passed",
+      "note": "往復とも片道12分の回答を反映。15区間を確認。"
+    },
+    {
+      "id": "draft",
+      "attempt": 1,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "draft",
+      "attempt": 1,
+      "state": "passed",
+      "note": "36回を掲載。移動に7分不足。代わりに11:30を提案。"
+    },
+    {
+      "id": "layout",
+      "attempt": 1,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "layout",
+      "attempt": 1,
+      "state": "failed",
+      "note": "FORGING　/　金工\n灯町鍛造所 の操作領域 144.73×43.78"
+    },
+    {
+      "id": "registry",
+      "attempt": 0,
+      "state": "blocked",
+      "note": "layout"
+    },
+    {
+      "id": "campaign",
+      "attempt": 0,
+      "state": "blocked",
+      "note": "registry"
+    },
+    {
+      "id": "compare",
+      "attempt": 0,
+      "state": "blocked",
+      "note": "campaign"
+    },
+    {
+      "id": "package",
+      "attempt": 0,
+      "state": "blocked",
+      "note": "compare"
+    },
+    {
+      "id": "layout",
+      "attempt": 1,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "registry",
+      "attempt": 0,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "campaign",
+      "attempt": 0,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "compare",
+      "attempt": 0,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "package",
+      "attempt": 0,
+      "state": "waiting",
+      "note": "再計算の対象"
+    },
+    {
+      "id": "layout",
+      "attempt": 2,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "layout",
+      "attempt": 2,
+      "state": "passed",
+      "note": "最小高を48pxに修正。10画面を検査。"
+    },
+    {
+      "id": "registry",
+      "attempt": 1,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "registry",
+      "attempt": 1,
+      "state": "passed",
+      "note": "10部品を抽出。18ファイルで固定版と一致。"
+    },
+    {
+      "id": "campaign",
+      "attempt": 1,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "campaign",
+      "attempt": 1,
+      "state": "passed",
+      "note": "5部品を共用。比較部品を1件追加し、3通りを抽出。"
+    },
+    {
+      "id": "compare",
+      "attempt": 1,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "compare",
+      "attempt": 1,
+      "state": "passed",
+      "note": "分解前と再構成後の全画面PNG 15組が一致。追加・代替・競合を検査。"
+    },
+    {
+      "id": "package",
+      "attempt": 1,
+      "state": "running",
+      "note": ""
+    },
+    {
+      "id": "package",
+      "attempt": 1,
+      "state": "passed",
+      "note": "23ファイルの内容を固定。公開には承認が必要。"
+    }
+  ],
+  "evidence": {
+    "matched": 3,
+    "confirmed": 12,
+    "alternatives": 690,
+    "pairs": 15,
+    "cssBefore": 43.78125,
+    "cssAfter": 48
+  },
+  "registry": {
+    "base": {
+      "mode": "github",
+      "revision": "1c629092caaf08d1e908e41ca5e376f01ca1bdec",
+      "digest": "60c7d106a6a7d360fe70139763ccb11e7eb5de8bba3a2b150a168998d524d540",
+      "files": 18,
+      "components": 10
+    },
+    "supplement": {
+      "mode": "github",
+      "revision": "853d27bbe704b46e0b668ab0f2e751d59e0b4bce",
+      "digest": "0c341d427cc50972cd337cf75d501b8f0b0a4cffd330079c6ee9f1e6bcb6d374",
+      "files": 4,
+      "component": "CourseCompare",
+      "reused": [
+        "YardHeader",
+        "FieldGuide",
+        "YardFooter",
+        "PlanSheet",
+        "VisitDetails"
+      ]
+    }
+  }
+}

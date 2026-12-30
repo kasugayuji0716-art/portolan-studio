@@ -1,11 +1,11 @@
 {
   "mode": "github",
-  "revision": "65065c38eae6675f7149bf10151fff9f14559ed8",
-  "digest": "d9f35b2134e71ea5ac758227ba6a57ba10fe9e4dd263a2169b6143191be18223",
+  "revision": "1c629092caaf08d1e908e41ca5e376f01ca1bdec",
+  "digest": "60c7d106a6a7d360fe70139763ccb11e7eb5de8bba3a2b150a168998d524d540",
   "files": 18,
   "components": 10,
   "filesBuilt": {
     "css": "design-fb1f4907e2.css",
-    "js": "reader-473d5c6bdd.js"
+    "js": "reader-9c1689875a.js"
   }
 }

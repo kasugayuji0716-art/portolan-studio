@@ -25,9 +25,9 @@ export default defineConfig({
   webServer: bridge
     ? [
         { command: 'npm run bridge', port: 4319, reuseExistingServer: true },
-        { command: 'npm run dev', url: 'http://localhost:5176/', reuseExistingServer: true },
+        { command: 'npm run dev:archive', url: 'http://localhost:5176/', reuseExistingServer: true },
       ]
     : live
       ? undefined
-      : { command: 'npm run preview', url: 'http://localhost:4176/', reuseExistingServer: false },
+      : { command: 'npm run preview:archive', url: 'http://localhost:4176/', reuseExistingServer: false },
 })

@@ -2,12 +2,10 @@ import { describe, it, expect } from 'vitest'
 import {
   alternative,
   canAdd,
-  timeline,
   restore,
   totals,
   visits,
   itinerary,
-  pair,
   type Visit,
 } from '../works/open-yard/production/plan'
 import { intake, readProgram, missing, input, checkDirection } from '../tools/yard/intake'
@@ -75,24 +73,33 @@ describe('次の工房へ歩いて間に合うか', () => {
   it('全36回の異なる2回、3回の組み合わせを別の定義と照合する', () => {
     const allowed = (items: Visit[]) => {
       if (items.some((v) => v.full)) return false
-      const ordered = timeline(items)
+      const ordered = [...items].sort((a, b) => a.day - b.day || a.start - b.start)
       if (new Set(items.map((i) => i.day + '-' + i.venue.id)).size !== items.length) return false
       return ordered
         .slice(1)
         .every(
           (v, i) =>
             v.day !== ordered[i].day ||
-            ordered[i].end + ops.walks[pair(v.venue.id, ordered[i].venue.id)]! <= v.start,
+            ordered[i].end + ops.walks[[v.venue.id, ordered[i].venue.id].sort().join(':')]! <= v.start,
         )
+    }
+    function assemble(items: Visit[]) {
+      const accepted: Visit[] = []
+      for (const item of items) {
+        if (canAdd(accepted, item, ops)) return false
+        accepted.push(item)
+      }
+      return true
     }
     let count = 0
     for (let a = 0; a < list.length; a++)
       for (let b = a + 1; b < list.length; b++) {
         const first = list[a],
           second = list[b]
-        if (!first.full) expect(!canAdd([first], second, ops)).toBe(allowed([first, second]))
+        expect(assemble([first, second])).toBe(allowed([first, second]))
         count++
         for (const third of list.slice(b + 1)) {
+          expect(assemble([first, second, third])).toBe(allowed([first, second, third]))
           for (const [before, next, extra] of [
             [first, second, third],
             [first, third, second],
