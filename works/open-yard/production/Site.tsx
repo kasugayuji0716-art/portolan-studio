@@ -344,8 +344,13 @@ function Panel({ close, children, label }: { close: () => void; children: ReactN
   const heading = useId()
   useEffect(() => {
     const el = ref.current!
+    const trigger = document.activeElement
     el.showModal()
-    return () => el.close()
+    return () => {
+      el.close()
+      // React can detach the dialog before Chrome restores its invoker.
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true })
+    }
   }, [])
   return (
     <dialog

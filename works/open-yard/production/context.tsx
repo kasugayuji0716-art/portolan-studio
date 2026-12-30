@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react'
+import { createContext, useContext, useState, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import {
   canAdd,
   restore,
@@ -44,17 +44,36 @@ export function useSchedule({ site, base, guide }: View) {
   const [restored, setRestored] = useState(false)
   const [local, setLocal] = useState(true)
   const [problem, setProblem] = useState<Visit | null>(null)
+  const incoming = useRef<Visit[] | null>(null)
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(site.key)
-      if (saved) pick(restore(JSON.parse(saved), all, ops))
-    } catch {
-      setLocal(false)
+    function sync() {
+      try {
+        const saved = localStorage.getItem(site.key)
+        const appointments = restore(saved ? JSON.parse(saved) : [], all, ops)
+        incoming.current = appointments
+        pick(appointments)
+        setProblem(null)
+      } catch {
+        setLocal(false)
+      }
     }
+    function update(e: StorageEvent) {
+      if (e.key === site.key || e.key === null) sync()
+    }
+    function show(e: PageTransitionEvent) {
+      if (e.persisted) sync()
+    }
+    sync()
     setRestored(true)
+    window.addEventListener('storage', update)
+    window.addEventListener('pageshow', show)
+    return () => {
+      window.removeEventListener('storage', update)
+      window.removeEventListener('pageshow', show)
+    }
   }, [site.key, ops, all])
   useEffect(() => {
-    if (!restored || !local) return
+    if (!restored || !local || selected === incoming.current) return
     try {
       localStorage.setItem(site.key, JSON.stringify(selected.map((v) => v.id)))
     } catch {
