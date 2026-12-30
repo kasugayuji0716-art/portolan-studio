@@ -1,10 +1,11 @@
 {
   "base": "https://kasugayuji0716-art.github.io/portolan-studio/",
-  "source": "cc756409be91735cd9a27f7cd97148a22f253817",
-  "pages": "e5bf1a288c9ddb8847d465709b9ceb699c68b3a6",
-  "deployment": "https://github.com/kasugayuji0716-art/portolan-studio/actions/runs/52700101938",
-  "deployedAt": "2026-12-30T07:07:09Z",
-  "checkedAt": "2026-12-30T07:13:15.550Z",
+  "source": "dd3d8344f53873834a136e2eef1a99fa0f312d85",
+  "pages": "2b5261634e57110a27ef938043dab38c36fde3b5",
+  "library": "42254ec6e19b57338d79e4ca8641c23fe31b8c8c",
+  "deployment": "https://github.com/kasugayuji0716-art/portolan-studio/actions/runs/52708080647",
+  "deployedAt": "2026-12-30T08:03:26Z",
+  "checkedAt": "2026-12-30T08:07:55.240Z",
   "commands": [
     "npm run verify:live",
     "npm run e2e:live",
@@ -15,9 +16,33 @@
     "PC": "Chrome 1440x900",
     "mobile": "Chrome mobile emulation 390x844 DPR2 touch"
   },
-  "passed": 38,
+  "passed": 50,
   "failed": 0,
   "checks": {
+    "制作デモは依頼主の事情から始まり、訪問者、採用した部品、動作確認に進める": [
+      "PC",
+      "mobile"
+    ],
+    "灯待　送迎できない便で保存を止め、二人分の夕食を含む旅程を持ち帰る": [
+      "PC",
+      "mobile"
+    ],
+    "かさね製陶　選んだ型と数量を初回と補充で比較し、入力の不備や送料を確かめる": [
+      "PC",
+      "mobile"
+    ],
+    "岬野鍛造所　研修から質問を引き継ぎ、見学だけのメモを保存できる": [
+      "PC",
+      "mobile"
+    ],
+    "カテゴリから部品、根拠、共用部品と完成サイトを往復する": [
+      "PC",
+      "mobile"
+    ],
+    "設計図で依頼の背景と技術を行き来し、同じ条件で判定を比較する": [
+      "PC",
+      "mobile"
+    ],
     "read-only presentation, device preview, enlargement and three actual sites": [
       "PC",
       "mobile"
@@ -50,7 +75,7 @@
       "PC",
       "mobile"
     ],
-    "filters 43 components by category, level and Japanese or TypeScript search": [
+    "filters components by category, level and Japanese or TypeScript search": [
       "PC",
       "mobile"
     ],
@@ -95,14 +120,6 @@
       "mobile"
     ]
   },
-  "initialRun": {
-    "passed": 37,
-    "failed": 1,
-    "location": "design/cuepin/",
-    "viewport": "PC",
-    "httpStatus": 503,
-    "observation": "GitHub Pages returned a temporary error page. A direct fetch returned HTTP 200 and the expected SHA-256. The entire suite was run again without changes to the tests or deployment."
-  },
   "screenshots": {
     "renderer": "chrome --disable-gpu --disable-partial-raster",
     "viewports": [
@@ -111,29 +128,29 @@
     ],
     "dpr": 1,
     "format": "png",
-    "pairs": 16,
-    "matched": 16,
-    "report": "works/series/live-views.json",
-    "notes": "GPU-accelerated screenshots produced small differences in photo rendering. With software rendering one group of rounded corners initially differed by 1/255. Both sides use the same Chrome flags to avoid partial rasterization for the recorded comparison."
+    "pairs": 44,
+    "matched": 44,
+    "report": "works/commissions/live-views.json",
+    "notes": "The pre-release checks showed slight differences in GPU photo rendering. The paired check uses the same software rendering settings on both sides, with partial rasterization disabled."
   },
   "http200AndMatchingSha256": {
     "manifest": "works/next/pages-manifest.json",
-    "manifestSha256": "914cb3685c5f3a3b9a92caafe1418789d97589436084daef05a754e930a98a7c",
+    "manifestSha256": "3db5b058d359e37104b3c4ebea303fbf3b7266642654e71fc6308a589c091c0d",
     "excluded": [
       ".nojekyll"
     ],
-    "files": 530,
-    "pageUrls": 86,
-    "total": 616,
+    "files": 619,
+    "pageUrls": 101,
+    "total": 720,
     "failed": 0
   },
   "beforePublish": {
-    "unit": 144,
-    "previousLayoutChecks": 1458,
-    "seriesLayoutChecks": 504,
-    "matchingFirstViews": 6,
-    "layoutReport": "works/series/verification.json",
+    "unit": 157,
+    "commissionLayoutChecks": 96,
+    "seriesLayoutChecks": 609,
+    "componentAndRecordChecks": 1620,
+    "layoutReport": "works/commissions/verification.json",
     "libraryReport": "works/next/github.json"
   },
-  "previousRelease": "https://github.com/kasugayuji0716-art/portolan-studio/blob/2a83bc0f08692d8ae8eac1587d07bf1a140f7382/works/live.json"
+  "previousRelease": "https://github.com/kasugayuji0716-art/portolan-studio/blob/dec5d8cebbe357b96c36894fee34ee4c0df9e08b/works/live.json"
 }

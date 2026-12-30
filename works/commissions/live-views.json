@@ -1,0 +1,339 @@
+{
+  "browser": "159.0.8154.113",
+  "renderer": "chrome --disable-gpu --disable-partial-raster",
+  "dpr": 1,
+  "format": "png",
+  "results": [
+    {
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "9d3868d2b636e8054e39254ab65f307ad27639199daa118295c8827e921e6b98",
+        "resized": "9d3868d2b636e8054e39254ab65f307ad27639199daa118295c8827e921e6b98"
+      },
+      "pages": {
+        "initial": "9d3868d2b636e8054e39254ab65f307ad27639199daa118295c8827e921e6b98",
+        "resized": "9d3868d2b636e8054e39254ab65f307ad27639199daa118295c8827e921e6b98"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "1238a133892531b89674b13d3168fb20d9d96b08755150a825381453863f2182",
+        "resized": "1238a133892531b89674b13d3168fb20d9d96b08755150a825381453863f2182"
+      },
+      "pages": {
+        "initial": "1238a133892531b89674b13d3168fb20d9d96b08755150a825381453863f2182",
+        "resized": "1238a133892531b89674b13d3168fb20d9d96b08755150a825381453863f2182"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "brief/kasane/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "e9cc1f39ee4b35ac3f024693e9e982dbcf51b95c61d2255b24a66f11f8b20b6b",
+        "resized": "e9cc1f39ee4b35ac3f024693e9e982dbcf51b95c61d2255b24a66f11f8b20b6b"
+      },
+      "pages": {
+        "initial": "e9cc1f39ee4b35ac3f024693e9e982dbcf51b95c61d2255b24a66f11f8b20b6b",
+        "resized": "e9cc1f39ee4b35ac3f024693e9e982dbcf51b95c61d2255b24a66f11f8b20b6b"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "brief/kasane/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "66531fce9afb52332df5fec45449012fba59f8d198fea73088a8dc23035e21cd",
+        "resized": "66531fce9afb52332df5fec45449012fba59f8d198fea73088a8dc23035e21cd"
+      },
+      "pages": {
+        "initial": "66531fce9afb52332df5fec45449012fba59f8d198fea73088a8dc23035e21cd",
+        "resized": "66531fce9afb52332df5fec45449012fba59f8d198fea73088a8dc23035e21cd"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "brief/misakino/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "920f4ce92250489bd116e5e89e1caf7f7c067c413ed9e37904b5ed69a7f87c50",
+        "resized": "920f4ce92250489bd116e5e89e1caf7f7c067c413ed9e37904b5ed69a7f87c50"
+      },
+      "pages": {
+        "initial": "920f4ce92250489bd116e5e89e1caf7f7c067c413ed9e37904b5ed69a7f87c50",
+        "resized": "920f4ce92250489bd116e5e89e1caf7f7c067c413ed9e37904b5ed69a7f87c50"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "brief/misakino/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "df7c47fe265d04d5264da1b37d90352f54edf43be34b5b559b84e2436bc952e4",
+        "resized": "df7c47fe265d04d5264da1b37d90352f54edf43be34b5b559b84e2436bc952e4"
+      },
+      "pages": {
+        "initial": "df7c47fe265d04d5264da1b37d90352f54edf43be34b5b559b84e2436bc952e4",
+        "resized": "df7c47fe265d04d5264da1b37d90352f54edf43be34b5b559b84e2436bc952e4"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "library/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "43ab6154d1e6c936dbd2429c22f8533b0901f306b1d67f3170aee8d1b5c58c15",
+        "resized": "43ab6154d1e6c936dbd2429c22f8533b0901f306b1d67f3170aee8d1b5c58c15"
+      },
+      "pages": {
+        "initial": "43ab6154d1e6c936dbd2429c22f8533b0901f306b1d67f3170aee8d1b5c58c15",
+        "resized": "43ab6154d1e6c936dbd2429c22f8533b0901f306b1d67f3170aee8d1b5c58c15"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "library/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "b72f3b05d04abadb22014106f4c974dfff0db55ec0ce9f9dcc1ebf487fd4a562",
+        "resized": "d405267e9f9af237704631556332a23606445fd5d47ebcb74a11f34c614c4c2d"
+      },
+      "pages": {
+        "initial": "b72f3b05d04abadb22014106f4c974dfff0db55ec0ce9f9dcc1ebf487fd4a562",
+        "resized": "d405267e9f9af237704631556332a23606445fd5d47ebcb74a11f34c614c4c2d"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "examples/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "e0e01a7d7c4e355d3f2e9f7f662175c6e69fae15af5f7fc33f19b9d370887fae",
+        "resized": "e0e01a7d7c4e355d3f2e9f7f662175c6e69fae15af5f7fc33f19b9d370887fae"
+      },
+      "pages": {
+        "initial": "e0e01a7d7c4e355d3f2e9f7f662175c6e69fae15af5f7fc33f19b9d370887fae",
+        "resized": "e0e01a7d7c4e355d3f2e9f7f662175c6e69fae15af5f7fc33f19b9d370887fae"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "examples/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "f2378193fffd1df0b8732fa9ea5867652531058517b97d44bceeee97907de325",
+        "resized": "f2378193fffd1df0b8732fa9ea5867652531058517b97d44bceeee97907de325"
+      },
+      "pages": {
+        "initial": "f2378193fffd1df0b8732fa9ea5867652531058517b97d44bceeee97907de325",
+        "resized": "f2378193fffd1df0b8732fa9ea5867652531058517b97d44bceeee97907de325"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "work/tomachi/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "e34e6a2e9da1b0d3534b32d5f66846fad7d98c1e0a538f2fca89fb3afd89ed50",
+        "resized": "e34e6a2e9da1b0d3534b32d5f66846fad7d98c1e0a538f2fca89fb3afd89ed50"
+      },
+      "pages": {
+        "initial": "e34e6a2e9da1b0d3534b32d5f66846fad7d98c1e0a538f2fca89fb3afd89ed50",
+        "resized": "e34e6a2e9da1b0d3534b32d5f66846fad7d98c1e0a538f2fca89fb3afd89ed50"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "work/tomachi/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "662ae29c979bc294eb13dc88b2bfa75b5e631012813a2f3c529f3a9409d07b1c",
+        "resized": "662ae29c979bc294eb13dc88b2bfa75b5e631012813a2f3c529f3a9409d07b1c"
+      },
+      "pages": {
+        "initial": "662ae29c979bc294eb13dc88b2bfa75b5e631012813a2f3c529f3a9409d07b1c",
+        "resized": "662ae29c979bc294eb13dc88b2bfa75b5e631012813a2f3c529f3a9409d07b1c"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "work/kasane/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "2f4c5c1fd75600799f706f8b055cee5e320e508a2eeaa83a8ea3d27da5edb343",
+        "resized": "2f4c5c1fd75600799f706f8b055cee5e320e508a2eeaa83a8ea3d27da5edb343"
+      },
+      "pages": {
+        "initial": "2f4c5c1fd75600799f706f8b055cee5e320e508a2eeaa83a8ea3d27da5edb343",
+        "resized": "2f4c5c1fd75600799f706f8b055cee5e320e508a2eeaa83a8ea3d27da5edb343"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "work/kasane/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "1111671029724470a2af3ce5fe0179672f3edc6b78981b8644c759d2718ed721",
+        "resized": "1111671029724470a2af3ce5fe0179672f3edc6b78981b8644c759d2718ed721"
+      },
+      "pages": {
+        "initial": "1111671029724470a2af3ce5fe0179672f3edc6b78981b8644c759d2718ed721",
+        "resized": "1111671029724470a2af3ce5fe0179672f3edc6b78981b8644c759d2718ed721"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "work/misakino/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "f83a335158b1616f647fdf46ae5efc3a3ecf48de41276a86f75f5440811ba44c",
+        "resized": "f83a335158b1616f647fdf46ae5efc3a3ecf48de41276a86f75f5440811ba44c"
+      },
+      "pages": {
+        "initial": "f83a335158b1616f647fdf46ae5efc3a3ecf48de41276a86f75f5440811ba44c",
+        "resized": "f83a335158b1616f647fdf46ae5efc3a3ecf48de41276a86f75f5440811ba44c"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "work/misakino/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "8b08019b9c08e26335fce756ac03eff1419af26b1a502b5ed522349cc080bd29",
+        "resized": "8b08019b9c08e26335fce756ac03eff1419af26b1a502b5ed522349cc080bd29"
+      },
+      "pages": {
+        "initial": "8b08019b9c08e26335fce756ac03eff1419af26b1a502b5ed522349cc080bd29",
+        "resized": "8b08019b9c08e26335fce756ac03eff1419af26b1a502b5ed522349cc080bd29"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/sen/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "2b27c05a28944dac7f91a3c8b47ba6e392e0146e0e11890e5d55bc753361000f",
+        "resized": "2b27c05a28944dac7f91a3c8b47ba6e392e0146e0e11890e5d55bc753361000f"
+      },
+      "pages": {
+        "initial": "2b27c05a28944dac7f91a3c8b47ba6e392e0146e0e11890e5d55bc753361000f",
+        "resized": "2b27c05a28944dac7f91a3c8b47ba6e392e0146e0e11890e5d55bc753361000f"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/sen/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "5d7de2b95d7834e004cd90f2d2849d5e79c2f59346f73a78ab5ae61e87ca2139",
+        "resized": "5d7de2b95d7834e004cd90f2d2849d5e79c2f59346f73a78ab5ae61e87ca2139"
+      },
+      "pages": {
+        "initial": "5d7de2b95d7834e004cd90f2d2849d5e79c2f59346f73a78ab5ae61e87ca2139",
+        "resized": "5d7de2b95d7834e004cd90f2d2849d5e79c2f59346f73a78ab5ae61e87ca2139"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/tohaku/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "8c8c7fa00ce66285a898146e0b3a2fcccab6367e57705cd24f89c0d15646b54a",
+        "resized": "8c8c7fa00ce66285a898146e0b3a2fcccab6367e57705cd24f89c0d15646b54a"
+      },
+      "pages": {
+        "initial": "8c8c7fa00ce66285a898146e0b3a2fcccab6367e57705cd24f89c0d15646b54a",
+        "resized": "8c8c7fa00ce66285a898146e0b3a2fcccab6367e57705cd24f89c0d15646b54a"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/tohaku/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "1051e1a702bf6506926cfb8e501114c68e8ad516b351d51698ab69e218204c3a",
+        "resized": "1051e1a702bf6506926cfb8e501114c68e8ad516b351d51698ab69e218204c3a"
+      },
+      "pages": {
+        "initial": "1051e1a702bf6506926cfb8e501114c68e8ad516b351d51698ab69e218204c3a",
+        "resized": "1051e1a702bf6506926cfb8e501114c68e8ad516b351d51698ab69e218204c3a"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/cuepin/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "25e43ddacdfe0f53cc2c345a6a6612d58c59e0837305b592bbc5f28ea5cf0425",
+        "resized": "25e43ddacdfe0f53cc2c345a6a6612d58c59e0837305b592bbc5f28ea5cf0425"
+      },
+      "pages": {
+        "initial": "25e43ddacdfe0f53cc2c345a6a6612d58c59e0837305b592bbc5f28ea5cf0425",
+        "resized": "25e43ddacdfe0f53cc2c345a6a6612d58c59e0837305b592bbc5f28ea5cf0425"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/cuepin/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "a33d89f478b3d45f0c9f5ea44f5c87e21e7e29b8e8a3bbbca88535bd2904989d",
+        "resized": "a33d89f478b3d45f0c9f5ea44f5c87e21e7e29b8e8a3bbbca88535bd2904989d"
+      },
+      "pages": {
+        "initial": "a33d89f478b3d45f0c9f5ea44f5c87e21e7e29b8e8a3bbbca88535bd2904989d",
+        "resized": "a33d89f478b3d45f0c9f5ea44f5c87e21e7e29b8e8a3bbbca88535bd2904989d"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    }
+  ],
+  "faults": []
+}
