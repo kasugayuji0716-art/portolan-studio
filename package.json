@@ -32,7 +32,11 @@
     "yard:draft": "tsx tools/yard/draft.ts",
     "yard:check": "tsx tools/yard/check.ts",
     "yard:extract": "tsx tools/yard/register.ts",
-    "yard:compare": "npm run yard:extract && tsx tools/yard/roundtrip.ts"
+    "yard:compare": "npm run yard:extract && tsx tools/yard/roundtrip.ts",
+    "yard:rebuild": "tsx tools/yard/fetch.ts",
+    "yard:prompt": "tsx tools/yard/afternoon.ts --prompt",
+    "yard:generate": "tsx tools/yard/afternoon.ts --generate",
+    "yard:apply": "tsx tools/yard/afternoon.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

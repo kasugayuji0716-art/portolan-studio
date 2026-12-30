@@ -1,0 +1,19 @@
+{
+  "decision": "午前コースは一組の紹介に適している。今回は複数の組み合わせから選びたい。会場や保存の実装はそのまま使い、時刻表の変更に追随する比較部品を新設する。",
+  "blocks": ["YardHeader", "CourseCompare", "FieldGuide", "YardFooter", "PlanSheet", "VisitDetails"],
+  "reference": "route",
+  "story": {
+    "title": "午後の工房めぐり",
+    "heading": ["ひとつ見て、", "ひとつ作る。"],
+    "lead": "ガラスを巻くのを見て、木を削る。活字を刷ったあと、ろくろの前に立つ。二つの仕事に出会う、短い旅です。",
+    "cover": "wood-detail",
+    "tone": "ink",
+    "emphasis": "minutes",
+    "sort": "walk"
+  },
+  "match": {
+    "day": 0, "starts": "12:00", "ends": "17:00", "minutes": 90,
+    "maxYen": 1000, "kinds": "mixed"
+  },
+  "candidate": null
+}

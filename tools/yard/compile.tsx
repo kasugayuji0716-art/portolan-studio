@@ -46,10 +46,15 @@ export async function jsFor(directory: string) {
   })
   return result.outputFiles[0].text
 }
-export function render(view: View, content: string, resource: { js: string; css: string }) {
+export function render(
+  view: View,
+  content: string,
+  resource: { js: string; css: string },
+  sectionTitle?: string,
+) {
   const { base, guide, site } = view
   const title = escapeHtml(
-    (guide ? '午前の工房めぐり | ' : '') +
+    (sectionTitle ? sectionTitle + ' | ' : guide ? '午前の工房めぐり | ' : '') +
       site.brand +
       ' ' +
       site.ops.dates[0].slice(0, 4) +

@@ -25,6 +25,7 @@
     "*.ts",
     "tools/edition",
     "works/open-yard/production",
+    "works/afternoon",
     "studio",
     "tools/yard"
   ]

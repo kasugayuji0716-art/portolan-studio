@@ -23,7 +23,7 @@ export async function mockOrigin(page: Page, root: string) {
     const path = target.pathname.replace(/^\//, '').replace(/\/$/, '/index.html') || 'index.html'
     if (
       target.origin !== domain ||
-      !/^((guide\/)?index\.html|reader-[a-f0-9]+\.js|design-[a-f0-9]+\.css|fonts\/Anton-Regular\.ttf|mark\.svg|media\/[a-z-]+\.webp)$/.test(
+      !/^(((?:guide|afternoon)\/)?index\.html|reader-[a-f0-9]+\.js|design-[a-f0-9]+\.css|fonts\/Anton-Regular\.ttf|mark\.svg|media\/[a-z-]+\.webp)$/.test(
         path,
       )
     ) {
