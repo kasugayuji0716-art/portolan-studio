@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2023",
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
@@ -13,7 +17,10 @@
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
-    "types": ["vite/client", "node"]
+    "types": [
+      "vite/client",
+      "node"
+    ]
   },
   "include": [
     "src",
@@ -30,6 +37,14 @@
     "works/open-yard/production",
     "works/afternoon",
     "studio",
-    "tools/yard"
+    "tools/yard",
+    "registry/v4",
+    "tools/next"
+  ],
+  "exclude": [
+    "node_modules",
+    "studio/.next",
+    "studio/out",
+    "studio/public"
   ]
 }

@@ -1,0 +1,1867 @@
+{
+  "version": "4.0.0",
+  "model": "gpt-6.3-astra",
+  "origin": "session",
+  "base": {
+    "revision": "1c629092caaf08d1e908e41ca5e376f01ca1bdec",
+    "digest": "60c7d106a6a7d360fe70139763ccb11e7eb5de8bba3a2b150a168998d524d540",
+    "supplementRevision": "853d27bbe704b46e0b668ab0f2e751d59e0b4bce",
+    "supplementDigest": "0c341d427cc50972cd337cf75d501b8f0b0a4cffd330079c6ee9f1e6bcb6d374"
+  },
+  "categories": {
+    "actions": "ボタン",
+    "select": "選択・切り替え",
+    "navigation": "ナビゲーション",
+    "identity": "見出し・ラベル",
+    "media": "写真・ビジュアル",
+    "cards": "カード・リスト",
+    "info": "データ表示",
+    "feedback": "通知・開閉",
+    "dialogs": "ダイアログ",
+    "sections": "ページセクション"
+  },
+  "levels": {
+    "element": "基本部品",
+    "pattern": "複合部品",
+    "section": "セクション"
+  },
+  "parts": [
+    {
+      "id": "TimeSlot",
+      "name": "時刻ボタン",
+      "category": "select",
+      "level": "element",
+      "origin": "VisitCard",
+      "source": [
+        "route"
+      ],
+      "purpose": "予約枠の選択可否を、押す前に伝える。",
+      "rule": "選択中・入替・追加・選べない理由を文字でも示す。移動が間に合わない場合も押せるようにし、親が代替案を出す。",
+      "file": "select/TimeSlot.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "state",
+          "type": "'available' | 'selected' | 'replace' | 'blocked'",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "VisitCard"
+      ],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "PhotoTrigger",
+      "name": "写真から詳細を開く",
+      "category": "media",
+      "level": "pattern",
+      "origin": "VisitCard",
+      "source": [
+        "route"
+      ],
+      "purpose": "工房一覧と比較表で同じ写真の開き方を使う。",
+      "rule": "工房番号を載せる通常版と、種別を載せる小型版を切り替える。どちらも開く対象の名前とダイアログの存在を伝える。",
+      "file": "media/PhotoTrigger.tsx",
+      "components": [
+        "PhotoLabel"
+      ],
+      "services": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "photo",
+          "type": "{ src: string; alt: string }",
+          "optional": false
+        },
+        {
+          "name": "open",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "variant",
+          "type": "PhotoVariant",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "VisitCard",
+        "CourseStop"
+      ],
+      "usedBy": [
+        "Site",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "PlanButton",
+      "name": "件数付きボタン",
+      "category": "actions",
+      "level": "element",
+      "origin": "YardHeader",
+      "source": [
+        "kouba",
+        "section-navigation"
+      ],
+      "purpose": "スクロール中も、何件選んだか分かるようにする。",
+      "rule": "件数は親の選択状態を表示し、押すと同じ予定表を開く。0件も省略しない。",
+      "file": "actions/PlanButton.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "open",
+          "type": "() => void",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "YardHeader"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "DateRange",
+      "name": "開催日ラベル",
+      "category": "identity",
+      "level": "element",
+      "origin": "Poster",
+      "source": [
+        "kouba",
+        "scene-carousel"
+      ],
+      "purpose": "イベントの開始日と終了日を一対で見せる。",
+      "rule": "ISO形式の年月日を受け取り、端末のタイムゾーンによらず正しい曜日を出す。",
+      "file": "identity/DateRange.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "start",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "Poster"
+      ],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "ChoiceGroup",
+      "name": "単一選択グループ",
+      "category": "select",
+      "level": "element",
+      "origin": "Schedule",
+      "source": [
+        "renew",
+        "paired-comparison"
+      ],
+      "purpose": "日付・種類・並べ替えを共通の操作にそろえる。",
+      "rule": "選択値は親が管理する。選択中を読み上げに伝え、件数を渡した場合は0件も表示する。",
+      "file": "select/ChoiceGroup.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "readonly Option<T>[]",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "optional": false
+        },
+        {
+          "name": "onSelect",
+          "type": "(value: T) => void",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "ScheduleFilters",
+        "CourseCompare"
+      ],
+      "usedBy": [
+        "Site",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "VisitCard",
+      "name": "見学カード",
+      "category": "cards",
+      "level": "pattern",
+      "origin": "VisitCard",
+      "source": [
+        "route"
+      ],
+      "purpose": "写真、見どころ、料金と時刻を一枚にまとめる。",
+      "rule": "前後の予定から移動不足や重複を判定し、選べない回の理由と別の回をその場で案内する。",
+      "file": "cards/VisitCard.tsx",
+      "components": [
+        "Advice",
+        "PhotoTrigger",
+        "TimeSlot"
+      ],
+      "services": [
+        "plan",
+        "context"
+      ],
+      "props": [
+        {
+          "name": "venue",
+          "type": "Venue",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "Schedule"
+      ],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "SectionHeading",
+      "name": "和英の見出し",
+      "category": "identity",
+      "level": "element",
+      "origin": "Schedule",
+      "source": [
+        "renew",
+        "paired-comparison"
+      ],
+      "purpose": "一覧の開始位置や開催概要を見つけやすくする。",
+      "rule": "日本語を見出しに、英字を補足に置く。末尾に関連するリンクを追加できる。",
+      "file": "identity/SectionHeading.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ],
+      "parents": [
+        "Schedule",
+        "FieldGuide"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "ActionButton",
+      "name": "アクションボタン",
+      "category": "actions",
+      "level": "element",
+      "origin": "MorningWalk",
+      "source": [
+        "route"
+      ],
+      "purpose": "主な操作と、文中で選ぶ操作の強さを分ける。",
+      "rule": "ボタンは実行だけを担当し、処理と文言は呼び出し元から渡す。アイコンも一緒に置ける。",
+      "file": "actions/ActionButton.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "onPress",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "variant",
+          "type": "'solid' | 'text'",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "parents": [
+        "DownloadButton",
+        "CoursePair",
+        "JourneyCard",
+        "Advice",
+        "VisitDetails",
+        "Schedule",
+        "MorningWalk"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "CarouselControls",
+      "name": "写真の送り・戻し",
+      "category": "select",
+      "level": "pattern",
+      "origin": "Poster",
+      "source": [
+        "kouba",
+        "scene-carousel"
+      ],
+      "purpose": "写真を順に見たり、一つ前の写真に戻ったりできるようにする。",
+      "rule": "先頭と末尾を循環する。1枚以下なら操作を表示せず、前後のボタンに対象を含む名前を付ける。",
+      "file": "select/CarouselControls.tsx",
+      "components": [
+        "IconButton"
+      ],
+      "services": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "onChange",
+          "type": "(index: number) => void",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "PhotoCarousel"
+      ],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "IconButton",
+      "name": "アイコンボタン",
+      "category": "actions",
+      "level": "element",
+      "origin": "VisitDetails",
+      "source": [
+        "renew"
+      ],
+      "purpose": "写真送りや閉じる操作など、狭い場所に置く。",
+      "rule": "見た目がアイコンだけでも、操作を説明する名前を必須にする。",
+      "file": "actions/IconButton.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "onPress",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "parents": [
+        "CarouselControls",
+        "PlanItem",
+        "Advice",
+        "Panel"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "DownloadButton",
+      "name": "テキスト保存ボタン",
+      "category": "actions",
+      "level": "pattern",
+      "origin": "PlanSheet",
+      "source": [
+        "route"
+      ],
+      "purpose": "完成した予定を、通信できない場所にも持って行けるようにする。",
+      "rule": "押した時点で最新の本文を作り、UTF-8のテキストを端末だけで保存する。",
+      "file": "actions/DownloadButton.tsx",
+      "components": [
+        "ActionButton"
+      ],
+      "services": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "getText",
+          "type": "() => string",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "PlanSheet"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "ScheduleFilters",
+      "name": "日付と種類の絞り込み",
+      "category": "select",
+      "level": "pattern",
+      "origin": "Schedule",
+      "source": [
+        "renew",
+        "paired-comparison"
+      ],
+      "purpose": "日付を決めてから、見学や体験で候補を絞る。",
+      "rule": "種別と件数を工房データから作る。絞り込みによって、選択済みの予定を消さない。",
+      "file": "select/ScheduleFilters.tsx",
+      "components": [
+        "ChoiceGroup"
+      ],
+      "services": [
+        "context"
+      ],
+      "props": [],
+      "parents": [
+        "Schedule"
+      ],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "ActionLink",
+      "name": "矢印付きリンク",
+      "category": "navigation",
+      "level": "element",
+      "origin": "FirstVisit",
+      "source": [
+        "route",
+        "landscape-introduction"
+      ],
+      "purpose": "関連ページや一覧へ進む動作を区別する。",
+      "rule": "URLを持つリンクとして表示する。必要なら移動前にパネルを閉じる。",
+      "file": "navigation/ActionLink.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "variant",
+          "type": "'solid' | 'text'",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onFollow",
+          "type": "() => void",
+          "optional": true
+        }
+      ],
+      "parents": [
+        "PlanSheet",
+        "Schedule",
+        "FirstVisit",
+        "MorningWalk",
+        "CourseCompare"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "SectionNav",
+      "name": "ページ内ナビ",
+      "category": "navigation",
+      "level": "element",
+      "origin": "YardHeader",
+      "source": [
+        "kouba",
+        "section-navigation"
+      ],
+      "purpose": "長いページで目的の章へ直接移動できるようにする。",
+      "rule": "リンクの一覧と読み上げ名を受け取る。別ページの章へのリンクも扱う。",
+      "file": "navigation/SectionNav.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "links",
+          "type": "readonly { href: string; label: string }[]",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "YardHeader"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "YardHeader",
+      "name": "固定ヘッダー",
+      "category": "navigation",
+      "level": "pattern",
+      "origin": "YardHeader",
+      "source": [
+        "kouba",
+        "section-navigation"
+      ],
+      "purpose": "どのページからでも一覧と見学プランに戻れるようにする。",
+      "rule": "本体とコースでリンク先を切り替える。工房を選ぶと件数を更新する。",
+      "file": "navigation/YardHeader.tsx",
+      "components": [
+        "Mark",
+        "SectionNav",
+        "PlanButton"
+      ],
+      "services": [
+        "context"
+      ],
+      "props": [],
+      "parents": [],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "YardFooter",
+      "name": "フッター",
+      "category": "navigation",
+      "level": "pattern",
+      "origin": "YardFooter",
+      "source": [
+        "site-footer"
+      ],
+      "purpose": "架空のイベントという注記と、先頭に戻る入口を置く。",
+      "rule": "選択結果は通知部品に渡し、予定表が開いている間は重ねて表示しない。",
+      "file": "navigation/YardFooter.tsx",
+      "components": [
+        "Mark",
+        "Toast"
+      ],
+      "services": [
+        "context"
+      ],
+      "props": [],
+      "parents": [],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "Mark",
+      "name": "シンボルマーク",
+      "category": "identity",
+      "level": "element",
+      "origin": "YardHeader",
+      "source": [
+        "kouba",
+        "section-navigation"
+      ],
+      "purpose": "三つの面を重ねた工房の印を共通化する。",
+      "rule": "ヘッダーとフッターで背景に合わせて配色を変え、読み上げは隣の名前に任せる。",
+      "file": "identity/Mark.tsx",
+      "components": [],
+      "services": [],
+      "props": [],
+      "parents": [
+        "YardHeader",
+        "YardFooter"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "PhotoLabel",
+      "name": "写真の番号札",
+      "category": "identity",
+      "level": "element",
+      "origin": "VisitCard",
+      "source": [
+        "route"
+      ],
+      "purpose": "写真の上に工房番号と作業の英字名を添える。",
+      "rule": "明るい写真でも文字が読めるよう、文字の下に不透明な面を置く。",
+      "file": "identity/PhotoLabel.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "number",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "PhotoTrigger"
+      ],
+      "usedBy": [
+        "Site",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "SlideCounter",
+      "name": "写真カウンター",
+      "category": "identity",
+      "level": "element",
+      "origin": "Poster",
+      "source": [
+        "kouba",
+        "scene-carousel"
+      ],
+      "purpose": "全体の何枚目を見ているか示す。",
+      "rule": "表示番号と合計を分けて受け取り、合計は最低2桁で表示する。",
+      "file": "identity/SlideCounter.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "current",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "PhotoCarousel"
+      ],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "PhotoCarousel",
+      "name": "写真カルーセル",
+      "category": "media",
+      "level": "pattern",
+      "origin": "Poster",
+      "source": [
+        "kouba",
+        "scene-carousel"
+      ],
+      "purpose": "開催日の隣で六つの仕事場を紹介する。",
+      "rule": "写真とリンク先を同じ配列で進める。写真の行き先を選ぶと、親が絞り込みを解除する。",
+      "file": "media/PhotoCarousel.tsx",
+      "components": [
+        "CarouselControls",
+        "SlideCounter"
+      ],
+      "services": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "slides",
+          "type": "readonly Slide[]",
+          "optional": false
+        },
+        {
+          "name": "onFollow",
+          "type": "() => void",
+          "optional": true
+        }
+      ],
+      "parents": [
+        "Poster"
+      ],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "FeatureCover",
+      "name": "数値付きカバー",
+      "category": "media",
+      "level": "pattern",
+      "origin": "CourseCompare",
+      "source": [
+        "route",
+        "MorningWalk"
+      ],
+      "purpose": "特集の時間や予算を、見出しと写真の近くで強調する。",
+      "rule": "2行の見出し、写真、配色、値、単位を受け取り、条件を本文側でも確認できるようにする。",
+      "file": "media/FeatureCover.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "tone",
+          "type": "'ink' | 'fire' | 'paper'",
+          "optional": false
+        },
+        {
+          "name": "kicker",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "heading",
+          "type": "readonly [string, string]",
+          "optional": false
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "photo",
+          "type": "{ src: string; alt: string }",
+          "optional": false
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "CourseCompare"
+      ],
+      "usedBy": [
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "Poster",
+      "name": "イベントの表紙",
+      "category": "media",
+      "level": "section",
+      "origin": "Poster",
+      "source": [
+        "kouba",
+        "scene-carousel"
+      ],
+      "purpose": "最初の写真で仕事内容を見せ、開催日を大きく伝える。",
+      "rule": "写真を送っても日程を残す。表示している工房へ直接移動できるようにする。",
+      "file": "media/Poster.tsx",
+      "components": [
+        "DateRange",
+        "EventRibbon",
+        "PhotoCarousel"
+      ],
+      "services": [
+        "context"
+      ],
+      "props": [],
+      "parents": [],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "CourseStop",
+      "name": "比較用の小型カード",
+      "category": "cards",
+      "level": "pattern",
+      "origin": "CourseCompare",
+      "source": [
+        "route",
+        "MorningWalk"
+      ],
+      "purpose": "二つの工房を同じ密度で並べ、順番と料金を比べる。",
+      "rule": "写真を押すとその工房の詳細を開く。時刻、作業、名称と料金は必ず同じ順に並べる。",
+      "file": "cards/CourseStop.tsx",
+      "components": [
+        "PhotoTrigger"
+      ],
+      "services": [
+        "context",
+        "plan"
+      ],
+      "props": [
+        {
+          "name": "visit",
+          "type": "Visit",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "CoursePair"
+      ],
+      "usedBy": [
+        "Campaign"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "CoursePair",
+      "name": "コース比較行",
+      "category": "cards",
+      "level": "pattern",
+      "origin": "CourseCompare",
+      "source": [
+        "route",
+        "MorningWalk"
+      ],
+      "purpose": "二軒の仕事場と徒歩時間をまとめて選べるようにする。",
+      "rule": "片方でも追加できない場合は両方を変更せず、現在の予定を確認できるようにする。",
+      "file": "cards/CoursePair.tsx",
+      "components": [
+        "CourseStop",
+        "Transfer",
+        "ActionButton"
+      ],
+      "services": [
+        "context",
+        "plan",
+        "choices"
+      ],
+      "props": [
+        {
+          "name": "pair",
+          "type": "Choice",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "CourseCompare"
+      ],
+      "usedBy": [
+        "Campaign"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "JourneyCard",
+      "name": "立ち寄り先カード",
+      "category": "cards",
+      "level": "pattern",
+      "origin": "MorningWalk",
+      "source": [
+        "route"
+      ],
+      "purpose": "道順に沿って、工房で見るものを詳しく紹介する。",
+      "rule": "住所、時刻、写真、本文を一組にし、ボタンから詳細写真を開く。",
+      "file": "cards/JourneyCard.tsx",
+      "components": [
+        "ActionButton"
+      ],
+      "services": [],
+      "props": [
+        {
+          "name": "image",
+          "type": "{ src: string; alt: string }",
+          "optional": false
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "open",
+          "type": "() => void",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "MorningWalk"
+      ],
+      "usedBy": [
+        "Guide"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "PlanItem",
+      "name": "予定の明細行",
+      "category": "cards",
+      "level": "pattern",
+      "origin": "PlanSheet",
+      "source": [
+        "route"
+      ],
+      "purpose": "保存する前に、一件ずつ時刻や料金を確認する。",
+      "rule": "削除ボタンの名前に日付と対象を含める。取り消す予定は親に伝える。",
+      "file": "cards/PlanItem.tsx",
+      "components": [
+        "IconButton"
+      ],
+      "services": [],
+      "props": [
+        {
+          "name": "time",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "removeLabel",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "PlanSheet"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "EventRibbon",
+      "name": "開催情報の帯",
+      "category": "info",
+      "level": "pattern",
+      "origin": "Poster",
+      "source": [
+        "kouba",
+        "scene-carousel"
+      ],
+      "purpose": "場所、開場時間、入場料と次の行動を1か所に集める。",
+      "rule": "狭い画面でも各項目と次のリンクを読み切れるように並べる。",
+      "file": "info/EventRibbon.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "place",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "hours",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "entrance",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "Poster"
+      ],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "FactList",
+      "name": "項目と値の一覧",
+      "category": "info",
+      "level": "element",
+      "origin": "FieldGuide",
+      "source": [
+        "visitor-information"
+      ],
+      "purpose": "アクセスや料金を、知りたい項目から探せるようにする。",
+      "rule": "ラベルと値の組を定義リストにする。長い値の折り返しを許す。",
+      "file": "info/FactList.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly [string, string][]",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "FieldGuide"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "PlanTotals",
+      "name": "合計サマリー",
+      "category": "info",
+      "level": "element",
+      "origin": "PlanSheet",
+      "source": [
+        "route"
+      ],
+      "purpose": "選んだ件数、移動時間と1人分の料金を先に見せる。",
+      "rule": "集計処理は親が担当する。徒歩の合計と費用を省略せず提示する。",
+      "file": "info/PlanTotals.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "walking",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "cost",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "PlanSheet"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "Transfer",
+      "name": "移動時間と余裕",
+      "category": "info",
+      "level": "element",
+      "origin": "PlanSheet",
+      "source": [
+        "route"
+      ],
+      "purpose": "移動に何分かかり、到着後どれだけ時間が残るか区別する。",
+      "rule": "予定表の横一列とコース比較の小型表示で同じ数値を使う。",
+      "file": "info/Transfer.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "minutes",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "margin",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "variant",
+          "type": "'row' | 'compact'",
+          "optional": true
+        }
+      ],
+      "parents": [
+        "CoursePair",
+        "PlanSheet"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "TravelNote",
+      "name": "移動の補足案内",
+      "category": "info",
+      "level": "element",
+      "origin": "MorningWalk",
+      "source": [
+        "route"
+      ],
+      "purpose": "次の立ち寄り先までの歩き方を添える。",
+      "rule": "徒歩時間を先に出し、出発や到着の説明を後から読めるようにする。",
+      "file": "info/TravelNote.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "minutes",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "MorningWalk"
+      ],
+      "usedBy": [
+        "Guide"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "Toast",
+      "name": "操作結果の通知",
+      "category": "feedback",
+      "level": "element",
+      "origin": "YardFooter",
+      "source": [
+        "site-footer"
+      ],
+      "purpose": "操作を中断せず、選択や取り消しの成功を伝える。",
+      "rule": "操作対象からフォーカスを奪わず、通知文の変化を読み上げる。空なら非表示にする。",
+      "file": "feedback/Toast.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "message",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "YardFooter"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "Advice",
+      "name": "選べない理由と代替案",
+      "category": "feedback",
+      "level": "pattern",
+      "origin": "VisitCard",
+      "source": [
+        "route"
+      ],
+      "purpose": "時刻が重なるとき、何が問題かと選べる別の回を示す。",
+      "rule": "徒歩不足、時間の重複、同じ工房の変更を区別する。代替候補が実際に選べるときだけ提案する。",
+      "file": "feedback/Advice.tsx",
+      "components": [
+        "ActionButton",
+        "IconButton"
+      ],
+      "services": [
+        "plan",
+        "context"
+      ],
+      "props": [
+        {
+          "name": "visit",
+          "type": "Visit",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "VisitCard"
+      ],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "Disclosure",
+      "name": "開閉式の質問と回答",
+      "category": "feedback",
+      "level": "element",
+      "origin": "FieldGuide",
+      "source": [
+        "visitor-information"
+      ],
+      "purpose": "質問だけを先に並べ、必要な答えをその場で読めるようにする。",
+      "rule": "ブラウザ標準の開閉を使い、JavaScriptを無効にしても答えを確認できるようにする。",
+      "file": "feedback/Disclosure.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "question",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "answer",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "FieldGuide"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "EmptyState",
+      "name": "空の状態",
+      "category": "feedback",
+      "level": "element",
+      "origin": "PlanSheet",
+      "source": [
+        "route"
+      ],
+      "purpose": "まだ何も選んでいない人に次の操作を伝える。",
+      "rule": "アイコン、短い見出し、最初の操作の説明を受け取る。",
+      "file": "feedback/EmptyState.tsx",
+      "components": [],
+      "services": [],
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "help",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "PlanSheet"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "Panel",
+      "name": "サイドパネル",
+      "category": "dialogs",
+      "level": "pattern",
+      "origin": "VisitDetails",
+      "source": [
+        "renew"
+      ],
+      "purpose": "一覧のスクロール位置を保ったまま詳しい内容を見せる。",
+      "rule": "開いた間はパネル内で操作し、閉じると元の操作対象にフォーカスを戻す。",
+      "file": "dialogs/Panel.tsx",
+      "components": [
+        "IconButton"
+      ],
+      "services": [],
+      "props": [
+        {
+          "name": "close",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "parents": [
+        "PlanSheet",
+        "VisitDetails"
+      ],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": false
+    },
+    {
+      "id": "PlanSheet",
+      "name": "見学プラン",
+      "category": "dialogs",
+      "level": "pattern",
+      "origin": "PlanSheet",
+      "source": [
+        "route"
+      ],
+      "purpose": "選択した予定を日別に並べ、端末に持ち出せるようにする。",
+      "rule": "0件なら選び方を表示する。端末保存が使えない場合にもテキストをダウンロードできる。",
+      "file": "dialogs/PlanSheet.tsx",
+      "components": [
+        "Panel",
+        "PlanItem",
+        "Transfer",
+        "PlanTotals",
+        "EmptyState",
+        "DownloadButton",
+        "ActionLink"
+      ],
+      "services": [
+        "context",
+        "plan"
+      ],
+      "props": [],
+      "parents": [],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "VisitDetails",
+      "name": "工房の詳細",
+      "category": "dialogs",
+      "level": "pattern",
+      "origin": "VisitDetails",
+      "source": [
+        "renew"
+      ],
+      "purpose": "写真を拡大し、作業の注目点と所要時間を読めるようにする。",
+      "rule": "閉じると工房を選んだ場所に戻す。見学プランの選択は変えない。",
+      "file": "dialogs/VisitDetails.tsx",
+      "components": [
+        "ActionButton",
+        "Panel"
+      ],
+      "services": [
+        "context",
+        "plan"
+      ],
+      "props": [],
+      "parents": [],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "Schedule",
+      "name": "工房と時間の一覧",
+      "category": "sections",
+      "level": "section",
+      "origin": "Schedule",
+      "source": [
+        "renew",
+        "paired-comparison"
+      ],
+      "purpose": "何が見られるかと参加できる時間を一緒に選んでもらう。",
+      "rule": "日付と種類で絞り込み、同じ形式のカードに写真、所要時間、料金、空き状況を並べる。",
+      "file": "sections/Schedule.tsx",
+      "components": [
+        "VisitCard",
+        "ScheduleFilters",
+        "SectionHeading",
+        "ActionLink",
+        "ActionButton"
+      ],
+      "services": [
+        "context"
+      ],
+      "props": [],
+      "parents": [],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "FirstVisit",
+      "name": "初めての人への案内",
+      "category": "sections",
+      "level": "section",
+      "origin": "FirstVisit",
+      "source": [
+        "route",
+        "landscape-introduction"
+      ],
+      "purpose": "初参加の人に、具体的な巡り方を一つ見せる。",
+      "rule": "写真と短い紹介文を横に並べ、詳しい道順を別ページへつなぐ。",
+      "file": "sections/FirstVisit.tsx",
+      "components": [
+        "ActionLink"
+      ],
+      "services": [
+        "context"
+      ],
+      "props": [],
+      "parents": [],
+      "usedBy": [
+        "Site"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "FieldGuide",
+      "name": "開催概要とよくある質問",
+      "category": "sections",
+      "level": "section",
+      "origin": "FieldGuide",
+      "source": [
+        "visitor-information"
+      ],
+      "purpose": "開催条件とよくある質問を、どのページからも確認できるようにする。",
+      "rule": "日程、アクセス、費用は同じ運営データを読み、回答は個別に開閉できるようにする。",
+      "file": "sections/FieldGuide.tsx",
+      "components": [
+        "FactList",
+        "SectionHeading",
+        "Disclosure"
+      ],
+      "services": [
+        "context"
+      ],
+      "props": [],
+      "parents": [],
+      "usedBy": [
+        "Site",
+        "Guide",
+        "Campaign"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "MorningWalk",
+      "name": "午前のモデルコース",
+      "category": "sections",
+      "level": "section",
+      "origin": "MorningWalk",
+      "source": [
+        "route"
+      ],
+      "purpose": "初めての来場者が二軒をまとめて予定に入れられるようにする。",
+      "rule": "徒歩と余裕時間を含む道順を示す。既存の予定と両立するときだけ一括追加する。",
+      "file": "sections/MorningWalk.tsx",
+      "components": [
+        "TravelNote",
+        "JourneyCard",
+        "ActionLink",
+        "ActionButton"
+      ],
+      "services": [
+        "context",
+        "plan"
+      ],
+      "props": [],
+      "parents": [],
+      "usedBy": [
+        "Guide"
+      ],
+      "usesContext": true
+    },
+    {
+      "id": "CourseCompare",
+      "name": "予算と時間でコースを比較",
+      "category": "sections",
+      "level": "section",
+      "origin": "CourseCompare",
+      "source": [
+        "route",
+        "MorningWalk"
+      ],
+      "purpose": "午後の空き時間と予算に合う複数の組み合わせを見つける。",
+      "rule": "満席や移動不足の候補を除き、条件に合う二軒を並べ替える。候補がなければ別の回を案内する。",
+      "file": "sections/CourseCompare.tsx",
+      "components": [
+        "FeatureCover",
+        "CoursePair",
+        "ActionLink",
+        "ChoiceGroup"
+      ],
+      "services": [
+        "context",
+        "choices"
+      ],
+      "props": [
+        {
+          "name": "proposal",
+          "type": "Proposal",
+          "optional": false
+        }
+      ],
+      "parents": [],
+      "usedBy": [
+        "Campaign"
+      ],
+      "usesContext": true
+    }
+  ],
+  "routes": [
+    {
+      "entry": "Site",
+      "includes": [
+        "Mark",
+        "SectionNav",
+        "PlanButton",
+        "YardHeader",
+        "DateRange",
+        "EventRibbon",
+        "IconButton",
+        "CarouselControls",
+        "SlideCounter",
+        "PhotoCarousel",
+        "Poster",
+        "ActionButton",
+        "Advice",
+        "PhotoLabel",
+        "PhotoTrigger",
+        "TimeSlot",
+        "VisitCard",
+        "ChoiceGroup",
+        "ScheduleFilters",
+        "SectionHeading",
+        "ActionLink",
+        "Schedule",
+        "FirstVisit",
+        "FactList",
+        "Disclosure",
+        "FieldGuide",
+        "Toast",
+        "YardFooter",
+        "Panel",
+        "PlanItem",
+        "Transfer",
+        "PlanTotals",
+        "EmptyState",
+        "DownloadButton",
+        "PlanSheet",
+        "VisitDetails"
+      ]
+    },
+    {
+      "entry": "Guide",
+      "includes": [
+        "Mark",
+        "SectionNav",
+        "PlanButton",
+        "YardHeader",
+        "TravelNote",
+        "ActionButton",
+        "JourneyCard",
+        "ActionLink",
+        "MorningWalk",
+        "FactList",
+        "SectionHeading",
+        "Disclosure",
+        "FieldGuide",
+        "Toast",
+        "YardFooter",
+        "IconButton",
+        "Panel",
+        "PlanItem",
+        "Transfer",
+        "PlanTotals",
+        "EmptyState",
+        "DownloadButton",
+        "PlanSheet",
+        "VisitDetails"
+      ]
+    },
+    {
+      "entry": "Campaign",
+      "includes": [
+        "FeatureCover",
+        "PhotoLabel",
+        "PhotoTrigger",
+        "CourseStop",
+        "Transfer",
+        "ActionButton",
+        "CoursePair",
+        "ActionLink",
+        "ChoiceGroup",
+        "CourseCompare",
+        "Mark",
+        "SectionNav",
+        "PlanButton",
+        "YardHeader",
+        "Toast",
+        "YardFooter",
+        "FactList",
+        "SectionHeading",
+        "Disclosure",
+        "FieldGuide",
+        "IconButton",
+        "Panel",
+        "PlanItem",
+        "PlanTotals",
+        "EmptyState",
+        "DownloadButton",
+        "PlanSheet",
+        "VisitDetails"
+      ]
+    }
+  ],
+  "files": {
+    "design.ts": "fddb79f9f9d9f75be0a62d9cd4443044041e641b5207df26d500fa49a1ef0fd0",
+    "actions/ActionButton.tsx": "d4abfdca4598cfdb9663631d4e4e8a8d9621c374e684f3d901779f85033d0dde",
+    "actions/DownloadButton.tsx": "a353c2aadb4c172dae4c4b0d0cf29a175ce30d0a2cfbe0a3d62422ec170ce00d",
+    "actions/IconButton.tsx": "4c17fa42dbb7a49a374f7df1ea9031c86ae77f56f6ebc59cd502dfd22206adfb",
+    "actions/PlanButton.tsx": "a4963f921eb115db736b8e40b907364447a894acad0f0742edf4d57d3ec8d77e",
+    "select/CarouselControls.tsx": "58949a3189e86ffa204df23184d8debe3fdd98266a98dbdced099ee85cc78e6e",
+    "select/ChoiceGroup.tsx": "f656953fa199535726e17820ab1bff75cb006cd582c3b0cf65d0ec0b00bcc5b5",
+    "select/ScheduleFilters.tsx": "879b966ecc79ae84e15f89a205b5a3d019909d4406e53be188457ac95838757d",
+    "select/TimeSlot.tsx": "bc2c14b8199448a760e06b6ff46dd95e4df762353ac6a8186ce192dba70c527c",
+    "navigation/ActionLink.tsx": "b5ce4e6b6613d624289a65d963c2fb825f1c6f319a97d47665643b72819ee2d3",
+    "navigation/SectionNav.tsx": "1c470d16e1e5e66d0feb499665e5c71fb795e4a6105fe7facb75da5a03b4706b",
+    "navigation/YardFooter.tsx": "0265fc92b953e2474b40ec71fed773d23bdb102f48cdd111241a24e0c824a88e",
+    "navigation/YardHeader.tsx": "b812c0b7788ff3be0117ed6415522a50d7419d8e44c420a230e44122820cf719",
+    "identity/DateRange.tsx": "3035036e22ba5f5baab92845ddba7ec034ebb17d6d9daad9833f0cb2e369b6e0",
+    "identity/Mark.tsx": "2058b57a1c41569fbc9a352184d2e53eb5e4866768f7280e99fbfe0b00c129ed",
+    "identity/PhotoLabel.tsx": "4b576fa7c929e58881f6a949117ebc457d7071ce3ff2cd56732c46283ed0a08f",
+    "identity/SectionHeading.tsx": "13abf306b8e1c06ab89af61cfdeae44e25615a82da3715e3d46e5f573f142d6f",
+    "identity/SlideCounter.tsx": "a13201401d9026caff817987a0dfd0ca277ab7b2e1a9a3b061cfb143ef83bc2a",
+    "media/FeatureCover.tsx": "afffb0f396fd2ef8ac99b00ef7e6f95921e6cda29ae9472fe062ed42d298d952",
+    "media/PhotoCarousel.tsx": "f8e7184579efc91496b4addabe8dd6c7075bcb2b464ceb0d74c1793c03a0e0a9",
+    "media/PhotoTrigger.tsx": "73af572444ff2ff32ef5b92ecf39e14837244d3942f5c25fe694f07ebe948385",
+    "media/Poster.tsx": "5d616c24e663c26782b2e92ded81277bdc0c981e3ed392e71f02237e2cc3f72f",
+    "cards/CoursePair.tsx": "a890ddad99fa1e18c1b1f4dc5fb7b5cdffa726c86ef5d684ec1a6d4a918cfb3e",
+    "cards/CourseStop.tsx": "8001a19a81d1dac5320f7fb957aec47e41ec5fc0caefa30a453a4f948b58f1d9",
+    "cards/JourneyCard.tsx": "71ee651e8b5fae7ea6a10e24a5fd9ccce41d87f898d2d12ad3e21692c0afa0d0",
+    "cards/PlanItem.tsx": "1cc7392fce63169d0f6b1217e3ec49542fedb8d73bbb66d7eedb61cc80f28318",
+    "cards/VisitCard.tsx": "795cf836241e29d865cc4dd6732ef98211241de0be897f330802e2cfe5f15e6a",
+    "info/EventRibbon.tsx": "52f5660e5284efdbb00a7da97fd0adff032daf1771cf9599f79000e3275038b6",
+    "info/FactList.tsx": "a9e823e61761aa003a81d871844c5410bacc1b8618fedd0632b8470cfffa6a19",
+    "info/PlanTotals.tsx": "5405d32c1adf26c8ce833839c14cacda76c7287d60b2d5624a8cd37327d5c222",
+    "info/Transfer.tsx": "324d7366551c1d32dac40442a3c9f966e0e13e0c34e9b93b9cccf003565142cc",
+    "info/TravelNote.tsx": "a717d21b13e98733a11299faabcab29c7eaf37dfc03a2fe5a93a43cf70a1d01f",
+    "feedback/Advice.tsx": "2973bf782e24b776a09dfa37cb8713770ccf04f7b0389ee39455555920b42764",
+    "feedback/Disclosure.tsx": "adf12208b8367b6b8572069aadf68ff67bb799d671745fbe8270682377e97747",
+    "feedback/EmptyState.tsx": "85cfc923c936f78833d326668a8da17b09ad333350014d58be8a8efd779790da",
+    "feedback/Toast.tsx": "52539c9ffe35460b2f24673aa8507e89d88c98b212d61eee168791534bfd39c3",
+    "dialogs/Panel.tsx": "9dec8588b6b8775c0ea1166101b6629fb70b208ff30f29ea23540a9df2d9ae7f",
+    "dialogs/PlanSheet.tsx": "f05f195c24d2d2ce4872e1b5603f4127e5aea93ef550e1eda66568e85e90abcd",
+    "dialogs/VisitDetails.tsx": "154939986730173e8fccd3d02429e1be7ceb91592563f60f668afc6e6de75bdc",
+    "sections/CourseCompare.tsx": "7a187e0e526de77e431f8ff2384a6a36269925470eec533eb73db45e929c6424",
+    "sections/FieldGuide.tsx": "55499320c0aa555860deca8c49d71970e04de56a136940868cc7512d42074618",
+    "sections/FirstVisit.tsx": "3b9a7435182db510819d3330f54e9c1fc831078537ba91f2aef7fdf1aacfe7cf",
+    "sections/MorningWalk.tsx": "383472f5de91e98b847ae7534dc78776acb9b7e65b0be9b43dea3068ec4fefc9",
+    "sections/Schedule.tsx": "56a54835d022b275b597f62d3483006dc615d20d09f70058720b92a6b6802123",
+    "pages/Campaign.tsx": "2a0c8fbcf4d1aa94b8fa0a85968e8e4bf165312c9e5efa749869f92135c0df2c",
+    "pages/Guide.tsx": "10ff7f0afeec83318925951898d72e29196df00e08e9514040e53ca0166d39ce",
+    "pages/Site.tsx": "36a17c9e4d8a256016349a6572c94e86a0d9f201c6faeb15c4fef29193ca3a31"
+  }
+}
