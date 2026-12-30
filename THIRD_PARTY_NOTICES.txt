@@ -70,30 +70,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
---- zod ---
-
-MIT License
-
-Copyright (c) 2025 Colin McDonnell
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
 --- lucide-react ---
 
 ISC License
@@ -140,125 +116,48 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
---- parse5 ---
+--- Anton ---
+SIL Open Font License 1.1. See open-yard/fonts/OFL.txt
 
-Copyright (c) 2013-2019 Ivan Nikulin (ifaaan@gmail.com, https://github.com/inikulin)
+--- OPEN YARD photographs ---
+The event and workshops are fictional. No endorsement is implied.
+Pexels License https://www.pexels.com/license/
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Soner Arkan / forge-cover
+https://www.pexels.com/photo/blacksmith-forging-metal-with-flying-sparks-33343627/
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+Beth Fitzpatrick / forge
+https://www.pexels.com/photo/blacksmith-hammering-hot-iron-in-workshop-37278119/
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+Gu Ko / glass
+https://www.pexels.com/photo/glassblowing-process-in-nagano-japan-workshop-33013275/
 
---- entities ---
+Gu Ko / glass-detail
+https://www.pexels.com/photo/artisan-glass-blowing-process-in-nagano-workshop-33013265/
 
-Copyright (c) Felix Böhm
-All rights reserved.
+Antoni Shkraba / letter
+https://www.pexels.com/photo/close-up-of-a-printing-machine-6620992/
 
-Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+Erik Mclean / letter-detail
+https://www.pexels.com/photo/metal-letterpress-on-printing-plate-on-desk-4140916/
 
-Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+Aakash Goel / clay
+https://www.pexels.com/photo/close-up-of-artisan-hands-crafting-pottery-on-wheel-30147980/
 
-Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+Elkhan Ganiyev / clay-detail
+https://www.pexels.com/photo/potter-at-work-15118790/
 
-THIS IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS,
-EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Ono Kosuki / wood
+https://www.pexels.com/photo/man-planing-wooden-plank-with-manual-tool-5974239/
 
---- Bootstrap examples · structural reference ---
+Đậu Photograph / wood-detail
+https://www.pexels.com/photo/craftsman-using-japanese-hand-plane-for-woodwork-30907889/
 
-The MIT License (MIT)
+Onur Yumlu / loom
+https://www.pexels.com/photo/close-up-of-a-hand-weaving-on-a-traditional-loom-37892690/
 
-Copyright (c) 2011-2026 The Bootstrap Authors
+Mounir El Barji / loom-detail
+https://www.pexels.com/photo/close-up-of-handcrafting-on-a-traditional-loom-32160896/
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
---- GOV.UK Frontend · structural reference ---
-
-The MIT License (MIT)
-
-Copyright (C) 2017 Crown Copyright (Government Digital Service)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
-of the Software, and to permit persons to whom the Software is furnished to do
-so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
---- USWDS process list · structural reference ---
-
-https://github.com/uswds/uswds/blob/develop/LICENSE.md
-No USWDS icon or font files are distributed here.
-
---- Reference pages ---
-
-https://getbootstrap.com/docs/5.3/examples/heroes/
-https://getbootstrap.com/docs/5.3/examples/features/
-https://designsystem.digital.gov/components/process-list/
-https://design-system.service.gov.uk/components/summary-list/
-https://design-system.service.gov.uk/components/accordion/
-https://design-system.service.gov.uk/components/details/
-https://design-system.service.gov.uk/components/tabs/
-https://getbootstrap.com/docs/5.3/examples/pricing/
-
---- Photographs used in the fictional sites ---
-
-Source: Pexels. The photographs remain subject to the Pexels License.
-https://www.pexels.com/license/
-The photographed places and people are unrelated to the fictional events.
-Do not redistribute these as a stock photography collection.
-
-cape.jpg  https://www.pexels.com/photo/portland-head-light-on-rocky-maine-coastline-37261798/
-cliff.jpg  https://www.pexels.com/photo/stunning-view-of-portland-head-lighthouse-in-maine-33303752/
-shore.jpg  https://www.pexels.com/photo/scenic-lighthouse-overlooking-blue-ocean-from-cliff-36613206/
-tower.jpg  https://www.pexels.com/photo/portland-head-light-lighhouse-20530397/
-beans.jpg  https://www.pexels.com/photo/hand-holding-coffee-beans-over-roasting-machine-22679453/
-roaster.jpg  https://www.pexels.com/photo/close-up-of-coffee-beans-in-a-coffee-roasting-machine-4765838/
-cruise.jpg  https://www.pexels.com/photo/a-sailboat-in-the-ocean-at-sunset-15141424/
-sunset.jpg  https://www.pexels.com/photo/sailboat-on-the-sea-during-sunset-11241074/
-glass.jpg  https://www.pexels.com/photo/a-person-holding-a-piece-of-glass-6768474/
-pieces.jpg  https://www.pexels.com/photo/woman-drawing-craft-design-on-a-workshop-table-6768429/
-clay.jpg  https://www.pexels.com/photo/muddy-hands-shaping-clay-on-a-potter-s-wheel-9304559/
-pottery.jpg  https://www.pexels.com/photo/hands-of-a-potter-working-with-a-pottery-wheel-6611276/
-forest.jpg  https://www.pexels.com/photo/misty-forest-trail-at-sunrise-with-sunbeams-29347332/
-trail.jpg  https://www.pexels.com/photo/a-path-through-a-pine-forest-with-the-sun-shining-27835915/
-desk.jpg  https://www.pexels.com/photo/woman-hands-working-on-table-16019410/
+j.mt_photography / forge-detail
+https://www.pexels.com/photo/man-forging-metal-3680094/

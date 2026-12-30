@@ -1,1210 +1,318 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
-    <title>Portolan Studio ｜ Astra 6.3 によるサイト設計と検証</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      :root {
-        --paper: #f6f8f9;
-        --base: #fff;
-        --text: #182e37;
-        --sub: #516870;
-        --rule: #d9e3e6;
-        --wire: #91aeb5;
-        --sea: #006b59;
-        --shallow: #e8f5ef;
-        --purple: #594493;
-        --lilac: #f1edff;
-        --warn: #a2381e;
-        --warm: #fff0e9;
-        --round: 15px;
-      }
-      html {
-        color: var(--text);
-        background: var(--paper);
-        font:
-          15px/1.7 system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          'Hiragino Sans',
-          'Yu Gothic',
-          sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-      body,
-      h1,
-      h2,
-      h3,
-      p,
-      dl,
-      dd,
-      ol,
-      pre {
-        margin: 0;
-      }
-      a {
-        color: var(--sea);
-        font-weight: 650;
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-        text-underline-offset: 5px;
-      }
-      button,
-      a.cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        cursor: pointer;
-        min-height: 41px;
-        font: inherit;
-        font-size: 13px;
-        font-weight: 650;
-        color: var(--text);
-        border: 1px solid var(--rule);
-        background: var(--base);
-        border-radius: 9px;
-        padding: 8px 15px;
-      }
-      a.cta,
-      button[aria-pressed='true'] {
-        color: #fff;
-        background: var(--sea);
-        border-color: var(--sea);
-      }
-      button:hover,
-      a.cta:hover {
-        border-color: var(--sea);
-        text-decoration: none;
-      }
-      :focus-visible {
-        outline: 3px solid #41a38a;
-        outline-offset: 4px;
-      }
-      [hidden] {
-        display: none !important;
-      }
-      svg {
-        display: block;
-        flex: none;
-      }
-      header {
-        background: var(--base);
-        border-bottom: 1px solid var(--rule);
-      }
-      header > div,
-      main {
-        width: min(1100px, 92%);
-        margin: auto;
-      }
-      header > div,
-      .brand,
-      .links,
-      .hgroup,
-      .controls,
-      .tag,
-      .bundle,
-      .foot,
-      .facts,
-      .sectionhead,
-      .stage-title {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      header > div,
-      .hgroup,
-      .sectionhead,
-      .foot {
-        justify-content: space-between;
-      }
-      header > div {
-        min-height: 64px;
-        padding-block: 10px;
-      }
-      .brand {
-        font-size: 19px;
-        letter-spacing: -0.05em;
-        color: var(--text);
-        font-weight: 700;
-        gap: 4px;
-      }
-      .brand span {
-        font-weight: 400;
-      }
-      .brand svg {
-        width: 31px;
-        margin-right: 6px;
-      }
-      .links {
-        font-size: 13px;
-        gap: 20px;
-      }
-      main {
-        padding: 43px 0;
-      }
-      h1 {
-        font-size: clamp(26px, 3vw, 35px);
-        line-height: 1.45;
-        letter-spacing: 0.025em;
-      }
-      h2 {
-        font-size: 20px;
-        line-height: 1.5;
-      }
-      h3 {
-        font-size: 16px;
-        line-height: 1.5;
-      }
-      p,
-      dd {
-        color: var(--sub);
-        font-size: 14px;
-        line-height: 1.86;
-        overflow-wrap: anywhere;
-      }
-      .introduction p {
-        max-width: 66em;
-        margin-top: 10px;
-      }
-      .tiny {
-        font:
-          650 11px/1.6 ui-monospace,
-          monospace;
-        letter-spacing: 0.16em;
-        color: var(--sea);
-        margin-bottom: 9px;
-        text-transform: uppercase;
-      }
-      .tabs {
-        margin: 28px 0 20px;
-        display: flex;
-        gap: 26px;
-        border-bottom: 1px solid var(--rule);
-      }
-      .tabs button {
-        border-radius: 0;
-        border: 0;
-        background: none !important;
-        padding: 11px 3px 14px;
-        font-size: 15px;
-        color: var(--sub);
-        position: relative;
-      }
-      .tabs button[aria-pressed='true'] {
-        color: var(--sea);
-      }
-      .tabs button[aria-pressed='true']:after {
-        content: '';
-        position: absolute;
-        inset: auto 0 -1px;
-        height: 3px;
-        background: currentColor;
-        border-radius: 4px;
-      }
-      .sheet {
-        border: 1px solid var(--rule);
-        border-radius: 20px;
-        background: var(--base);
-        padding: clamp(19px, 3.2vw, 38px);
-        margin-bottom: 20px;
-        box-shadow: 0 3px 8px #132f3304;
-      }
-      .sheet-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 16px;
-        margin-bottom: 24px;
-        flex-wrap: wrap;
-      }
-      .controls {
-        gap: 6px;
-      }
-      .controls button {
-        min-height: 37px;
-        padding: 7px 13px;
-        font-size: 13px;
-      }
-      .two,
-      .three,
-      .split {
-        display: grid;
-        gap: 16px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .three {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .box {
-        border: 1px solid var(--rule);
-        border-radius: var(--round);
-        padding: 19px 21px;
-        position: relative;
-        background: var(--base);
-        min-width: 0;
-        overflow-wrap: anywhere;
-      }
-      .box p {
-        margin-top: 5px;
-        line-height: 1.7;
-        font-size: 13px;
-      }
-      .box small,
-      .fine {
-        font-size: 12px;
-        color: var(--sub);
-        display: block;
-      }
-      .reader {
-        color: var(--sea);
-        font-weight: 650;
-        font-size: 12px;
-        margin-bottom: 3px;
-      }
-      .box .reader {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-      }
-      .index {
-        color: var(--sea);
-        font:
-          600 12px/1.6 ui-monospace,
-          monospace;
-      }
-      .flow {
-        max-width: 970px;
-        margin-inline: auto;
-      }
-      .node {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        gap: 17px;
-        background: var(--shallow);
-        border: 1px solid color-mix(in srgb, var(--sea) 32%, transparent);
-        color: var(--sea);
-        border-radius: var(--round);
-        padding: 17px 22px;
-        position: relative;
-      }
-      .node p {
-        font-size: 13px;
-        line-height: 1.72;
-        margin-top: 2px;
-        color: inherit;
-      }
-      .node strong {
-        display: block;
-        font-size: 18px;
-        line-height: 1.56;
-      }
-      .node.brain {
-        background: #123e3a;
-        color: white;
-        border-color: #123e3a;
-      }
-      .node.brain p {
-        color: #ddf6ec;
-      }
-      .pulse {
-        height: 38px;
-        width: 38px;
-        border: 1px solid #8ccaaf;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        color: #b1eed1;
-        flex: none;
-      }
-      .node.brain .pulse svg {
-        width: 23px;
-      }
-      .wire {
-        display: block;
-        height: 33px;
-        color: var(--wire);
-        width: 100%;
-        overflow: visible;
-      }
-      .wire path {
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.45;
-        vector-effect: non-scaling-stroke;
-      }
-      .up {
-        transform: scaleY(-1);
-      }
-      .stem {
-        width: 1.5px;
-        height: 28px;
-        background: var(--wire);
-        margin-inline: auto;
-        position: relative;
-      }
-      .stem:after {
-        content: '';
-        position: absolute;
-        bottom: 2px;
-        left: -3px;
-        width: 6px;
-        height: 6px;
-        border: solid var(--wire);
-        border-width: 0 1.5px 1.5px 0;
-        transform: rotate(45deg);
-      }
-      .tag {
-        display: inline-flex;
-        font-size: 11px;
-        background: var(--paper);
-        color: var(--sub);
-        padding: 3px 8px;
-        border-radius: 6px;
-        font-weight: 600;
-        gap: 6px;
-      }
-      .choice .hgroup {
-        gap: 5px;
-      }
-      .choice[data-on='yes'] {
-        background: var(--lilac);
-        border-color: color-mix(in srgb, var(--purple) 52%, transparent);
-      }
-      .choice[data-on='yes'] h3,
-      .choice[data-on='yes'] .tag {
-        color: var(--purple);
-      }
-      .choice[data-on='yes'] .tag {
-        background: var(--base);
-      }
-      .control-line {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        justify-content: space-between;
-        flex-wrap: wrap;
-      }
-      .control-line p {
-        flex: 1;
-        font-size: 13px;
-        min-width: 170px;
-      }
-      .control-line button {
-        font-size: 12px;
-      }
-      .callout {
-        background: var(--paper);
-        border-radius: var(--round);
-        padding: 19px 22px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-        margin-top: 20px;
-      }
-      .callout p {
-        font-size: 13px;
-      }
-      .callout .cta {
-        flex: none;
-      }
-      .flow[data-error='true'] .gate,
-      .flow[data-error='true'] .end {
-        background: var(--warm);
-        color: var(--warn);
-        border-color: color-mix(in srgb, var(--warn) 40%, transparent);
-      }
-      .flow[data-error='true'] .end p,
-      .flow[data-error='true'] .end .reader {
-        color: var(--warn);
-      }
-      .flow[data-error='true'] .gate button {
-        background: var(--base);
-        color: var(--warn);
-        border-color: currentColor;
-      }
-      .legend {
-        margin: 16px 0 0;
-      }
-      .legend p {
-        font-size: 13px;
-      }
-      .diagram-label {
-        font-size: 12px;
-        letter-spacing: 0.1em;
-        color: var(--sub);
-        font-weight: 600;
-      }
-      .slab {
-        display: grid;
-        grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.1fr);
-        gap: 14px 19px;
-        align-items: start;
-        border-bottom: 1px solid var(--rule);
-        padding-block: 21px;
-      }
-      .slab:last-child {
-        border: 0;
-        padding-bottom: 0;
-      }
-      .slab .index {
-        background: var(--shallow);
-        padding: 8px;
-        text-align: center;
-        border-radius: 50%;
-      }
-      .slab code,
-      .inline-code {
-        display: inline-block;
-        font-size: 12px;
-        color: var(--sea);
-        word-break: break-word;
-        white-space: pre-wrap;
-        font-family: ui-monospace, monospace;
-      }
-      .slab p,
-      .slab a {
-        font-size: 13px;
-      }
-      .slab h3 {
-        margin: 3px 0 4px;
-      }
-      .slab .files {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-      .tech-head {
-        margin: 0 0 21px;
-      }
-      .tech-head > p {
-        margin-top: 6px;
-      }
-      .inside {
-        font:
-          13px/1.8 ui-monospace,
-          monospace;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-        border-radius: 12px;
-        background: #172e36;
-        color: #f2f7f4;
-        padding: 18px 20px;
-        margin-top: 16px;
-      }
-      .foot {
-        font-size: 13px;
-        padding: 6px 0 20px;
-      }
-      .foot p {
-        font-size: 12px;
-      }
-      .sources a {
-        font-size: 13px;
-      }
-      .sources p {
-        font-size: 13px;
-        margin: 10px 0;
-      }
-      .two .box h3 {
-        font-size: 15px;
-      }
-      .box ul {
-        color: var(--sub);
-        font-size: 13px;
-        margin: 8px 0 0;
-        padding-left: 19px;
-      }
-      @media (max-width: 780px) {
-        main {
-          padding-block: 26px;
-        }
-        .three,
-        .two {
-          gap: 11px;
-        }
-        .box {
-          padding: 15px;
-        }
-        .sheet {
-          padding: 18px;
-          border-radius: 16px;
-        }
-        .node {
-          text-align: left;
-          padding: 16px;
-        }
-        .node strong {
-          font-size: 16px;
-        }
-        .node .pulse {
-          display: none;
-        }
-        .choice h3 {
-          font-size: 15px;
-        }
-        .tabs {
-          gap: 17px;
-        }
-        .tabs button {
-          font-size: 14px;
-        }
-        .slab {
-          grid-template-columns: 37px minmax(0, 1fr);
-        }
-        .slab > div:nth-child(3) {
-          grid-column: 2;
-        }
-        .sheet-head {
-          margin-bottom: 15px;
-        }
-      }
-      @media (max-width: 570px) {
-        header > div,
-        main {
-          width: calc(100% - 26px);
-        }
-        .brand {
-          font-size: 16px;
-        }
-        .brand svg {
-          width: 25px;
-          margin: 0 2px 0 0;
-        }
-        header .links {
-          gap: 9px;
-          font-size: 11px;
-        }
-        header .cta {
-          padding: 7px 9px;
-          font-size: 12px;
-          min-height: 36px;
-        }
-        .three,
-        .two {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 9px;
-        }
-        .box {
-          padding: 15px;
-        }
-        .node {
-          display: block;
-          text-align: left;
-        }
-        .box p,
-        .node p {
-          font-size: 13px;
-          margin-top: 4px;
-        }
-        .tabs {
-          justify-content: space-between;
-          gap: 7px;
-          margin: 22px 0 15px;
-        }
-        .tabs button {
-          font-size: 13px;
-          padding-inline: 0;
-        }
-        .sheet {
-          padding: 14px;
-        }
-        .sheet-head {
-          gap: 11px;
-        }
-        .controls {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 5px;
-          width: 100%;
-        }
-        .controls button {
-          font-size: 12px;
-          line-height: 1.45;
-          padding: 7px 3px;
-        }
-        .wire {
-          display: none;
-        }
-        .flow > .two:first-child:after,
-        .flow > .three:after,
-        .flow > .three:before,
-        .technodes > .two:first-child:after,
-        .technodes > .three:after,
-        .technodes > .three:before {
-          content: '';
-          height: 16px;
-          width: 1.5px;
-          background: var(--wire);
-          margin: auto;
-        }
-        .flow > .three,
-        .technodes > .three {
-          border-left: 2px solid var(--wire);
-          padding-left: 10px;
-          margin-left: 4px;
-        }
-        .flow > .three .choice:before,
-        .technodes > .three .box:before {
-          content: '';
-          position: absolute;
-          top: 50%;
-          width: 10px;
-          left: -11px;
-          height: 1px;
-          background: var(--wire);
-        }
-        .callout {
-          align-items: start;
-          flex-direction: column;
-          gap: 13px;
-          padding: 15px;
-        }
-        .node.gate button {
-          margin-top: 10px;
-        }
-        .slab {
-          column-gap: 11px;
-          row-gap: 5px;
-        }
-        .inside {
-          font-size: 11px;
-          padding: 15px;
-        }
-        .two .box h3 {
-          font-size: 15px;
-        }
-        .foot {
-          display: block;
-        }
-      }
-      @media print {
-        header,
-        .tabs,
-        button,
-        .cta {
-          display: none !important;
-        }
-        section[hidden] {
-          display: block !important;
-        }
-        .sheet {
-          break-inside: avoid;
-        }
-        main {
-          width: 100%;
-          padding: 0;
-        }
-        .node,
-        .choice {
-          print-color-adjust: exact;
-        }
-      }
-      @media (max-width: 570px) {
-        h1 {
-          text-wrap: balance;
-        }
-        .node + .wire + .two:before {
-          content: '';
-          height: 16px;
-          width: 1.5px;
-          background: var(--wire);
-          margin: auto;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div>
-        <a class="brand" href="https://kasugayuji0716-art.github.io/portolan-studio/"
-          ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-            <path d="M20 2 3 25l17-4Z" fill="#119b80" />
-            <path d="m23 7 14 19-14-4Z" fill="#00594f" />
-            <path d="m2 30 18-6 18 6-7 6H10Z" fill="#007967" /></svg
-          >Portolan <span>Studio</span></a
-        >
-        <div class="links">
-          <a href="https://github.com/kasugayuji0716-art/portolan-studio#readme">README</a
-          ><a href="https://kasugayuji0716-art.github.io/portolan-studio/" class="cta">デモを開く</a>
-        </div>
-      </div>
-    </header>
-    <main>
-      <div class="introduction">
-        <div class="tiny">Portolan Studio　 /　 System design</div>
-        <h1>Astra 6.3 がサイトを設計する仕組み</h1>
-        <p>
-          人が伝えるのは、誰に何を届けたいか。Astra
-          が文章・実写・配色・部品の順序を決めます。既存の部品で目的を満たせなければ、足りない理由と新しい構造を提案します。
-        </p>
-      </div>
-      <nav class="tabs" aria-label="図の種類">
-        <button aria-controls="overview" aria-pressed="true">全体の流れ</button>
-        <button aria-controls="tech" aria-pressed="false">データフロー</button>
-        <button aria-controls="why" aria-pressed="false">設計判断と制約</button>
-      </nav>
-      <section id="overview" class="sheet" aria-label="全体の流れ">
-        <div class="sheet-head">
-          <h2>部品をどう選ぶか</h2>
-          <div class="controls" aria-label="依頼例" role="group">
-            <button data-example="class" aria-pressed="true">写真教室</button
-            ><button data-example="birds" aria-pressed="false">野鳥観察会</button
-            ><button data-example="family" aria-pressed="false">親子料金</button>
-          </div>
-        </div>
-        <div class="flow" id="flow" data-error="false" aria-live="polite">
-          <div class="two">
-            <div class="box">
-              <div class="reader">人が伝える目的</div>
-              <h3 id="request">午前と午後の撮影会を比べたい</h3>
-              <p id="more">写真と時間を残したまま、撮影のコツだけを開閉したい。</p>
-            </div>
-            <div class="box">
-              <div class="reader">外部ライブラリと端末のストック</div>
-              <h3>共通の部品・配置・配色・実写</h3>
-              <p id="input">見本のHTMLから、2列の写真と個別に開く説明の関係を抽出。</p>
-            </div>
-          </div>
-          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="wire" aria-hidden="true">
-            <path d="M245 0 V10 Q245 15 251 15 H749 Q755 15 755 10 V0 M500 15 V34" />
-          </svg>
-          <div class="node brain">
-            <div class="pulse">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="m10 3 2.2 6.5L19 12l-6.8 2.5L10 21l-2.2-6.5L1 12l6.8-2.5Z M19 1v6m-3-3h6m-2 12v6m-3-3h6"
-                />
-              </svg>
-            </div>
-            <div>
-              <strong>Astra 6.3 が部品ごとに判断</strong>
-              <p id="reason">写真カードだけでは、各回の説明を個別に開けない。</p>
-            </div>
-          </div>
-          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="wire" aria-hidden="true">
-            <path d="M500 0 V34 M160 34 V22 Q160 16 167 16 H833 Q840 16 840 22 V34" />
-          </svg>
-          <div class="three">
-            <div class="box choice" data-on="yes">
-              <div class="hgroup">
-                <h3>再利用</h3>
-                <span class="tag">採用</span>
-              </div>
-              <p id="reuse">正本の「写真と見出しの分割」を表紙に使う。</p>
-            </div>
-            <div class="box choice" data-on="yes">
-              <div class="hgroup">
-                <h3>参考から再構成</h3>
-                <span class="tag">採用</span>
-              </div>
-              <p id="adapt">見本を基に「時間別の写真とヒント」を作る。</p>
-            </div>
-            <div class="box choice" data-on="no">
-              <div class="hgroup">
-                <h3>新規設計</h3>
-                <span class="tag">見送り</span>
-              </div>
-              <p id="newpart">参考の構造で目的を満たせる。</p>
-            </div>
-          </div>
-          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="wire up" aria-hidden="true">
-            <path d="M500 0 V34 M160 34 V22 Q160 16 167 16 H833 Q840 16 840 22 V34" />
-          </svg>
-          <div class="node gate">
-            <div>
-              <strong id="gate">PC 1,200 px とスマホ 390 px を検証</strong>
-              <p id="quality">部品と写真を照合し、ボタンの位置・大きさ、開閉後の表示を測る。</p>
-            </div>
-            <button id="toggle" aria-pressed="false">失敗例を見る</button>
-          </div>
-          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="wire up" aria-hidden="true">
-            <path d="M245 0 V10 Q245 15 251 15 H749 Q755 15 755 10 V0 M500 15 V34" />
-          </svg>
-          <div class="two">
-            <div class="box end">
-              <div class="reader" id="stocklabel">次の依頼へ</div>
-              <h3 id="stock">部品の構造をストック</h3>
-              <p id="persist">撮影会の金額や文章を除いて、構造と出典をこのブラウザに残す。</p>
-            </div>
-            <div class="box end">
-              <div class="reader" id="humanlabel">人が内容を確認</div>
-              <h3 id="approval">承認後に HTML と記録を保存</h3>
-              <p id="handoff">版ごとに確認。実写入りのページは単体で開ける。</p>
-            </div>
-          </div>
-        </div>
-        <div class="callout">
-          <p id="note">
-            公開デモは作成済みの設計記録を再生します。部品の組み立て、検証、保存はブラウザで実行します。
-          </p>
-          <a
-            id="start"
-            class="cta"
-            href="https://kasugayuji0716-art.github.io/portolan-studio/?demo=photo-class"
-            >この例を試す</a
-          >
-        </div>
-        <div class="legend">
-          <p>
-            この図では判断例を切り替えて説明します。実行中の状態と実測値はデモの「実行状況」で確認できます。
-          </p>
-        </div>
-      </section>
-      <section class="sheet" id="tech" aria-label="データフロー" hidden>
-        <div class="tech-head">
-          <h2>設計を受け取り、検証済みの版を作る</h2>
-          <p>
-            依頼文は公開版のネットワーク境界を越えません。新規のモデル実行は利用者の明示操作で分離しています。
-          </p>
-        </div>
-        <div class="technodes">
-          <div class="two">
-            <div class="box">
-              <div class="reader">ブラウザ内</div>
-              <h3>依頼・前の版・参考構造</h3>
-              <p>
-                参考 HTML を parse5
-                で解析し、許可した要素の並びと列数を抽出。元の本文やスクリプトは渡さない。
-              </p>
-            </div>
-            <div class="box">
-              <div class="reader">GitHub の固定コミット</div>
-              <h3>library.json ＋ surface.css</h3>
-              <p>SHA-256 と型を照合。同じ版の控えを使えるのは配信元に接続できないときだけ。</p>
-            </div>
-          </div>
-          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="wire" aria-hidden="true">
-            <path d="M245 0 V10 Q245 15 251 15 H749 Q755 15 755 10 V0 M500 15 V34" />
-          </svg>
-          <div class="node">
-            <div>
-              <strong>部品・語彙・写真の説明・制約を用意</strong>
-              <p>新規依頼は依頼番号を付けた JSON と指示文。記録は該当する依頼と金額を照合。</p>
-            </div>
-          </div>
-          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="wire" aria-hidden="true">
-            <path d="M500 0 V34 M160 34 V22 Q160 16 167 16 H833 Q840 16 840 22 V34" />
-          </svg>
-          <div class="three">
-            <div class="box">
-              <div class="reader">公開デモ</div>
-              <h3>設計記録の再生</h3>
-              <p>9件の記録。型付き金額だけを差し替える。新規推論は行わない。</p>
-            </div>
-            <div class="box">
-              <div class="reader">手動・ローカルファイル</div>
-              <h3>既存の Astra セッション</h3>
-              <p>依頼を渡して回答を読む。端末では Node.js が同じ依頼番号のファイルを待つ。</p>
-            </div>
-            <div class="box">
-              <div class="reader">ローカルのみ・任意</div>
-              <h3>Codex CLI</h3>
-              <p>明示した場合のみ gpt-6.3-astra を指定。接続エラー時は停止。</p>
-            </div>
-          </div>
-          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="wire up" aria-hidden="true">
-            <path d="M500 0 V34 M160 34 V22 Q160 16 167 16 H833 Q840 16 840 22 V34" />
-          </svg>
-          <div class="node brain">
-            <div>
-              <strong>Directive 基本設計 ＋ create 追加部品</strong>
-              <p>選択理由、本文、写真 ID、部品 ID、追加する構造、根拠、不足点を照合。</p>
-            </div>
-          </div>
-          <div class="stem"></div>
-          <div class="node">
-            <div>
-              <strong>許可した木構造を HTML に変換</strong>
-              <p>版固定 CSS と照合済みの画像を埋め込み、HTML の SHA-256 を記録。</p>
-            </div>
-          </div>
-          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="wire up" aria-hidden="true">
-            <path d="M245 0 V10 Q245 15 251 15 H749 Q755 15 755 10 V0 M500 15 V34" />
-          </svg>
-          <div class="two">
-            <div class="box">
-              <div class="reader">並列検証 A</div>
-              <h3>1,200 px の iframe</h3>
-              <p>実幅、操作領域の高さ、重なり、リンク先、実写。</p>
-            </div>
-            <div class="box">
-              <div class="reader">並列検証 B</div>
-              <h3>390 px の iframe</h3>
-              <p>同条件で実測。両幅で開閉・選択後も確認。</p>
-            </div>
-          </div>
-          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="wire" aria-hidden="true">
-            <path d="M245 0 V10 Q245 15 251 15 H749 Q755 15 755 10 V0 M500 15 V34" />
-          </svg>
-          <div class="node">
-            <div>
-              <strong>同じ版・同じ試行の2件が合格</strong>
-              <p>古い結果は破棄。失敗時は承認を保留し、再試行または修正依頼へ。</p>
-            </div>
-          </div>
-          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="wire up" aria-hidden="true">
-            <path d="M245 0 V10 Q245 15 251 15 H749 Q755 15 755 10 V0 M500 15 V34" />
-          </svg>
-          <div class="two">
-            <div class="box">
-              <div class="reader">localStorage</div>
-              <h3>新規部品を登録</h3>
-              <p>構造と出典を端末に保存。共有前は承認記録からオフラインで再検査。</p>
-            </div>
-            <div class="box">
-              <div class="reader">ブラウザ内の版履歴</div>
-              <h3>人が承認した版を出力</h3>
-              <p>単体 HTML と判断・検証記録。変更や復元後は再検証と再承認が必要。</p>
-            </div>
-          </div>
-        </div>
-        <div class="callout">
-          <p>
-            台帳 v1.0.0　/　配布コミット
-            <a
-              href="https://github.com/kasugayuji0716-art/portolan-studio/tree/66b762bda97cc6e0cad6ca01de814b4f716d5e57/registry/v1"
-              >66b762b</a
-            >
-          </p>
-          <a
-            class="cta"
-            href="https://github.com/kasugayuji0716-art/portolan-studio/tree/main/src/director"
-            >型と処理を読む</a
-          >
-        </div>
-      </section>
-      <section class="sheet" id="why" aria-label="設計判断と制約" hidden>
-        <h2>何を AI に任せ、どこで止めるか</h2>
-        <div class="slab">
-          <span class="index">01</span>
-          <div>
-            <h3>設計の根拠を版で固定</h3>
-            <p>
-              部品、配置、配色、実写を独立した正本で管理。通信障害なら同一ハッシュの控えを利用します。
-            </p>
-          </div>
-          <div>
-            <p>
-              不一致はエラーにします。出典やハッシュは内容の整合性を示します。利用許可や作成者の証明は別途必要です。
-            </p>
-            <a
-              href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/src/director/registry.ts"
-              >取得と照合</a
-            >
-          </div>
-        </div>
-        <div class="slab">
-          <span class="index">02</span>
-          <div>
-            <h3>部品単位で拡張</h3>
-            <p>
-              再利用、参考からの再構成、新規設計は同一ページ内で併用可能。定義は配列で表した木構造です。
-            </p>
-          </div>
-          <div>
-            <p>
-              1部品は7階層・48ノード以内。許可外の動作は契約と描画処理の拡張が必要です。任意のコードを実行しません。
-            </p>
-            <a
-              href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/src/director/contracts.ts"
-              >構造の検査</a
-            >
-          </div>
-        </div>
-        <div class="slab">
-          <span class="index">03</span>
-          <div>
-            <h3>根拠は保存し、内容は分離</h3>
-            <p>同じ時間比較の部品を、教室と観察会で再利用。機密を含まない架空の例だけを扱います。</p>
-          </div>
-          <div>
-            <p>
-              部品は端末に36件まで。新規登録は両幅の合格後のみ。共有候補は別途オフラインで再検査し、人が権利と内容を確認します。
-            </p>
-            <a href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/scripts/review.ts"
-              >共有候補の作成</a
-            >
-          </div>
-        </div>
-        <div class="slab">
-          <span class="index">04</span>
-          <div>
-            <h3>公開デモと実行環境を分離</h3>
-            <p>
-              自由な依頼は Astra 向けのファイル連携に進みます。別モデルやキーワード判定で代行しません。
-            </p>
-          </div>
-          <div>
-            <p>
-              ファイルのモデル名は自己申告です。Codex
-              接続はインストール・認証・利用枠が必要で、自動呼び出しの実推論は未確認です。
-            </p>
-            <a href="https://github.com/kasugayuji0716-art/portolan-studio#astra">実行手順と確認範囲</a>
-          </div>
-        </div>
-        <div class="slab">
-          <span class="index">05</span>
-          <div>
-            <h3>測れることと人の承認を分ける</h3>
-            <p>ブラウザが両幅で直接測定し、同じ版に対する合格と承認だけを有効にします。</p>
-          </div>
-          <div>
-            <p>
-              内容の正しさ、配色の読みやすさ、すべての画面・端末での表示は保証しません。予約や課金は行いません。
-            </p>
-            <a href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/src/core/measure.ts"
-              >実測処理</a
-            >　<a
-              href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/src/core/workflow.ts"
-              >状態遷移</a
-            >
-          </div>
-        </div>
-        <pre class="inside" aria-label="部品定義の抜粋">
-"id": "slot-photo-tips",
-"basis": "ref-1dff5599dd986cf7",
-"tree": ["stack",
-  ["intro", "eyebrow", "heading", "body"],
-  ["pair", ["each",
-    ["panel", "media", "note", ["fold", "label", "text"]]
-  ]]
-]</pre>
-        <p class="fine">写真と時刻は常時表示し、各回のヒントだけを開閉する部品の抜粋です。</p>
-      </section>
-      <footer class="foot">
-        <p>春日 裕次　/　個人制作　・　架空の依頼と実写素材を使用</p>
-        <div class="links">
-          <a href="https://github.com/kasugayuji0716-art/portolan-studio#screens">画面例</a
-          ><a href="https://github.com/kasugayuji0716-art/portolan-studio/tree/main/registry"
-            >ライブラリ</a
-          ><a href="https://github.com/kasugayuji0716-art/portolan-studio#verify">テストと再現手順</a>
-        </div>
-      </footer>
-    </main>
-    <script>
-      const el = (id) => document.getElementById(id)
-      const tabs = Array.from(document.querySelectorAll('nav button'))
-      function panel() {
-        const id = tabs.some((b) => b.getAttribute('aria-controls') === location.hash.slice(1))
-          ? location.hash.slice(1)
-          : 'overview'
-        for (const tab of tabs) {
-          const page = tab.getAttribute('aria-controls')
-          tab.setAttribute('aria-pressed', String(page === id))
-          el(page).hidden = page !== id
-        }
-      }
-      for (const tab of tabs)
-        tab.addEventListener('click', () => {
-          history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'))
-          panel()
-        })
-      window.addEventListener('hashchange', panel)
-      panel()
-      const fields = ['request', 'more', 'input', 'reason', 'reuse', 'adapt', 'newpart', 'persist']
-      const original = fields.map((key) => el(key).textContent)
-      const samples = {
-        class: { copy: original, active: [true, true, false], demo: 'photo-class' },
-        birds: {
-          copy: [
-            '参加回数に合う持ち物を案内したい',
-            '午前7時と正午の回を比較。初参加と2回目で持ち物を切り替えたい。',
-            '写真教室でストックした「時間別の写真とヒント」を候補に加える。',
-            '時間の比較は流用できる。持ち物は参加回数で切り替えたい。',
-            '時間別の部品に、森の写真と観察のヒントを入れる。',
-            '時間比較の構造はすでに端末にある。',
-            '参加回数ごとに、必要な道具と注意点を切り替える部品を作る。',
-            '時間別の部品は再利用。新しく作った持ち物の部品だけを加える。',
-          ],
-          active: [true, false, true],
-          demo: 'birds',
-        },
-        family: {
-          copy: [
-            '家族全員の料金を先に知りたい',
-            '大人と子どもの人数を選び、見学料の合計をすぐに確かめたい。',
-            '1名分の料金一覧はあるが、人数を切り替える部品はまだない。',
-            '一覧のままでは親が暗算する必要がある。',
-            '灯台の表紙、見どころ、当日の流れは残す。',
-            '参考元の比較表では人数ごとの合計を切り替えられない。',
-            '人数を選び、総額と内訳を同じ位置に表示する。',
-            '「人数別の合計料金」を保存し、次の帆船クルーズの依頼で再利用。',
-          ],
-          active: [true, false, true],
-          demo: 'family',
-        },
-      }
-      let chosen = 'class',
-        fault = false
-      const originalNote = el('note').textContent
-      function update() {
-        const data = samples[chosen]
-        fields.forEach((key, i) => (el(key).textContent = data.copy[i]))
-        document
-          .querySelectorAll('[data-example]')
-          .forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.example === chosen)))
-        document.querySelectorAll('.choice').forEach((box, i) => {
-          box.dataset.on = data.active[i] ? 'yes' : 'no'
-          box.querySelector('.tag').textContent = data.active[i] ? '採用' : '見送り'
-        })
-        el('flow').dataset.error = String(fault)
-        el('toggle').setAttribute('aria-pressed', String(fault))
-        el('toggle').textContent = fault ? '合格時に戻す' : '失敗例を見る'
-        el('gate').textContent = fault
-          ? 'PC は合格、スマホは 67 px 超過'
-          : 'PC 1,200 px とスマホ 390 px を検証'
-        el('quality').textContent = fault
-          ? 'テスト用のボタンは左端 27 px、幅 430 px。右端が 457 px になる。'
-          : '部品と写真を照合し、ボタンの位置・大きさ、開閉後の表示を測る。'
-        el('stocklabel').textContent = fault ? '登録を保留' : '次の依頼へ'
-        el('humanlabel').textContent = fault ? '承認を保留' : '人が内容を確認'
-        el('stock').textContent = fault ? '失敗した版は追加しない' : '部品の構造をストック'
-        if (fault) el('persist').textContent = '端末にある検証済みの部品と共有の正本を維持する。'
-        el('approval').textContent = fault ? '修正後に再検証' : '承認後に HTML と記録を保存'
-        el('handoff').textContent = fault
-          ? 'テスト用の固定幅を外し、両方の画面で測り直す。'
-          : '版ごとに確認。実写入りのページは単体で開ける。'
-        el('note').textContent = fault
-          ? '初期の灯台見学での実測例です。デモの「不具合を再現」で同じ流れを試せます。'
-          : chosen === 'birds'
-            ? '時間別の部品がない端末では、先に写真教室の記録を再生します。続けて「野鳥観察会で再利用する」を選びます。'
-            : originalNote
-        el('start').href =
-          'https://kasugayuji0716-art.github.io/portolan-studio/' +
-          (fault ? '#console' : '?demo=' + data.demo)
-        el('start').textContent = fault ? '実行状況を開く' : 'この例を試す'
-      }
-      document.querySelectorAll('[data-example]').forEach((btn) =>
-        btn.addEventListener('click', () => {
-          chosen = btn.dataset.example
-          fault = false
-          update()
-        }),
-      )
-      el('toggle').addEventListener('click', () => {
-        fault = !fault
-        update()
-      })
-      update()
-    </script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Astra 6.3でOPEN YARDのサイトを作り、実装を検査してライブラリに戻す流れ。設計判断と停止時のデータフロー。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%23244fe6%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M9%2012.5%2028%207l3.5%203.5L26%2030l-5.3-10.8L9%2012.5Z%22%2F%3E%3Cpath%20fill%3D%22%23b8d2ff%22%20d%3D%22M8%2031.5%2010.8%2018l6.6%204%203.4%206.4L8%2031.5Z%22%2F%3E%3C%2Fsvg%3E">
+<title>制作システムの設計図 | Portolan Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{--fg:var(--foreground,#191e29);--sub:var(--muted-foreground,#566377);--line:var(--border,#d9e0ec);--sheet:var(--card,#fff);--soft:var(--muted,#f4f6fa);--main:#274ed4;--glow:#edf2ff;--good:#136a48;--green:#e7f7ef;--rust:#a03c18;--orange:#fff0e3;--r:var(--radius,12px);--font:var(--font-sans,-apple-system,BlinkMacSystemFont,'Helvetica Neue','Hiragino Sans',Meiryo,sans-serif);font:15px/1.72 var(--font);color:var(--fg);font-synthesis:none;-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,ul{margin:0}
+html:not([data-embed]){background:#f7f8fb}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:32px;padding:16px 0;border-bottom:1px solid var(--line)}
+a,button{cursor:pointer;color:inherit;font:inherit;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:0;background:transparent;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid #315fec;outline-offset:3px}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+.brand{font-weight:730;letter-spacing:-.5px;font-size:18px;gap:10px}
+.brand svg{width:31px;flex-shrink:0}
+header>a:last-child{font-size:13px;font-weight:600;color:var(--main)}
+main{width:min(92%,1100px);margin:0 auto}
+h1{font-size:clamp(25px,3.3vw,38px);letter-spacing:-.04em;line-height:1.4;margin:4px 0 10px}
+.title>p:first-child{font-size:12px;color:var(--main);font-weight:700;letter-spacing:.05em}
+.title p{color:var(--sub)}
+.tabs,.switch{display:flex;gap:5px;align-items:center}
+.tabs{gap:30px;margin:19px 0 23px;border-bottom:1px solid var(--line);overflow:visible}
+.tabs button{font-weight:600;font-size:14px;min-height:50px;color:var(--sub);position:relative}
+.tabs [aria-pressed=true]{color:var(--main)}
+.tabs [aria-pressed=true]:after{content:'';position:absolute;inset: auto 0 -1px;background:currentColor;height:3px}
+.switch{background:var(--soft);width:max-content;max-width:100%;padding:4px;border-radius:10px;border:1px solid var(--line)}
+.switch button{font-size:13px;font-weight:600;padding:0 15px;line-height:1.5;color:var(--sub);justify-content:center}
+.switch [aria-pressed=true]{background:var(--sheet);border-radius:7px;box-shadow:0 1px 4px #142e5221;color:var(--main)}
+.explain{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:21px}
+.explain p{color:var(--sub);font-size:13px}
+figure{margin:0}
+.canvas{position:relative;isolation:isolate;padding-right:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 32px}
+.node{border:1px solid var(--line);background:var(--sheet);border-radius:var(--r);padding:18px 20px;box-shadow:0 1px 2px #1a223406}
+.node h3,.node h2{font-size:clamp(15px,1.6vw,18px);line-height:1.5;letter-spacing:-.012em}
+.node p{font-size:14px;line-height:1.75;margin:7px 0 0;color:var(--sub);overflow-wrap:anywhere}
+.node .label{display:block;font-size:11px;letter-spacing:.055em;font-weight:650;margin-bottom:5px;color:var(--main)}
+#brain{grid-column:1/-1;background:#234ccf;color:#fff;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px;border-color:#2851d4;box-shadow:0 3px 12px #284dae16;padding:22px 25px}
+#brain p{color:#fff;margin:0;font-size:15px;border-left:1px solid #ffffff62;padding-left:24px}
+#brain .label{color:#dae3ff;margin:0}
+#brain h2{font-size:25px;line-height:1.4;letter-spacing:-.03em;white-space:nowrap}
+#library,#stock{border-color:#9aafe9;background:var(--glow)}
+#library p,#stock p{color:#344a78}
+#delivery{grid-column:1/-1;display:flex;align-items:center;gap:22px;background:var(--green);border-color:#b0dbca}
+#delivery h3{color:var(--good);white-space:nowrap}
+#delivery p{color:#225540;margin:0}
+.wires{position:absolute;inset:0;height:100%;width:100%;overflow:visible;z-index:-1;pointer-events:none}
+.wires path{stroke:#99a6bb;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.wires .loop{stroke:#456ad9;stroke-dasharray:4 5;}
+.wires marker path{fill:#99a6bb;stroke:none;marker-end:none}
+.wires #blue path{fill:#456ad9}
+figcaption{margin-top:16px;font-size:12px;color:var(--sub);display:flex;align-items:flex-start;gap:10px}
+figcaption i{border-top:2px dashed #456ad9;width:30px;flex-shrink:0;margin-top:10px}
+.scenario{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:16px}
+.scenario p{font-size:14px;color:var(--sub);max-width:58ch}
+.case{margin-bottom:19px;color:var(--text);font-size:14px;line-height:1.8}
+#network{grid-template-columns:repeat(2,minmax(0,1fr));padding-right:0;gap:32px 56px}
+#network .node{position:relative}
+#brief,#draft,#package{grid-column:1/-1}
+#network .node[data-state=blocked]{background:var(--soft)}
+#network .node[data-state=failed]{background:var(--orange);border-color:#df9675}
+.node .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.status{font-size:12px;line-height:1.6;font-weight:600;padding:2px 8px;border-radius:5px;color:var(--good);background:var(--green)}
+[data-state=blocked] .status{background:var(--sheet);color:var(--sub)}
+[data-state=failed] .status{color:var(--rust);background:#ffd9c5}
+.node code{display:block;overflow-wrap:anywhere;font:12px/1.6 var(--font-mono,ui-monospace,monospace);color:var(--sub);margin-top:8px}
+#network .node p{font-size:13px}
+#network .node h3{font-size:16px}
+#tech .boundary{border-top:1px dashed #a2aec1;margin-top:26px;padding-top:20px}
+.boundary h3,.decisions h3{font-size:16px}
+.boundary p,.decisions p{font-size:14px;color:var(--sub);line-height:1.95;margin-top:7px}
+.decisions{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.decisions>article{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--sheet)}
+.decisions a,.links a{font-size:13px;font-weight:600;color:var(--main);margin-top:8px}
+.links{display:flex;align-items:center;gap:0 24px;flex-wrap:wrap;border-top:1px solid var(--line);margin:24px 0 30px}
+[data-embed] .standalone{display:none}
+[data-embed] main{width:100%;margin:0;padding:0}
+[data-embed] .tabs{margin-top:0}
+[data-embed] .node{box-shadow:none}
+[data-embed] .node .label,[data-embed] .tabs [aria-pressed=true],[data-embed] .switch [aria-pressed=true],[data-embed] a{color:var(--fg)}
+[data-embed] .tabs [aria-pressed=true]:after{background:#456ad9}
+[data-embed] #brain .label{color:#dce3ff}
+[data-embed] #library,[data-embed] #stock,[data-embed] [data-state=failed]{color:#142449}
+[data-embed] #library .label,[data-embed] #stock .label{color:#284daf}
+[data-embed] #network [data-state=failed] code,[data-embed] #network [data-state=failed] p{color:#873511}
+[hidden]{display:none!important}
+@media(max-width:900px){
+ .canvas{column-gap:24px;row-gap:33px;padding-right:20px}
+ .node{padding:16px}
+ .node h3{font-size:15px}
+ .node p{font-size:13px}
+ #brain{padding:18px 20px}
+ #brain p{font-size:14px}
+ .scenario{flex-wrap:wrap;gap:8px}
+ #network{column-gap:32px}
+ .decisions>article{padding:16px}
+}
+@media(max-width:650px){
+ main{width:calc(100% - 32px)}
+ header{margin-bottom:22px;padding:10px 0;gap:4px}
+ .brand{font-size:16px;gap:6px}.brand svg{width:28px}
+ header>a:last-child{font-size:12px}
+ .title p{font-size:13px}
+ .tabs{justify-content:space-between;gap:9px;margin:14px 0 18px}
+ .tabs button{font-size:13px}
+ .explain{gap:9px;margin-bottom:14px}
+ .explain p{font-size:12px}
+ .switch{width:100%;gap:3px}
+ .switch button{font-size:12px;flex:1;padding:0 7px}
+ .canvas,#network{display:flex;flex-direction:column;gap:24px}
+ .canvas{padding-right:15px}
+ .node{padding:16px}
+ .node p{font-size:13px;margin-top:4px}
+ .node .label{margin-bottom:3px}
+ #brain,#delivery{display:block}
+ #brain h2{font-size:22px}
+ #brain p{border:0;padding:0;margin-top:5px;font-size:13px}
+ #delivery p{margin-top:4px}
+ .decisions{grid-template-columns:1fr;gap:12px}
+ .links{column-gap:17px}
+ #network .node h3{font-size:14px}
+}
+@media(max-width:350px){.brand{font-size:14px}.tabs button{font-size:12px}.switch button{font-size:11px;padding:0 3px}}
+@media print{.standalone,.switch,.tabs,.links{display:none}main{width:100%}.node{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header class="standalone"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#244fe6"/><path fill="#fff" d="M9 12.5 28 7l3.5 3.5L26 30l-5.3-10.8L9 12.5Z"/><path fill="#b8d2ff" d="M8 31.5 10.8 18l6.6 4 3.4 6.4L8 31.5Z"/></svg>Portolan Studio</a><a href="./#studio">制作記録に戻る ↗</a></header>
+<div class="standalone title"><p>OPEN YARD　/　システム設計図</p><h1>サイトを作り、次の依頼に部品を生かす</h1><p>架空の工房開放日を例に、AIが決めることとプログラムが確かめることを分けて示します。</p></div>
+<nav class="tabs" aria-label="設計図の種類"><button data-tab="overview" aria-pressed="true">制作の全体図</button><button data-tab="tech" aria-pressed="false">データフロー</button><button data-tab="why" aria-pressed="false">判断と制約</button></nav>
+<section id="overview">
+<div class="explain"><div class="switch" role="group" aria-label="依頼の切り替え"><button data-job="0" aria-pressed="true">最初の依頼</button><button data-job="1" aria-pressed="false">追加の依頼</button></div><p id="edition">イベント本体と午前コースを制作</p></div>
+<figure>
+<div class="canvas" id="flow" aria-live="polite">
+<article class="node" id="need"><span class="label">依頼</span><h3></h3><p></p></article>
+<article class="node" id="ref"><span class="label">公開サイトの観察</span><h3></h3><p></p></article>
+<article class="node" id="library"><span class="label">外部ライブラリ</span><h3></h3><p></p></article>
+<article class="node" id="brain"><div><span class="label">設計・実装</span><h2>Astra 6.3</h2></div><p></p></article>
+<article class="node" id="page"><span class="label">01　ページを作る</span><h3></h3><p></p></article>
+<article class="node" id="check"><span class="label">02　動作を検査する</span><h3></h3><p></p></article>
+<article class="node" id="stock"><span class="label">03　部品を保存する</span><h3></h3><p></p></article>
+<article class="node" id="delivery"><h3>承認後に公開</h3><p></p></article>
+</div>
+<figcaption><i></i><span>検査した部品をGitHubのライブラリに戻します。次の依頼では、保存した版を読み、足りない機能を追加します。</span></figcaption>
+</figure>
+</section>
+<section id="tech" hidden>
+<div class="scenario"><div class="switch" role="group" aria-label="実行時点の切り替え"><button data-step="0">回答待ち</button><button data-step="1">検査で停止</button><button data-step="2">再検査後</button></div></div>
+<p id="note" class="case" aria-live="polite"></p>
+<figure><div class="canvas" id="network"></div></figure>
+<div class="boundary"><h3>公開時と閲覧時の境界</h3><p>出力23ファイルと入力・台帳・検査記録のハッシュを承認記録に固定。変更があれば配布を止めます。GitHub Pagesは静的なHTML・CSS・JavaScriptと実写を配信します。ブラウザ内のReactが操作を引き継ぎ、選んだ回のIDだけをlocalStorageに保存します。</p></div>
+</section>
+<section id="why" hidden><div class="decisions">
+<article><h3>どこまでがAIの仕事か</h3><p>この作例では制作時のAstra 6.3が構成、写真、文章、実装、部品の境界を決めました。Codex CLIからの実行を確認したのは、別の架空例での生成・分解・再利用の3回です。公開画面では追加のAI呼び出しはありません。</p><a href="https://github.com/kasugayuji0716-art/portolan-studio/tree/main/editions/yoinagi">CLIの実行記録 ↗</a></article>
+<article><h3>徒歩時間と料金の正本</h3><p>運営表の未確認値を0分で埋めると、実際には行けないコースを勧めます。金工からガラス工房までの12分は架空の運営側の回答です。時刻の前後や満席、移動の判定は同じ入力なら同じ結果になるようTypeScriptで計算します。</p><a href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/registry/v3/plan.ts">時刻の判定 ↗</a></article>
+<article><h3>正本を増やす手順</h3><p>参考サイトでは公開された見せ方を観察。実写・文章・コードは別に用意しました。新しい動きを作り、完成形を確認してから保存します。新規のAIコード案はテキストで保留し、審査とテストを通した版だけを使います。</p><a href="https://github.com/kasugayuji0716-art/portolan-studio/tree/main/registry/v3.1">追加部品と採用理由 ↗</a></article>
+<article><h3>検査で保証できる範囲</h3><p>3ページを320、390、768、1024、1440pxで検査しました。同一のChromeで分解前後の全画面PNGを比較し、操作を別にテストします。ほかのOSや実機での一致、実際の交通や空席は保証していません。</p><a href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/works/trace.json">再実行ログ ↗</a></article>
+</div></section>
+<div class="links standalone"><a href="./open-yard/">完成サイト ↗</a><a href="./#library">部品ライブラリ ↗</a><a href="https://github.com/kasugayuji0716-art/portolan-studio#readme">README ↗</a></div>
+</main>
+<script>
+const el = id => document.getElementById(id)
+const embedded = document.documentElement.hasAttribute('data-embed')
+const scenarios = [
+  {
+    edition:'イベント本体と午前コースを制作',
+    need:['歩いて巡れる二軒','初めて来る人が、行ける順番をスマホに残したい。'],
+    ref:['写真と巡り方','工場の祭典とRENEWで、現場の見せ方や初参加者への案内を観察。'],
+    library:['GitHub · v2','既存8部品の中から、連続写真と固定した案内の見せ方を参考にする。'],
+    brain:'工房の写真から日程を選ぶ構成を設計。徒歩分数を確認し、先の予定を保ちながら別の回を提案する機能を作ります。',
+    page:['見学回を選ぶ','6工房、36回。移動に7分足りない場合は別の時刻を提案。'],
+    check:['2ページ × 5幅','押しにくいリンクを検出。最小高を48pxにして再検査。'],
+    stock:['10個を登録 · v3','写真、見学回、予定表などを動作ごとに分け、実装と条件を保存。'],
+    delivery:'完成した2ページを部品から組み直し、表示と操作が一致したものをGitHub Pagesへ。'
+  },
+  {
+    edition:'午後だけの来場者向けに特集を追加',
+    need:['午後に90分だけ','1人1,000円までで、見学と体験を一つずつ楽しみたい。'],
+    ref:['巡り方を比較する','初めての人へのコース紹介を、予定の条件に合わせて選べる構成に発展。'],
+    library:['GitHub · v3','10部品から5個を採用。既存の午前コースは一組だけの案内。'],
+    brain:'候補を比較する部品を新設。費用・時間・参加形式を条件にして、歩く時間が短い順に見せます。予定表は本体と共有します。',
+    page:['3通りを比較','徒歩が最短なのはガラスと木工。所要75分、徒歩4分、600円。'],
+    check:['1ページ × 5幅','順序を切り替え、二軒目が入らない場合に先の予定が保たれるかを検査。'],
+    stock:['1個を追加 · v3.1','比較部品を拡張版として保存。元の10個はそのまま使える。'],
+    delivery:'3ページ分の出力を固定し、審査したものとファイルの中身が同じことを確認して配布。'
+  }
+]
+const jobs = [
+ ['brief','架空の依頼と参照先','要求、参考にした3ページ、写真13点の出典を確認。','request.json · photographs.json'],
+ ['design','Astra 6.3 の設計','構成・文言・写真・部品の判断を保存。再検査ではこの入力を読みます。','direction.json · Zod'],
+ ['facts','運営表を照合','6工房と15区間の移動時間。空欄は運営側の回答で補います。','operations.json · confirmation.json'],
+ ['draft','Reactで完成形を作る','時刻表を組み込み、HTMLと操作用JSを生成。前後の見学回と移動時間を照合。','React SSR · TypeScript · esbuild'],
+ ['layout','表示と操作を実測','横幅、重なり、44pxの操作領域、リンク先、写真を検査。','Playwright · Chrome'],
+ ['registry','部品を抽出','構文木から関数と依存先を取り出し、GitHubの固定版と照合。','division.json · registry/v3'],
+ ['campaign','追加依頼に対応','運営表と既存の5部品を共用。比較部品を加え、午後の候補を算出。','answer.json · registry/v3.1'],
+ ['compare','分解前後を確認','3ページと5幅で全画面の画像15組を比較。予定追加と競合も操作。','Chrome · PNG · SHA-256'],
+ ['package','承認するファイルを固定','検査した23ファイルと入力の内容を記録し、配布時に照合します。','trace.json · approved.json']
+]
+const stepNotes=[
+ '金工からガラス工房までの時間が未確認。構成案は保持し、運営表を使う工程だけを待機させます。',
+ '片道12分の回答で組み立てを再開。幅768pxでリンクの高さが43.78pxとなり、基準44pxに届かず停止します。',
+ '最小高を48pxに変更。依頼や運営表は処理し直さず、画面検査から再開して、残りの工程まで通りました。'
+]
+const snapshots=[{"brief": "passed", "design": "passed", "facts": "failed", "draft": "blocked", "layout": "blocked", "registry": "blocked", "campaign": "blocked", "compare": "blocked", "package": "blocked"}, {"brief": "passed", "design": "passed", "facts": "passed", "draft": "passed", "layout": "failed", "registry": "blocked", "campaign": "blocked", "compare": "blocked", "package": "blocked"}, {"brief": "passed", "design": "passed", "facts": "passed", "draft": "passed", "layout": "passed", "registry": "passed", "campaign": "passed", "compare": "passed", "package": "passed"}]
+const network=el('network')
+for(const [id,title,detail,code] of jobs){
+  const article=document.createElement('article')
+  article.className='node'
+  article.id=id
+  article.innerHTML='<div class="row"><h3>'+title+'</h3><span class="status"></span></div><p>'+detail+'</p><code>'+code+'</code>'
+  network.append(article)
+}
+const ns='http://www.w3.org/2000/svg'
+function wires(id){
+  const panel=el(id)
+  const svg=document.createElementNS(ns,'svg')
+  svg.classList.add('wires')
+  svg.setAttribute('aria-hidden','true')
+  panel.append(svg)
+  return svg
+}
+const layers={flow:wires('flow'),network:wires('network')}
+let active='overview'
+function draw(){
+  if(active==='why')return
+  const flow=active==='overview'
+  const frame=el(flow?'flow':'network'), canvas=layers[frame.id]
+  const box=frame.getBoundingClientRect()
+  if(!box.width)return
+  const marker=frame.id+'-tip'
+  canvas.innerHTML='<defs><marker id="'+marker+'" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" style="marker-end:none"/></marker><marker id="'+marker+'-blue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" style="marker-end:none;fill:#456ad9"/></marker></defs>'
+  function line(path,blue=false){
+   const p=document.createElementNS(ns,'path')
+   p.setAttribute('d',path)
+   if(blue)p.classList.add('loop')
+   p.style.markerEnd='url(#'+marker+(blue?'-blue':'')+')'
+   canvas.append(p)
+  }
+  function r(name){
+    const rect=el(name).getBoundingClientRect()
+    return {x:rect.left-box.left+rect.width/2,y:rect.top-box.top+rect.height/2,right:rect.right-box.left,left:rect.left-box.left,top:rect.top-box.top,bottom:rect.bottom-box.top}
+  }
+  function down(a,b,coord){
+    const p=r(a),q=r(b),x=coord??p.x
+    line('M'+x+' '+(p.bottom+2)+' V'+(q.top-6))
+  }
+  function right(a,b){const p=r(a),q=r(b);line('M'+(p.right+2)+' '+p.y+' H'+(q.left-6))}
+  if(getComputedStyle(frame).display==='flex'){
+    const names=flow?['need','ref','library','brain','page','check','stock','delivery']:jobs.map(job=>job[0])
+    names.slice(1).forEach((name,i)=>down(names[i],name))
+  }else if(flow){
+    for(const source of ['need','ref','library'])down(source,'brain')
+    down('brain','page',r('page').x)
+    right('page','check');right('check','stock')
+    down('stock','delivery')
+  }else{
+    down('brief','design',r('design').x);down('brief','facts',r('facts').x)
+    down('design','draft');down('facts','draft')
+    down('draft','layout',r('layout').x);right('layout','registry')
+    const a=r('registry'),b=r('campaign'),y=(a.bottom+b.top)/2
+    line('M'+a.x+' '+(a.bottom+2)+' V'+y+' H'+b.x+' V'+(b.top-6))
+    right('campaign','compare')
+    down('compare','package')
+  }
+  if(flow){
+    const a=r('stock'),b=r('library'),t=box.width-2
+    line('M'+(a.right+2)+' '+a.y+' H'+t+' V'+b.y+' H'+(b.right+6),true)
+  }
+}
+function toggle(name,val){
+ document.querySelectorAll('[data-'+name+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[name]===String(val))))
+}
+function selectJob(n){
+ const data=scenarios[n]
+ toggle('job',n)
+ for(const id of ['need','ref','library','page','check','stock']){
+  el(id).querySelector('h3').textContent=data[id][0]
+  el(id).querySelector('p').textContent=data[id][1]
+ }
+ for(const id of ['brain','delivery'])el(id).querySelector('p').textContent=data[id]
+ el('edition').textContent=data.edition
+ draw()
+}
+function selectStep(n){
+ toggle('step',n)
+ el('note').textContent=stepNotes[n]
+ for(const [id] of jobs){
+   const state=snapshots[n][id]
+   el(id).dataset.state=state
+   el(id).querySelector('.status').textContent={blocked:'待機',passed:'完了',failed:'停止'}[state]
+ }
+ draw()
+}
+function show(name){
+ active=['tech','why'].includes(name)?name:'overview'
+ toggle('tab',active)
+ for(const id of ['overview','tech','why'])el(id).hidden=id!==active
+ draw()
+}
+document.querySelectorAll('[data-job]').forEach(b=>b.onclick=()=>selectJob(Number(b.dataset.job)))
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>selectStep(Number(b.dataset.step)))
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+ show(b.dataset.tab)
+ if(!embedded)history.replaceState(null,'','#'+active)
+})
+selectJob(0);selectStep(2);show(location.hash.slice(1))
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)))
+new ResizeObserver(draw).observe(el('flow'))
+new ResizeObserver(draw).observe(el('network'))
+document.fonts.ready.then(draw)
+</script>
+</body>
 </html>
