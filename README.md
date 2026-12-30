@@ -78,6 +78,7 @@ npm run preview
 | 採用画面と同じ画像か | 同じOS・Chrome環境で `npm run series:review -- --match` |
 | 固定コミットをGitHubから読み取り照合 | `npm run build:public`。このコマンドは公開先に書き込みません。 |
 | 公開ファイル・操作 | `npm run verify:live` と `npm run e2e:live` |
+| 本番と手元の画像の比較 | ビルド後に `npm run series:live`。一覧と3サイトで2幅ずつ、初回と幅変更後をそれぞれPNGで比較 |
 
 上記のコマンドはAIに送信しません。[制作手順](docs/authoring.md) に実際のAI接続を分けて記載しました。公開版は静的配信で、ブラウザにAPIキー・モデル接続・公開用の権限を持たせません。
 
@@ -85,11 +86,13 @@ npm run preview
 
 - [単体・結合テスト](tests/) は既存例を含む144件。[実操作](studio/e2e/)はPCとスマホ幅で各19件。外部通信、ブラウザ例外、HTTPエラーも検査します。
 - [Chromeでの表示検査](works/series/verification.json)は新しい15ページと制作画面・設計図の表示状態を合わせて24状態、320〜1920pxの21幅、計504条件。主見出し、横幅、画像の読み込み、ボタンの重なり、組版の反復を確認します。PCとスマホの採用案6枚は同じ環境でNext.js版の初期表示と照合しています。
+- [GitHub Pagesでの確認結果](works/live.json) は530ファイルと86ページのURLが全件一致、操作テスト38件が成功。初回はCuepinの制作記録でHTTP 503が1回発生しました。200への復旧と内容の一致を確認後、変更なしで全件を再実行しています。
+- [公開版とローカル版の画像照合](works/series/live-views.json) は16組のPNGが一致しました。GPU描画時に写真の縮小結果が揺れ、部分描画では角の色が1段階異なる場合があったため、両側とも同一のChromeでGPUと部分描画を無効にしています。[比較処理](tools/series/live.ts)
 - スマホの実操作はChromeのタッチ対応エミュレーションです。実機・Safari・Firefoxでの挙動やアクセシビリティ全般は未検証です。実写は説明用で、実際の設計・製造実績を示すものではありません。
 - 題材は登録済みの3業種です。校正は架空のポスター1点・2版・2件の指摘を体験できます。料金・承認はデモ用で、実際の契約・決済・外部送信はありません。候補と確認状態は端末内に保存し、保存不可の場合は開いたページ内だけで動作します。
 - 参考サイトのコードや画像を取り込まず、公開情報から得た着想を独自に実装しました。[写真の出典](works/series/photography.json) ・ [Pexels License](https://www.pexels.com/license/) ・ [書体とライセンス](works/series/fonts/) ・ [配信する素材の一覧](https://kasugayuji0716-art.github.io/portolan-studio/THIRD_PARTY_NOTICES.txt)
 
-[制作画面 PC](docs/screens/gallery-1440.jpg) ・ [スマホ](docs/screens/gallery-390.jpg) ・ [判断の記録](docs/screens/decision-1440.jpg) ・ [部品の見本](docs/screens/patterns-1440.jpg) ・ [設計図](docs/screens/series-diagram-1440.jpg) ・ [表紙2案 × 3案件](works/series/screens/) ・ [掲載用の和英文](docs/portfolio.md)
+[制作画面 PC](docs/screens/gallery-1440.jpg) ・ [スマホ](docs/screens/gallery-390.jpg) ・ [判断の記録](docs/screens/decision-1440.jpg) ・ [部品の見本](docs/screens/patterns-1440.jpg) ・ [設計図](docs/screens/series-diagram-1440.jpg) ・ [校正の承認](docs/screens/cuepin-approved-390.jpg) ・ [器の比較](docs/screens/tohaku-saved-390.jpg) ・ [表紙2案 × 3案件](works/series/screens/) ・ [掲載用の和英文](docs/portfolio.md)
 
 ## English
 

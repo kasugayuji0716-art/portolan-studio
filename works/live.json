@@ -1,20 +1,21 @@
 {
   "base": "https://kasugayuji0716-art.github.io/portolan-studio/",
-  "source": "cc0fc000428a38eb2f1d40a02cc2053b10f879aa",
-  "pages": "3307a4e397147b8301d117ffead57cad860888ba",
-  "deployment": "https://github.com/kasugayuji0716-art/portolan-studio/actions/runs/52689336703",
-  "deployedAt": "2026-12-30T05:47:12Z",
-  "checkedAt": "2026-12-30T05:48:11+00:00",
+  "source": "cc756409be91735cd9a27f7cd97148a22f253817",
+  "pages": "e5bf1a288c9ddb8847d465709b9ceb699c68b3a6",
+  "deployment": "https://github.com/kasugayuji0716-art/portolan-studio/actions/runs/52700101938",
+  "deployedAt": "2026-12-30T07:07:09Z",
+  "checkedAt": "2026-12-30T07:13:15.550Z",
   "commands": [
     "npm run verify:live",
-    "npm run e2e:live"
+    "npm run e2e:live",
+    "npm run series:live"
   ],
   "environment": {
     "browser": "159.0.8154.113",
     "PC": "Chrome 1440x900",
     "mobile": "Chrome mobile emulation 390x844 DPR2 touch"
   },
-  "passed": 24,
+  "passed": 38,
   "failed": 0,
   "checks": {
     "read-only presentation, device preview, enlargement and three actual sites": [
@@ -64,24 +65,75 @@
     "delayed scripts leave ordinary links readable and arm controls only after hydration": [
       "PC",
       "mobile"
+    ],
+    "3つの完成例を切り替え、採用案と別案を比較できる": [
+      "PC",
+      "mobile"
+    ],
+    "設計図から部品の依存関係と採用例を追う": [
+      "PC",
+      "mobile"
+    ],
+    "建築の作品送り・用途別のリスト・写真拡大・次の作品・FAQ": [
+      "PC",
+      "mobile"
+    ],
+    "陶器のしおりは絞り込みと個別ページをまたぎ、解除できる": [
+      "PC",
+      "mobile"
+    ],
+    "校正は初稿で承認できない。修正の確認を戻せて、2件確認後にだけ書き出せる": [
+      "PC",
+      "mobile"
+    ],
+    "Cuepinの料金で人数の上下限・追加席・月額と年額を試算": [
+      "PC",
+      "mobile"
+    ],
+    "保存が許可されていない環境でも、ページ内で候補と校正を操作できる": [
+      "PC",
+      "mobile"
     ]
+  },
+  "initialRun": {
+    "passed": 37,
+    "failed": 1,
+    "location": "design/cuepin/",
+    "viewport": "PC",
+    "httpStatus": 503,
+    "observation": "GitHub Pages returned a temporary error page. A direct fetch returned HTTP 200 and the expected SHA-256. The entire suite was run again without changes to the tests or deployment."
+  },
+  "screenshots": {
+    "renderer": "chrome --disable-gpu --disable-partial-raster",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "dpr": 1,
+    "format": "png",
+    "pairs": 16,
+    "matched": 16,
+    "report": "works/series/live-views.json",
+    "notes": "GPU-accelerated screenshots produced small differences in photo rendering. With software rendering one group of rounded corners initially differed by 1/255. Both sides use the same Chrome flags to avoid partial rasterization for the recorded comparison."
   },
   "http200AndMatchingSha256": {
     "manifest": "works/next/pages-manifest.json",
-    "manifestSha256": "d971610bdc14fa8db4c4d8ce09e778dd531a401602889027fc9ffdc99a4690c2",
+    "manifestSha256": "914cb3685c5f3a3b9a92caafe1418789d97589436084daef05a754e930a98a7c",
     "excluded": [
       ".nojekyll"
     ],
-    "files": 386,
-    "pageUrls": 67,
-    "total": 453,
+    "files": 530,
+    "pageUrls": 86,
+    "total": 616,
     "failed": 0
   },
-  "initialRun": {
-    "pages": "9670514cc10303101ef27ba6763c4d71fc40c259",
-    "passed": 19,
-    "failed": 3,
-    "issue": "Search, category filters and stage selection could be used before event handlers were attached.",
-    "fix": "Delayed controls until hydration, preserved static links and tested slow loading and disabled scripts on both viewports."
-  }
+  "beforePublish": {
+    "unit": 144,
+    "previousLayoutChecks": 1458,
+    "seriesLayoutChecks": 504,
+    "matchingFirstViews": 6,
+    "layoutReport": "works/series/verification.json",
+    "libraryReport": "works/next/github.json"
+  },
+  "previousRelease": "https://github.com/kasugayuji0716-art/portolan-studio/blob/2a83bc0f08692d8ae8eac1587d07bf1a140f7382/works/live.json"
 }

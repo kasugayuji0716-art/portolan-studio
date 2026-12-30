@@ -13,6 +13,7 @@
     "series:compare": "tsx tools/series/compare.tsx",
     "series:specimens": "tsx tools/series/specimens.ts",
     "series:review": "tsx tools/series/capture.ts",
+    "series:live": "tsx tools/series/live.ts",
     "bridge": "tsx server/astra.ts",
     "bridge:codex": "tsx server/astra.ts --codex",
     "references:read": "tsx registry/src/harvest.ts",

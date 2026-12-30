@@ -1,0 +1,129 @@
+{
+  "browser": "159.0.8154.113",
+  "renderer": "chrome --disable-gpu --disable-partial-raster",
+  "dpr": 1,
+  "format": "png",
+  "results": [
+    {
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "7cfa2634b1f0e698ef2fc279c2624ebf3d47d516a098633304cea923618a79a7",
+        "resized": "7cfa2634b1f0e698ef2fc279c2624ebf3d47d516a098633304cea923618a79a7"
+      },
+      "pages": {
+        "initial": "7cfa2634b1f0e698ef2fc279c2624ebf3d47d516a098633304cea923618a79a7",
+        "resized": "7cfa2634b1f0e698ef2fc279c2624ebf3d47d516a098633304cea923618a79a7"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "4d81450a746a6b52db9bb77e430c64c2cb69247ffeb49dd24a1c11d38231546d",
+        "resized": "4d81450a746a6b52db9bb77e430c64c2cb69247ffeb49dd24a1c11d38231546d"
+      },
+      "pages": {
+        "initial": "4d81450a746a6b52db9bb77e430c64c2cb69247ffeb49dd24a1c11d38231546d",
+        "resized": "4d81450a746a6b52db9bb77e430c64c2cb69247ffeb49dd24a1c11d38231546d"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/sen/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "2b27c05a28944dac7f91a3c8b47ba6e392e0146e0e11890e5d55bc753361000f",
+        "resized": "2b27c05a28944dac7f91a3c8b47ba6e392e0146e0e11890e5d55bc753361000f"
+      },
+      "pages": {
+        "initial": "2b27c05a28944dac7f91a3c8b47ba6e392e0146e0e11890e5d55bc753361000f",
+        "resized": "2b27c05a28944dac7f91a3c8b47ba6e392e0146e0e11890e5d55bc753361000f"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/sen/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "5d7de2b95d7834e004cd90f2d2849d5e79c2f59346f73a78ab5ae61e87ca2139",
+        "resized": "5d7de2b95d7834e004cd90f2d2849d5e79c2f59346f73a78ab5ae61e87ca2139"
+      },
+      "pages": {
+        "initial": "5d7de2b95d7834e004cd90f2d2849d5e79c2f59346f73a78ab5ae61e87ca2139",
+        "resized": "5d7de2b95d7834e004cd90f2d2849d5e79c2f59346f73a78ab5ae61e87ca2139"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/tohaku/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "8c8c7fa00ce66285a898146e0b3a2fcccab6367e57705cd24f89c0d15646b54a",
+        "resized": "8c8c7fa00ce66285a898146e0b3a2fcccab6367e57705cd24f89c0d15646b54a"
+      },
+      "pages": {
+        "initial": "8c8c7fa00ce66285a898146e0b3a2fcccab6367e57705cd24f89c0d15646b54a",
+        "resized": "8c8c7fa00ce66285a898146e0b3a2fcccab6367e57705cd24f89c0d15646b54a"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/tohaku/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "1051e1a702bf6506926cfb8e501114c68e8ad516b351d51698ab69e218204c3a",
+        "resized": "1051e1a702bf6506926cfb8e501114c68e8ad516b351d51698ab69e218204c3a"
+      },
+      "pages": {
+        "initial": "1051e1a702bf6506926cfb8e501114c68e8ad516b351d51698ab69e218204c3a",
+        "resized": "1051e1a702bf6506926cfb8e501114c68e8ad516b351d51698ab69e218204c3a"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/cuepin/",
+      "width": 390,
+      "height": 844,
+      "local": {
+        "initial": "25e43ddacdfe0f53cc2c345a6a6612d58c59e0837305b592bbc5f28ea5cf0425",
+        "resized": "25e43ddacdfe0f53cc2c345a6a6612d58c59e0837305b592bbc5f28ea5cf0425"
+      },
+      "pages": {
+        "initial": "25e43ddacdfe0f53cc2c345a6a6612d58c59e0837305b592bbc5f28ea5cf0425",
+        "resized": "25e43ddacdfe0f53cc2c345a6a6612d58c59e0837305b592bbc5f28ea5cf0425"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    },
+    {
+      "route": "sites/cuepin/",
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "initial": "a33d89f478b3d45f0c9f5ea44f5c87e21e7e29b8e8a3bbbca88535bd2904989d",
+        "resized": "a33d89f478b3d45f0c9f5ea44f5c87e21e7e29b8e8a3bbbca88535bd2904989d"
+      },
+      "pages": {
+        "initial": "a33d89f478b3d45f0c9f5ea44f5c87e21e7e29b8e8a3bbbca88535bd2904989d",
+        "resized": "a33d89f478b3d45f0c9f5ea44f5c87e21e7e29b8e8a3bbbca88535bd2904989d"
+      },
+      "initialMatch": true,
+      "resizedMatch": true
+    }
+  ],
+  "faults": []
+}
