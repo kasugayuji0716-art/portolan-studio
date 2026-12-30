@@ -2,7 +2,7 @@
 
 **Astra 6.3 が依頼からサイトを設計し、完成した実装を次の依頼に使える部品として残すシステム。** 春日裕次の個人制作です。
 
-[**完成サイトを試す**](https://kasugayuji0716-art.github.io/portolan-studio/open-yard/)　[制作画面](https://kasugayuji0716-art.github.io/portolan-studio/)　[設計図](https://kasugayuji0716-art.github.io/portolan-studio/architecture.html)　[技術者向けデータフロー](https://kasugayuji0716-art.github.io/portolan-studio/architecture.html#tech)　[部品一覧](https://kasugayuji0716-art.github.io/portolan-studio/#library)　[再現手順](#run)
+[**完成サイトを試す**](https://kasugayuji0716-art.github.io/portolan-studio/open-yard/)　[制作画面](https://kasugayuji0716-art.github.io/portolan-studio/)　[設計図](https://kasugayuji0716-art.github.io/portolan-studio/architecture.html)　[技術者向けデータフロー](https://kasugayuji0716-art.github.io/portolan-studio/architecture.html#tech)　[部品一覧](https://kasugayuji0716-art.github.io/portolan-studio/#library)　[再現手順](#run)　[公開時の検証結果](works/live.json)　[掲載用の紹介文](docs/portfolio.md)
 
 [![Portolan Studioの制作画面。左に鍛造の実写を使った完成サイト、右に依頼とAstraの設計判断](docs/screens/studio-1440.jpg)](https://kasugayuji0716-art.github.io/portolan-studio/)
 
