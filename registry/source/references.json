@@ -1,0 +1,227 @@
+[
+  {
+    "id": "bs-split",
+    "site": "Bootstrap",
+    "name": "Heroes · Responsive image",
+    "url": "https://getbootstrap.com/docs/5.3/examples/heroes/",
+    "selector": ".flex-lg-row-reverse",
+    "pattern": "左右に画像と本文、スマホでは縦に配置",
+    "license": "MIT",
+    "document": "https://getbootstrap.com/docs/5.3/examples/heroes/",
+    "outline": "div(div(img),div(h1,p,div(button,button)))",
+    "tags": {
+      "div": 4,
+      "img": 1,
+      "h1": 1,
+      "p": 1,
+      "button": 2
+    },
+    "layout": [
+      "flex-lg-row-reverse",
+      "col-lg-6"
+    ],
+    "signature": "336f59507f58e92f4adf7ca41456546d79bb09bd1a3ee0280dfa14b5deae349d"
+  },
+  {
+    "id": "bs-center",
+    "site": "Bootstrap",
+    "name": "Heroes · Centered",
+    "url": "https://getbootstrap.com/docs/5.3/examples/heroes/",
+    "selector": ".bg-dark",
+    "pattern": "中央に見出し、説明、アクションを集約",
+    "license": "MIT",
+    "document": "https://getbootstrap.com/docs/5.3/examples/heroes/",
+    "outline": "div(div(h1,div(p,div(button,button))))",
+    "tags": {
+      "div": 4,
+      "h1": 1,
+      "p": 1,
+      "button": 2
+    },
+    "layout": [
+      "text-center",
+      "col-lg-6"
+    ],
+    "signature": "00fca6385fc0e137ed41c99d011624afc1f9705c2a1f614fb5c71862119574f3"
+  },
+  {
+    "id": "bs-features",
+    "site": "Bootstrap",
+    "name": "Features · Columns",
+    "url": "https://getbootstrap.com/docs/5.3/examples/features/",
+    "selector": "#featured-3",
+    "pattern": "広い画面では3列、狭い画面では1列",
+    "license": "MIT",
+    "document": "https://getbootstrap.com/docs/5.3/examples/features/",
+    "outline": "div(h2,div(div(div,h3,p,a),div(div,h3,p,a),div(div,h3,p,a)))",
+    "tags": {
+      "div": 8,
+      "h2": 1,
+      "h3": 3,
+      "p": 3,
+      "a": 3
+    },
+    "layout": [
+      "row-cols-1",
+      "row-cols-lg-3"
+    ],
+    "signature": "44a24ea53af7b699c87ea26a0dc94d6eb3ab0122d54c933c323e0565776f2534"
+  },
+  {
+    "id": "bs-cards",
+    "site": "Bootstrap",
+    "name": "Features · Custom cards",
+    "url": "https://getbootstrap.com/docs/5.3/examples/features/",
+    "selector": "#custom-cards",
+    "pattern": "写真の上にテキストを重ねるカードを反復",
+    "license": "MIT",
+    "document": "https://getbootstrap.com/docs/5.3/examples/features/",
+    "outline": "div(h2,div(div(div(div(h3,ul(li(img),li(group),li(group))))),div(div(div(h3,ul(li(img),li(group),li(group))))),div(div(div(h3,ul(li(img),li(group),li(group)))))))",
+    "tags": {
+      "div": 11,
+      "h2": 1,
+      "h3": 3,
+      "ul": 3,
+      "li": 9,
+      "img": 3,
+      "group": 6
+    },
+    "layout": [
+      "row-cols-1",
+      "row-cols-lg-3"
+    ],
+    "signature": "15fb17a4b4f9104283d6103f177b1578bfbccee8c48b7c28e29212f34ef4b3f3"
+  },
+  {
+    "id": "us-process",
+    "site": "USWDS",
+    "name": "Process list",
+    "url": "https://designsystem.digital.gov/components/process-list/",
+    "selector": ".usa-process-list",
+    "pattern": "順序を持つリストに見出しと説明を配置",
+    "license": "CC0-1.0",
+    "document": "https://designsystem.digital.gov/components/process-list/",
+    "outline": "ol(li(h4,p,ul(li,li,li)),li(h4,p),li(h4,p))",
+    "tags": {
+      "ol": 1,
+      "li": 6,
+      "h4": 3,
+      "p": 3,
+      "ul": 1
+    },
+    "layout": [],
+    "signature": "cc92630f051ebd55397b3e7eb5fa5792cf41b0df8ad59c94865c6b572dfc0b10"
+  },
+  {
+    "id": "uk-facts",
+    "site": "GOV.UK",
+    "name": "Summary list",
+    "url": "https://design-system.service.gov.uk/components/summary-list/",
+    "selector": ".govuk-summary-list",
+    "pattern": "見出しと値を1組ずつ行で反復",
+    "license": "MIT",
+    "document": "https://design-system.service.gov.uk/components/summary-list/default/index.html",
+    "outline": "dl(div(dt,dd,dd(a(span))),div(dt,dd,dd(a(span))),div(dt,dd(group,group),dd(a(span))),div(dt,dd(p,p),dd(ul(li(a(span)),li(a(span))))))",
+    "tags": {
+      "dl": 1,
+      "div": 4,
+      "dt": 4,
+      "dd": 8,
+      "a": 5,
+      "span": 5,
+      "group": 2,
+      "p": 2,
+      "ul": 1,
+      "li": 2
+    },
+    "layout": [],
+    "signature": "32e14b7ac73beb8597f11a96462fadfe2a7d5fc7c4e1b9006c8c99a7c371201d"
+  },
+  {
+    "id": "uk-faq",
+    "site": "GOV.UK",
+    "name": "Accordion",
+    "url": "https://design-system.service.gov.uk/components/accordion/",
+    "selector": ".govuk-accordion",
+    "pattern": "見出しを選ぶとその回答を開閉",
+    "license": "MIT",
+    "document": "https://design-system.service.gov.uk/components/accordion/default/index.html",
+    "outline": "div(div(div(h2(span)),div(p)),div(div(h2(span)),div(p)),div(div(h2(span)),div(p)),div(div(h2(span)),div(p)))",
+    "tags": {
+      "div": 13,
+      "h2": 4,
+      "span": 4,
+      "p": 4
+    },
+    "layout": [],
+    "signature": "df94d904bdaf87fb143cc28f0caf404cd8398652616a83cbce38848a4e59a6f7"
+  },
+  {
+    "id": "uk-details",
+    "site": "GOV.UK",
+    "name": "Details",
+    "url": "https://design-system.service.gov.uk/components/details/",
+    "selector": ".govuk-details",
+    "pattern": "要約から詳細を開く単一の案内",
+    "license": "MIT",
+    "document": "https://design-system.service.gov.uk/components/details/default/index.html",
+    "outline": "details(summary(span),div)",
+    "tags": {
+      "details": 1,
+      "summary": 1,
+      "span": 1,
+      "div": 1
+    },
+    "layout": [],
+    "signature": "5a624d70dcf1740a4f3129fc140966462e56a343e1fd330b846a91c3f7ebf3ab"
+  },
+  {
+    "id": "uk-tabs",
+    "site": "GOV.UK",
+    "name": "Tabs",
+    "url": "https://design-system.service.gov.uk/components/tabs/",
+    "selector": ".govuk-tabs",
+    "pattern": "見出しの選択に応じて同じ場所のパネルを切り替える",
+    "license": "MIT",
+    "document": "https://design-system.service.gov.uk/components/tabs/default/index.html",
+    "outline": "div(h2,ul(li(a),li(a),li(a),li(a)),div(h2,table(thead(tr(th,th,th)),tbody(tr(td,td,td),tr(td,td,td),tr(td,td,td)))),div(h2,table(thead(tr(th,th,th)),tbody(tr(td,td,td),tr(td,td,td),tr(td,td,td)))),div(h2,table(thead(tr(th,th,th)),tbody(tr(td,td,td),tr(td,td,td),tr(td,td,td)))),div(h2,table(thead(tr(th,th,th)),tbody(tr(td,td,td),tr(td,td,td),tr(td,td,td)))))",
+    "tags": {
+      "div": 5,
+      "h2": 5,
+      "ul": 1,
+      "li": 4,
+      "a": 4,
+      "table": 4,
+      "thead": 4,
+      "tr": 16,
+      "th": 12,
+      "tbody": 4,
+      "td": 36
+    },
+    "layout": [],
+    "signature": "b75c6a11d268462aca6310d7253014105511b1bab43dc59c507ffce79427e978"
+  },
+  {
+    "id": "bs-compare",
+    "site": "Bootstrap",
+    "name": "Pricing · Compare plans",
+    "url": "https://getbootstrap.com/docs/5.3/examples/pricing/",
+    "selector": ".table",
+    "pattern": "比較軸をそろえて複数のプランを見比べる",
+    "license": "MIT",
+    "document": "https://getbootstrap.com/docs/5.3/examples/pricing/",
+    "outline": "table(thead(tr(th,th,th,th)),tbody(tr(th,td,td,td),tr(th,td,td,td)),tbody(tr(th,td,td,td),tr(th,td,td,td),tr(th,td,td,td),tr(th,td,td,td)))",
+    "tags": {
+      "table": 1,
+      "thead": 1,
+      "tr": 7,
+      "th": 10,
+      "tbody": 2,
+      "td": 18
+    },
+    "layout": [
+      "text-center"
+    ],
+    "signature": "7226670a237c62632b1d4a326545a1413f1c65bf95f1cfa9507770b0f33a54f4"
+  }
+]
