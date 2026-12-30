@@ -1,0 +1,23 @@
+{
+  "source": "edited-fixture",
+  "modelCalls": 0,
+  "browser": "159.0.8154.113",
+  "results": [
+    {
+      "width": 1440,
+      "before": 3,
+      "count": 2,
+      "title": "午後二時の、工房めぐり。",
+      "selected": 2,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "before": 3,
+      "count": 2,
+      "title": "午後二時の、工房めぐり。",
+      "selected": 2,
+      "issues": []
+    }
+  ]
+}

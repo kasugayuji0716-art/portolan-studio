@@ -8,3 +8,8 @@ playwright-report/
 .artifacts/
 out/
 release/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+studio/generated/
+studio/public/

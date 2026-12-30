@@ -1,51 +1,62 @@
+import { demoIds } from '../../studio/src/demoIds'
 import { chromium, type Page } from '@playwright/test'
-import { readFile, mkdir, writeFile } from 'node:fs/promises'
-import { extname } from 'node:path'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { offline, origin } from '../next/browser'
 import { getJson } from './proposal'
-import { tree } from './seal'
+import stock from '../../registry/v4/index.json'
 import { json } from './stock'
 
 const widths = [
   320, 375, 390, 460, 476, 620, 701, 768, 791, 911, 1001, 1024, 1101, 1161, 1191, 1281, 1440, 1920,
 ]
-const origin = 'https://preview.invalid/'
-const artifacts = '.artifacts/v5/screens-' + Date.now()
-const output = await tree('release')
-const mime: Record<string, string> = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript',
-  '.css': 'text/css',
-  '.jpg': 'image/jpeg',
-  '.svg': 'image/svg+xml',
-}
+const artifacts = '.artifacts/v6/screens-' + Date.now()
+const connect = await offline()
 const problems = new Set<string>()
 const browser = await chromium.launch({ channel: 'chrome' })
 const jobs = (getJson('works/trace.json') as { jobs: { id: string }[] }).jobs
-const parts = (getJson('registry/v3/index.json') as { parts: { id: string }[] }).parts
 const surfaces = [
   ...['home', 'guide', 'afternoon'].map((id) => ({
     path: '#preview/' + id,
     selector: '.screen img[src*="' + id + '-desktop"]',
   })),
-  ...[...parts, { id: 'CourseCompare' }].map((p) => ({
-    path: '#library/' + p.id,
-    selector: '.piece-top h2',
-    value: p.id,
+  { path: 'library/', selector: 'a[data-part]' },
+  {
+    path: 'library/?demo=1',
+    selector: 'a[data-part]:first-child:nth-last-child(' + demoIds.length + ')',
+  },
+  ...Object.keys(stock.categories).map((g) => ({
+    path: 'library/category/' + g + '/',
+    selector: 'a[data-part]',
   })),
-  ...jobs.map((j) => ({ path: '#studio/' + j.id, selector: '.record-view', value: j.id })),
-  ...['overview', 'tech', 'why'].map((s) => ({ path: 'architecture.html#' + s, selector: '#' + s })),
-] as { path: string; selector: string; value?: string }[]
+  ...stock.parts.map((p) => ({
+    path: 'library/' + p.id + '/',
+    selector: '[data-preview="' + p.id + '"]',
+  })),
+  ...demoIds.map((id) => ({
+    path: 'library/' + id + '/',
+    selector: '[data-preview="' + id + '"]',
+    live: id,
+  })),
+  ...jobs.map((j) => ({ path: 'record/' + j.id + '/', selector: '.record-view' })),
+  ...['overview', 'tech', 'why', 'parts'].map((s) => ({
+    path: 'architecture.html#' + s,
+    selector: '#' + s,
+  })),
+] as { path: string; selector: string; live?: string }[]
 const pictures: Record<string, string> = {
   '#preview/home': 'studio',
-  '#studio/layout': 'validation',
-  '#library/CourseCompare': 'stock',
+  'record/layout/': 'validation',
+  'library/': 'stock',
+  'library/TimeSlot/': 'slot',
+  'library/category/actions/': 'actions',
   'architecture.html#overview': 'architecture',
+  'architecture.html#parts': 'map',
 }
 async function inspect(page: Page) {
   return page.evaluate(() => {
     const d = document.documentElement,
       faults: string[] = []
-    const items = [...document.querySelectorAll<HTMLElement>('button,a,summary,select')].filter(
+    const items = [...document.querySelectorAll<HTMLElement>('button,a,summary,select,input')].filter(
       (n) => n.checkVisibility() && !n.classList.contains('skip'),
     )
     if (d.scrollWidth > d.clientWidth + 1) faults.push('画面幅 ' + d.scrollWidth)
@@ -80,47 +91,44 @@ try {
     serviceWorkers: 'block',
   })
   await mkdir(artifacts, { recursive: true })
-  await page.route('**/*', async (route) => {
-    const url = new URL(route.request().url())
-    const key = url.pathname.slice(1) || 'index.html'
-    if (url.origin + '/' !== origin || !Object.hasOwn(output, key)) {
-      problems.add('未登録の参照先 ' + key)
-      return route.abort()
-    }
-    await route.fulfill({ body: await readFile('release/' + key), contentType: mime[extname(key)] })
-  })
-  page.on('console', (m) => {
-    if (m.type() === 'error') problems.add(m.text().slice(0, 160))
-  })
-  page.on('pageerror', (m) => problems.add(m.message.slice(0, 160)))
-  for (const { path, selector, value } of surfaces) {
+  const errors = await connect(page)
+  for (const { path, selector, live } of surfaces) {
+    await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(origin + path)
-    await page.locator(selector).waitFor({ timeout: 4800 })
-    if (value)
-      await page.waitForFunction((v) => document.querySelector('select')?.value === v, value, {
-        timeout: 4800,
-      })
+    await page.locator(selector).first().waitFor({ timeout: 6000 })
+    if (live) {
+      await page.getByRole('button', { name: '動作を試す' }).click()
+      await page.locator('[data-live="' + live + '"]').waitFor()
+    }
     await page.evaluate(async () => {
       await document.fonts.ready
-      await Promise.all([...document.images].map((i) => i.decode()))
+      await Promise.all(
+        [...document.images].map((i) => {
+          i.loading = 'eager'
+          return i.decode()
+        }),
+      )
     })
     for (const width of widths) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 960 })
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r(true))))
       const findings = await inspect(page)
-      if (findings.length) problems.add(width + ' ' + path + ' ' + findings.join('/'))
+      if (findings.length)
+        problems.add(width + ' ' + path + (live ? ' live ' : ' ') + findings.join('/'))
       if (pictures[path] && [1440, 390].includes(width)) {
         await page.evaluate(
           () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
         )
         await page.screenshot({
-          path: artifacts + '/' + pictures[path] + '-' + width + '.jpg',
+          path: artifacts + '/' + pictures[path] + (live ? '-live' : '') + '-' + width + '.jpg',
           type: 'jpeg',
           quality: 92,
-          fullPage: true,
+          fullPage: path !== 'library/',
         })
       }
     }
   }
+  for (const err of errors) problems.add(err)
   const report = {
     browser: browser.version(),
     states: surfaces.length,

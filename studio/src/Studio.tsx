@@ -1,3 +1,5 @@
+import { StageSelector } from './StageSelector'
+import { home, jobUrl, partUrl, library } from '../paths'
 import {
   ArrowUpRight,
   Check,
@@ -147,7 +149,7 @@ function Evidence({ id }: { id: string }) {
           <p>
             どんな順で選んでも、予定を時刻順に並べて、前と後の両方を調べます。来場者の端末でTypeScriptが計算し、AIへの送信はありません。
           </p>
-          <a className="blue-link" href="./open-yard/#program" target="_blank" rel="noreferrer">
+          <a className="blue-link" href={home + 'open-yard/#program'} target="_blank" rel="noreferrer">
             工房と時間を試す
             <ArrowUpRight size={16} />
           </a>
@@ -198,12 +200,27 @@ function Evidence({ id }: { id: string }) {
             src={imageUrl('MorningWalk')}
             alt="午前のコースでも見学プランを共用"
           />
-          <h3>保存したものを本当に使えるか</h3>
+          <h3>初版での再利用</h3>
           <p>
             基本版の台帳と17ファイルをGitHubから取得し、検査した実装と照合します。午前コースはトップと5部品を共用。予定表の保存方法を揃えたまま、二軒を一括で選ぶ動作を加えました。
           </p>
           <a className="blue-link" href={source('works/open-yard/evidence/github.json')}>
-            外部取得の記録
+            初版の取得記録
+            <ArrowUpRight size={15} />
+          </a>
+          <h3>今はボタン単位で再利用できます</h3>
+          <p>
+            初版と追加の特集を10カテゴリ、43部品に整理しました。時刻の判定は見学カードに残し、時刻ボタンは別のサイトにも使えるよう、表示と選択に絞っています。
+          </p>
+          <a className="blue-link" href={library}>
+            部品ライブラリを見る
+            <ArrowUpRight size={15} />
+          </a>
+          <p>
+            公開用のビルドでは、初版と拡張の22ファイル、再分解した版の48ファイルをGitHubから取得します。審査したファイルと一つでも違えば書き出しを止めます。
+          </p>
+          <a className="blue-link" href={source('works/next/github.json')}>
+            現在の版の照合記録
             <ArrowUpRight size={15} />
           </a>
         </>
@@ -223,8 +240,17 @@ function Evidence({ id }: { id: string }) {
           <p>
             徒歩が一番短いのはガラスと木工の75分コースです。600円に予算を下げると、活版と陶芸の組が外れます。
           </p>
-          <a className="blue-link" href="./open-yard/afternoon/" target="_blank" rel="noreferrer">
+          <a className="blue-link" href={home + 'open-yard/afternoon/'} target="_blank" rel="noreferrer">
             午後の特集を開く
+            <ArrowUpRight size={15} />
+          </a>
+          <h3>14時からしか参加できない場合</h3>
+          <p>
+            保存した回答の開始条件を14時に変えて、Next.js
+            で別の特集を書き出すと、候補が3組から2組に絞られました。これは追加のAI呼び出しを伴わない比較テストです。
+          </p>
+          <a className="blue-link" href={source('works/next/draft.json')}>
+            入力を変えたときの結果
             <ArrowUpRight size={15} />
           </a>
         </>
@@ -233,7 +259,7 @@ function Evidence({ id }: { id: string }) {
       return (
         <>
           <p>
-            分解前の実装と、保存した部品で組み直した実装を、同じChromeで撮影しました。全画面のPNGファイルが一致した組み合わせを示しています。
+            初版の分解前と、保存した部品で組み直した画面を同じChromeで撮影し、全画面のPNGファイルを比較しました。
           </p>
           <table className="matrix">
             <thead>
@@ -271,13 +297,21 @@ function Evidence({ id }: { id: string }) {
             追加分の画像ハッシュ
             <ArrowUpRight size={15} />
           </a>
+          <h3>Next.js への移行後も、同じ画面になるか</h3>
+          <p>
+            43部品で組み直した3ページを、承認済みの原版と5つの幅で比較しました。画像に加え、代替時刻の選択やコースの追加も確かめています。
+          </p>
+          <a className="blue-link" href={source('works/next/parity.json')}>
+            Next.js 版と原版の比較結果
+            <ArrowUpRight size={15} />
+          </a>
         </>
       )
     default:
       return (
         <>
           <p>
-            実写13点と書体を同梱。制作時に検査した23ファイルを、入力の版とともに承認記録に固定しました。差し替えや不足があれば書き出しを止めます。
+            実写13点と書体を含む原版23ファイルを承認記録に固定。公開時はこの原版を照合し、GitHubで管理する部品からNext.jsの静的ページを作ります。
           </p>
           <img
             className="wide-evidence"
@@ -288,7 +322,7 @@ function Evidence({ id }: { id: string }) {
             公開先はGitHub
             Pagesです。来場者の保存先はブラウザ内で、予約や決済、アカウント登録はありません。書き出した予定表はオフラインで読めます。
           </p>
-          <a className="blue-link" href="./architecture.html#tech">
+          <a className="blue-link" href={home + 'architecture.html#tech'}>
             技術者向けのデータフローを見る
             <ArrowUpRight size={15} />
           </a>
@@ -322,7 +356,7 @@ export function Studio({ id }: { id: string }) {
           </p>
           <h1>制作記録</h1>
         </div>
-        <a className="secondary" href="./architecture.html">
+        <a className="secondary" href={home + 'architecture.html'}>
           全体の設計図
           <ArrowUpRight size={16} />
         </a>
@@ -333,25 +367,10 @@ export function Studio({ id }: { id: string }) {
             <h2>工程</h2>
             <span>{jobs.length}件</span>
           </div>
-          <label className="select-mobile">
-            工程を選択
-            <select
-              value={job.id}
-              onChange={(e) => {
-                location.hash = 'studio/' + e.target.value
-              }}
-            >
-              {jobs.map((j, i) => (
-                <option key={j.id} value={j.id}>
-                  {i + 1}. {j.label}
-                  {j.attempts > 1 ? '（再試行）' : ''}
-                </option>
-              ))}
-            </select>
-          </label>
+          <StageSelector jobs={jobs} selected={job.id} />
           <nav aria-label="工程の履歴">
             {jobs.map((j, i) => (
-              <a key={j.id} href={'#studio/' + j.id} aria-current={j.id === job.id ? 'step' : undefined}>
+              <a key={j.id} href={jobUrl(j.id)} aria-current={j.id === job.id ? 'step' : undefined}>
                 <em>{String(i + 1).padStart(2, '0')}</em>
                 <span>
                   {j.label}
@@ -386,12 +405,12 @@ export function Studio({ id }: { id: string }) {
               <ArrowUpRight size={14} />
             </a>
             {next ? (
-              <a href={'#studio/' + next.id}>
+              <a href={jobUrl(next.id)}>
                 {next.label}
                 <ChevronRight size={16} />
               </a>
             ) : (
-              <a href="#preview">
+              <a href={home}>
                 完成サイトへ
                 <ChevronRight size={16} />
               </a>
@@ -413,7 +432,7 @@ export function Studio({ id }: { id: string }) {
             前提になる工程
           </h3>
           {job.requires.map((dep) => (
-            <a key={dep} href={'#studio/' + dep}>
+            <a key={dep} href={jobUrl(dep)}>
               {jobs.find((j) => j.id === dep)?.label}
               <ChevronRight size={15} />
             </a>
@@ -423,7 +442,7 @@ export function Studio({ id }: { id: string }) {
             <>
               <h3>この工程を待った処理</h3>
               {blocked.map((dep) => (
-                <a key={dep} href={'#studio/' + dep}>
+                <a key={dep} href={jobUrl(dep)}>
                   {jobs.find((j) => j.id === dep)?.label}
                   <ChevronRight size={15} />
                 </a>
@@ -433,7 +452,7 @@ export function Studio({ id }: { id: string }) {
           {meta.part && (
             <>
               <h3>関連する部品</h3>
-              <a href={'#library/' + meta.part}>
+              <a href={partUrl(meta.part)}>
                 {meta.part}
                 <ChevronRight size={15} />
               </a>
@@ -447,7 +466,7 @@ export function Studio({ id }: { id: string }) {
       </div>
       <p className="captionline">
         工程の再試行はローカルの検査処理です。AIを再度呼び出す操作はありません。
-        <a href="#studio/design">実AIを使った範囲</a>
+        <a href={jobUrl('design')}>実AIを使った範囲</a>
       </p>
     </>
   )

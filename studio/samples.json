@@ -1,0 +1,324 @@
+{
+  "YardHeader": [
+    {
+      "label": "実画面",
+      "file": "YardHeader.jpg"
+    }
+  ],
+  "Mark": [
+    {
+      "label": "実画面",
+      "file": "Mark.jpg"
+    }
+  ],
+  "SectionNav": [
+    {
+      "label": "実画面",
+      "file": "SectionNav.jpg"
+    }
+  ],
+  "Poster": [
+    {
+      "label": "実画面",
+      "file": "Poster.jpg"
+    }
+  ],
+  "PhotoCarousel": [
+    {
+      "label": "金工",
+      "file": "PhotoCarousel.jpg"
+    },
+    {
+      "label": "ガラス",
+      "file": "PhotoCarousel-1.jpg"
+    }
+  ],
+  "SlideCounter": [
+    {
+      "label": "実画面",
+      "file": "SlideCounter.jpg"
+    }
+  ],
+  "DateRange": [
+    {
+      "label": "実画面",
+      "file": "DateRange.jpg"
+    }
+  ],
+  "IconButton": [
+    {
+      "label": "実画面",
+      "file": "IconButton.jpg"
+    }
+  ],
+  "CarouselControls": [
+    {
+      "label": "実画面",
+      "file": "CarouselControls.jpg"
+    }
+  ],
+  "EventRibbon": [
+    {
+      "label": "実画面",
+      "file": "EventRibbon.jpg"
+    }
+  ],
+  "Schedule": [
+    {
+      "label": "実画面",
+      "file": "Schedule.jpg"
+    }
+  ],
+  "ScheduleFilters": [
+    {
+      "label": "実画面",
+      "file": "ScheduleFilters.jpg"
+    }
+  ],
+  "ChoiceGroup": [
+    {
+      "label": "日付",
+      "file": "ChoiceGroup.jpg"
+    },
+    {
+      "label": "種類",
+      "file": "ChoiceGroup-1.jpg"
+    },
+    {
+      "label": "並べ替え",
+      "file": "ChoiceGroup-2.jpg"
+    }
+  ],
+  "ActionLink": [
+    {
+      "label": "テキスト",
+      "file": "ActionLink.jpg"
+    },
+    {
+      "label": "塗り",
+      "file": "ActionLink-1.jpg"
+    }
+  ],
+  "PhotoTrigger": [
+    {
+      "label": "通常",
+      "file": "PhotoTrigger.jpg"
+    },
+    {
+      "label": "小型",
+      "file": "PhotoTrigger-1.jpg"
+    }
+  ],
+  "PhotoLabel": [
+    {
+      "label": "実画面",
+      "file": "PhotoLabel.jpg"
+    }
+  ],
+  "VisitCard": [
+    {
+      "label": "通常",
+      "file": "VisitCard.jpg"
+    },
+    {
+      "label": "移動不足",
+      "file": "VisitCard-1.jpg"
+    }
+  ],
+  "TimeSlot": [
+    {
+      "label": "追加",
+      "file": "TimeSlot.jpg"
+    },
+    {
+      "label": "満席",
+      "file": "TimeSlot-1.jpg"
+    },
+    {
+      "label": "選択中",
+      "file": "TimeSlot-2.jpg"
+    },
+    {
+      "label": "入替",
+      "file": "TimeSlot-3.jpg"
+    },
+    {
+      "label": "移動不足",
+      "file": "TimeSlot-4.jpg"
+    },
+    {
+      "label": "一覧",
+      "file": "TimeSlot-5.jpg"
+    }
+  ],
+  "FirstVisit": [
+    {
+      "label": "実画面",
+      "file": "FirstVisit.jpg"
+    }
+  ],
+  "FieldGuide": [
+    {
+      "label": "実画面",
+      "file": "FieldGuide.jpg"
+    }
+  ],
+  "FactList": [
+    {
+      "label": "実画面",
+      "file": "FactList.jpg"
+    }
+  ],
+  "SectionHeading": [
+    {
+      "label": "実画面",
+      "file": "SectionHeading.jpg"
+    }
+  ],
+  "Disclosure": [
+    {
+      "label": "閉じる",
+      "file": "Disclosure.jpg"
+    },
+    {
+      "label": "開く",
+      "file": "Disclosure-1.jpg"
+    }
+  ],
+  "YardFooter": [
+    {
+      "label": "実画面",
+      "file": "YardFooter.jpg"
+    }
+  ],
+  "EmptyState": [
+    {
+      "label": "実画面",
+      "file": "EmptyState.jpg"
+    }
+  ],
+  "PlanSheet": [
+    {
+      "label": "未選択",
+      "file": "PlanSheet.jpg"
+    },
+    {
+      "label": "選択後",
+      "file": "PlanSheet-1.jpg"
+    }
+  ],
+  "Panel": [
+    {
+      "label": "予定表の見出し",
+      "file": "Panel.jpg"
+    },
+    {
+      "label": "詳細の見出し",
+      "file": "Panel-1.jpg"
+    }
+  ],
+  "VisitDetails": [
+    {
+      "label": "実画面",
+      "file": "VisitDetails.jpg"
+    }
+  ],
+  "Toast": [
+    {
+      "label": "実画面",
+      "file": "Toast.jpg"
+    }
+  ],
+  "Advice": [
+    {
+      "label": "実画面",
+      "file": "Advice.jpg"
+    }
+  ],
+  "PlanButton": [
+    {
+      "label": "実画面",
+      "file": "PlanButton.jpg"
+    }
+  ],
+  "PlanTotals": [
+    {
+      "label": "実画面",
+      "file": "PlanTotals.jpg"
+    }
+  ],
+  "PlanItem": [
+    {
+      "label": "実画面",
+      "file": "PlanItem.jpg"
+    }
+  ],
+  "Transfer": [
+    {
+      "label": "予定表",
+      "file": "Transfer.jpg"
+    },
+    {
+      "label": "比較",
+      "file": "Transfer-1.jpg"
+    }
+  ],
+  "DownloadButton": [
+    {
+      "label": "実画面",
+      "file": "DownloadButton.jpg"
+    }
+  ],
+  "MorningWalk": [
+    {
+      "label": "実画面",
+      "file": "MorningWalk.jpg"
+    }
+  ],
+  "ActionButton": [
+    {
+      "label": "塗り",
+      "file": "ActionButton.jpg"
+    },
+    {
+      "label": "テキスト",
+      "file": "ActionButton-1.jpg"
+    }
+  ],
+  "JourneyCard": [
+    {
+      "label": "実画面",
+      "file": "JourneyCard.jpg"
+    }
+  ],
+  "TravelNote": [
+    {
+      "label": "実画面",
+      "file": "TravelNote.jpg"
+    }
+  ],
+  "FeatureCover": [
+    {
+      "label": "実画面",
+      "file": "FeatureCover.jpg"
+    }
+  ],
+  "CourseCompare": [
+    {
+      "label": "実画面",
+      "file": "CourseCompare.jpg"
+    }
+  ],
+  "CoursePair": [
+    {
+      "label": "実画面",
+      "file": "CoursePair.jpg"
+    }
+  ],
+  "CourseStop": [
+    {
+      "label": "実画面",
+      "file": "CourseStop.jpg"
+    }
+  ]
+}

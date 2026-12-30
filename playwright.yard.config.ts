@@ -7,7 +7,9 @@ export default defineConfig({
   timeout: live ? 100000 : 45000,
   expect: { timeout: live ? 15000 : 6000 },
   use: {
-    baseURL: live ? 'https://kasugayuji0716-art.github.io/portolan-studio/' : 'http://localhost:4184/',
+    baseURL: live
+      ? 'https://kasugayuji0716-art.github.io/portolan-studio/'
+      : 'http://localhost:4185/portolan-studio/',
     channel: 'chrome',
     locale: 'ja-JP',
     reducedMotion: 'reduce',
@@ -30,5 +32,9 @@ export default defineConfig({
   ],
   webServer: live
     ? undefined
-    : { command: 'npm run preview', url: 'http://localhost:4184/', reuseExistingServer: false },
+    : {
+        command: 'PORTOLAN_PREVIEW_PORT=4185 npm run preview',
+        url: 'http://localhost:4185/portolan-studio/',
+        reuseExistingServer: false,
+      },
 })

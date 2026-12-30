@@ -1,4 +1,6 @@
-import { useState } from 'react'
+'use client'
+import { useState, useEffect } from 'react'
+import { library, partUrl, jobUrl } from '../paths'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -10,9 +12,24 @@ import {
   Sparkles,
   MousePointer2,
 } from 'lucide-react'
-import { pages, assetUrl, parts } from './data'
-import { Zoom } from './Shell'
-export function Preview({ id }: { id: string }) {
+import { pages, assetUrl } from './data'
+import { Zoom } from './Zoom'
+export function Preview({ parts, jobIds }: { parts: { id: string; name: string }[]; jobIds: string[] }) {
+  const [id, choose] = useState('home')
+  useEffect(() => {
+    function navigate() {
+      const [target, key] = location.hash.slice(1).split('/')
+      if (target === 'library')
+        return location.replace(parts.some((p) => p.id === key) ? partUrl(key) : library)
+      if (target === 'studio') return location.replace(jobUrl(jobIds.includes(key) ? key : 'brief'))
+      if (target === 'content') return
+      choose(target === 'preview' && key ? key : 'home')
+      if (target === 'preview' && window.scrollY > 110) window.scrollTo(0, 0)
+    }
+    navigate()
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [parts, jobIds])
   const page = pages.find((p) => p.id === id) ?? pages[0]
   const [mobile, resize] = useState(false)
   const [zoom, enlarge] = useState(false)
@@ -34,8 +51,8 @@ export function Preview({ id }: { id: string }) {
           <ArrowUpRight size={19} />
         </a>
         <p className="hook">
-          Astra 6.3 がサイトを設計し、完成後に10個の部品をGitHubに保存。
-          <a href="#studio/campaign">追加の依頼</a>で5個を再利用し、コース比較を新設しました。
+          Astra 6.3 が設計した3ページを、Next.js と TypeScript で実装。
+          <a href={library}>10カテゴリ・{parts.length}部品</a>に分けて保存しました。
         </p>
       </div>
       <div className="workspace">
@@ -111,7 +128,7 @@ export function Preview({ id }: { id: string }) {
             <p>{page.action}</p>
           </div>
           <div className="ins-links">
-            <a href={'#library/' + page.part} className="stock-link">
+            <a href={partUrl(page.part)} className="stock-link">
               <Layers3 size={19} />
               <span>
                 {parts.find((p) => p.id === page.part)?.name}
@@ -119,7 +136,7 @@ export function Preview({ id }: { id: string }) {
               </span>
               <ChevronRight size={16} />
             </a>
-            <a href={'#studio/' + page.job}>
+            <a href={jobUrl(page.job)}>
               設計と検証の記録
               <ArrowRight size={16} />
             </a>
@@ -149,7 +166,7 @@ export function Preview({ id }: { id: string }) {
         <div>
           <p>
             Astra 6.3
-            が参考サイトを読み、構成・文章・写真と必要な機能を決めました。完成後、実装をReact部品に分けてGitHubに保存。追加の依頼では、5つの部品を再利用し、予算と時間で比較する機能を増やしました。
+            が参考サイトを読み、構成・文章・写真と必要な機能を決めました。追加の依頼では、最初の10部品から5つを再利用して、コース比較を新設。さらに時刻ボタンや写真の切り替えまで分解し、GitHubで設計と実装を管理しています。
           </p>
           <p>
             ここで見られるのは制作ツールの記録と、その出力です。完成サイトは匿名で試せます。画面を開いてもAIは呼び出されません。
@@ -159,7 +176,7 @@ export function Preview({ id }: { id: string }) {
               全体の仕組み
               <ArrowRight size={16} />
             </a>
-            <a className="blue-link" href="#studio/design">
+            <a className="blue-link" href={jobUrl('design')}>
               AIの実行記録
               <ArrowRight size={16} />
             </a>

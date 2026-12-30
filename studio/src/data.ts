@@ -1,8 +1,7 @@
 import record from '../../works/trace.json'
 import original from '../../works/open-yard/inputs/request.json'
 import direction from '../../works/open-yard/inputs/direction.json'
-import first from '../../registry/v3/index.json'
-import extra from '../../registry/v3.1/index.json'
+import { home, repo } from '../paths'
 import extension from '../../works/afternoon/request.json'
 import proof from '../../works/open-yard/evidence/roundtrip.json'
 import moreProof from '../../works/afternoon/roundtrip.json'
@@ -56,46 +55,9 @@ export const pages = [
   },
 ]
 export const rows = [...proof.results, ...moreProof.results]
-export const repo = 'https://github.com/kasugayuji0716-art/portolan-studio'
+export { repo }
 export const source = (path: string) => repo + '/blob/main/' + path
-export const images = import.meta.glob<string>('../images/*.jpg', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-export const imageUrl = (id: string) => images['../images/' + id + '.jpg']
-export type Part = {
-  id: string
-  name: string
-  from: string
-  source: string[]
-  reason: string
-  contract: string
-  file: string
-  inside: string[]
-  needs: string[]
-  usedBy: string[]
-}
-export const parts: Part[] = [
-  ...first.parts.map((p) => ({
-    ...p,
-    usedBy: [...p.usedBy, ...(extra.uses.includes(p.id) ? ['Campaign'] : [])],
-  })),
-  extra.part,
-]
-export const code = (id: string) => {
-  const plus = id === 'CourseCompare' || id === 'choices'
-  const rev = plus ? record.registry.supplement.revision : record.registry.base.revision
-  return (
-    repo +
-    '/blob/' +
-    rev +
-    '/registry/' +
-    (plus ? 'v3.1/' : 'v3/') +
-    id +
-    (['plan', 'choices'].includes(id) ? '.ts' : '.tsx')
-  )
-}
+export const imageUrl = (id: string) => home + 'images/' + id + '.jpg'
 export const entryNames: Record<string, string> = {
   Site: 'イベント本体',
   Guide: '午前コース',

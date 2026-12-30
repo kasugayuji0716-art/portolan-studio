@@ -1,0 +1,192 @@
+{
+  "browser": "159.0.8154.113",
+  "v4": {
+    "revision": "d8f9e60bf29e66890cb7d7e1bbc3796d10bd37f7",
+    "digest": "d82bf91fade4cea0539537620d146432790e90dd18edf84be1c38999ac2a2a2e",
+    "files": 48,
+    "components": 43,
+    "categories": 10
+  },
+  "results": [
+    {
+      "page": "event/",
+      "width": 1440,
+      "height": 3767,
+      "controls": 45,
+      "images": 8,
+      "leadTarget": 61.59375,
+      "issues": [],
+      "reference": "b7fe30a568592d888de123f79e89fb44616c129fd0942460e06796d12ca5ca59",
+      "next": "b7fe30a568592d888de123f79e89fb44616c129fd0942460e06796d12ca5ca59",
+      "match": true
+    },
+    {
+      "page": "event/",
+      "width": 390,
+      "height": 5711,
+      "controls": 42,
+      "images": 8,
+      "leadTarget": 48,
+      "issues": [],
+      "reference": "3b07c0841a7d7a2bf1fca4ce813414f290c80778df4b025665d4a02976e57a0f",
+      "next": "3b07c0841a7d7a2bf1fca4ce813414f290c80778df4b025665d4a02976e57a0f",
+      "match": true
+    },
+    {
+      "page": "event/",
+      "width": 320,
+      "height": 5569,
+      "controls": 42,
+      "images": 8,
+      "leadTarget": 48,
+      "issues": [],
+      "reference": "16ef1eb0c026874fc011acf776c8cfe186ce8603548b5df6566ea3c99649b0df",
+      "next": "16ef1eb0c026874fc011acf776c8cfe186ce8603548b5df6566ea3c99649b0df",
+      "match": true
+    },
+    {
+      "page": "event/",
+      "width": 768,
+      "height": 4023,
+      "controls": 42,
+      "images": 8,
+      "leadTarget": 48,
+      "issues": [],
+      "reference": "bd6a164ec6e52e4eacfbc0e285bb6b0e5e389e24e3975558fe0b98d06dbc1e6b",
+      "next": "bd6a164ec6e52e4eacfbc0e285bb6b0e5e389e24e3975558fe0b98d06dbc1e6b",
+      "match": true
+    },
+    {
+      "page": "event/",
+      "width": 1024,
+      "height": 4035,
+      "controls": 45,
+      "images": 8,
+      "leadTarget": 54.1875,
+      "issues": [],
+      "reference": "fad6c9608b27d579fc6c00ec2a2f8c37bb4abaf36212aecf06f8d3a06ff0916e",
+      "next": "fad6c9608b27d579fc6c00ec2a2f8c37bb4abaf36212aecf06f8d3a06ff0916e",
+      "match": true
+    },
+    {
+      "page": "guide/",
+      "width": 1440,
+      "height": 3107,
+      "controls": 15,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "reference": "e39b94c413429049a31c887603ff45580432aaf2970fa6a46e4be2f8fd22e6c0",
+      "next": "e39b94c413429049a31c887603ff45580432aaf2970fa6a46e4be2f8fd22e6c0",
+      "match": true
+    },
+    {
+      "page": "guide/",
+      "width": 390,
+      "height": 3251,
+      "controls": 12,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "reference": "61a794e5d23042b0d6da5a4aa89eb8c25561df57d2d302e6c3706b1fb5adf6dc",
+      "next": "61a794e5d23042b0d6da5a4aa89eb8c25561df57d2d302e6c3706b1fb5adf6dc",
+      "match": true
+    },
+    {
+      "page": "guide/",
+      "width": 320,
+      "height": 3245,
+      "controls": 12,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "reference": "b77476dc62250aa90bd43422a99e2fb13022bd1a561e132b1679117e929ff7c4",
+      "next": "b77476dc62250aa90bd43422a99e2fb13022bd1a561e132b1679117e929ff7c4",
+      "match": true
+    },
+    {
+      "page": "guide/",
+      "width": 768,
+      "height": 3848,
+      "controls": 12,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "reference": "7801676969b83a2b2845a41af111d193540ab1de18230b42b8fc6f057250f876",
+      "next": "7801676969b83a2b2845a41af111d193540ab1de18230b42b8fc6f057250f876",
+      "match": true
+    },
+    {
+      "page": "guide/",
+      "width": 1024,
+      "height": 2559,
+      "controls": 15,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "reference": "e684f05452d8b7a68aea7ab510fac2fa81e3a5e7118536d77797d8c94083d3e8",
+      "next": "e684f05452d8b7a68aea7ab510fac2fa81e3a5e7118536d77797d8c94083d3e8",
+      "match": true
+    },
+    {
+      "page": "afternoon/",
+      "width": 1440,
+      "height": 2713,
+      "controls": 23,
+      "images": 7,
+      "leadTarget": null,
+      "issues": [],
+      "reference": "2f867391147a37ed27c4f4ec894287f98078bf150137368ddd54848789e40526",
+      "next": "2f867391147a37ed27c4f4ec894287f98078bf150137368ddd54848789e40526",
+      "match": true
+    },
+    {
+      "page": "afternoon/",
+      "width": 390,
+      "height": 3399,
+      "controls": 20,
+      "images": 7,
+      "leadTarget": null,
+      "issues": [],
+      "reference": "79d354d6d3eaf7e0830065b734fe1846450096e4ebf5d23421e2fb3d06cfed95",
+      "next": "79d354d6d3eaf7e0830065b734fe1846450096e4ebf5d23421e2fb3d06cfed95",
+      "match": true
+    },
+    {
+      "page": "afternoon/",
+      "width": 320,
+      "height": 3302,
+      "controls": 20,
+      "images": 7,
+      "leadTarget": null,
+      "issues": [],
+      "reference": "81d939f7bb63f46010ab35d3c8d154ce1b1e27ca456d3186f8a4b2951df90f3d",
+      "next": "81d939f7bb63f46010ab35d3c8d154ce1b1e27ca456d3186f8a4b2951df90f3d",
+      "match": true
+    },
+    {
+      "page": "afternoon/",
+      "width": 768,
+      "height": 3005,
+      "controls": 20,
+      "images": 7,
+      "leadTarget": null,
+      "issues": [],
+      "reference": "07b067cf5ca2c04344c9b50a1398b5159631ee9bcb8b91f92c1480ae74afa448",
+      "next": "07b067cf5ca2c04344c9b50a1398b5159631ee9bcb8b91f92c1480ae74afa448",
+      "match": true
+    },
+    {
+      "page": "afternoon/",
+      "width": 1024,
+      "height": 2883,
+      "controls": 23,
+      "images": 7,
+      "leadTarget": null,
+      "issues": [],
+      "reference": "41b9c52d4286eaf00d44fc5548889f6fd7d8bfbc5423fb55b87798f4478fa7e8",
+      "next": "41b9c52d4286eaf00d44fc5548889f6fd7d8bfbc5423fb55b87798f4478fa7e8",
+      "match": true
+    }
+  ]
+}

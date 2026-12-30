@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import {
   ArrowUpRight,
   BookOpen,
@@ -8,10 +8,8 @@ import {
   FileText,
   PanelsTopLeft,
   Workflow,
-  X,
 } from 'lucide-react'
-import { repo } from './data'
-import mark from './mark.svg'
+import { repo, home, library, jobUrl } from '../paths'
 
 export function Header({ view }: { view: string }) {
   const tabs = [
@@ -21,33 +19,30 @@ export function Header({ view }: { view: string }) {
   ] as const
   return (
     <>
-      <a
-        className="skip"
-        href="#content"
-        onClick={(e) => {
-          e.preventDefault()
-          document.getElementById('content')?.focus()
-        }}
-      >
+      <a className="skip" href="#content">
         本文へ
       </a>
       <header className="topbar">
         <div className="top-shell">
-          <a href="#preview" className="logo">
-            <img src={mark} alt="" width="35" height="35" />
+          <a href={home} className="logo">
+            <img src={home + 'mark.svg'} alt="" width="35" height="35" />
             <span>Portolan Studio</span>
           </a>
           <span className="brand-sub">AIサイトビルダー</span>
           <nav aria-label="作品を見てみる">
             {tabs.map(([id, label, Icon]) => (
-              <a key={id} href={'#' + id} aria-current={view === id ? 'page' : undefined}>
+              <a
+                key={id}
+                href={id === 'library' ? library : id === 'studio' ? jobUrl('brief') : home}
+                aria-current={view === id ? 'page' : undefined}
+              >
                 <Icon size={17} />
                 {label}
               </a>
             ))}
           </nav>
           <div className="external-nav">
-            <a href="./architecture.html">
+            <a href={home + 'architecture.html'}>
               <FileText size={17} />
               設計図
               <ArrowUpRight size={14} />
@@ -75,9 +70,9 @@ export function Footer() {
             <BookOpen size={16} />
             README
           </a>
-          <a href="./architecture.html#tech">データフロー</a>
+          <a href={home + 'architecture.html#tech'}>データフロー</a>
           <a href={repo + '/blob/main/works/open-yard/inputs/photographs.json'}>写真の出典</a>
-          <a href="./THIRD_PARTY_NOTICES.txt">ライセンス</a>
+          <a href={home + 'THIRD_PARTY_NOTICES.txt'}>ライセンス</a>
         </nav>
       </div>
     </footer>
@@ -91,32 +86,21 @@ export function Proof({ children }: { children: ReactNode }) {
     </span>
   )
 }
-export function Zoom({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const el = ref.current!
-    const trigger = document.activeElement
-    el.showModal()
-    return () => {
-      el.close()
-      // React can detach the dialog before Chrome restores its invoker.
-      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true })
-    }
-  }, [])
+
+export function Frame({
+  view,
+  children,
+}: {
+  view: 'preview' | 'studio' | 'library'
+  children: ReactNode
+}) {
   return (
-    <dialog
-      ref={ref}
-      className="zoom"
-      aria-label={alt}
-      onCancel={onClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
-      }}
-    >
-      <button className="hit" onClick={onClose} aria-label="拡大表示を閉じる">
-        <X />
-      </button>
-      <img src={src} alt={alt} />
-    </dialog>
+    <>
+      <Header view={view} />
+      <main className="frame" id="content" tabIndex={-1}>
+        {children}
+      </main>
+      <Footer />
+    </>
   )
 }
