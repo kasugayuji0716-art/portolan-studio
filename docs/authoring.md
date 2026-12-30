@@ -2,6 +2,57 @@
 
 [公開版](https://kasugayuji0716-art.github.io/portolan-studio/) では完成ページと制作記録を見られます。以下の処理は手元で動かします。サンプルはすべて架空です。秘密情報や、実在する依頼者・組織のデータは使わないでください。
 
+## 3サイトを生成・比較する
+
+[READMEの準備](../README.md#run) のあと、以下は送信や追加推論なしで行えます。案件のキーは `sen`、`tohaku`、`cuepin` です。
+
+```sh
+npm run series:input -- tohaku
+npm run series:input -- tohaku --prompt
+npm run series:check
+npm run series:compare
+npm run build
+npm run series:review
+npm run series:specimens
+```
+
+1. [依頼と原票](../works/series/briefs.ts) にはページの目的、必要な機能、金額と寸法、参考先から得た着想を置きます。業種・依頼に応じた候補を作る処理は [brief.ts](../tools/series/brief.ts) にあります。画像を読む順番も入力に含めます。
+2. `series:check` は保存したCLI回答、入力、出力形式、添付画像を照合し、[構成の規則](../tools/series/review.ts) を通して、採用案を部品の正本から再構成します。原回答を整形するとハッシュが変わります。
+3. `series:compare` は未修正のA案とB案を実装済みの部品で描画します。Chromeで各5幅を測定し、比較用画像と計測値を `.artifacts/series-comparison-*` に出力します。1件に絞るには `npm run series:compare -- sen` を使います。
+4. 制作セッションでは、画面を開き、写真の切れ方、他ページでの反復、余白、選んでから次に何ができるかを比較します。どちらを採用したか、変更前の値と修正理由を [review.json](../works/series/tohaku/review.json) に記録します。元の値と異なる差分は適用されません。
+5. `series:review` は `release/` をChromeで検査します。結果は `.artifacts/series-measure-*/results.json` です。PCとスマホ幅の初期画面は採用時のJPEGと照合し、`--match` を付けたときは画像の不一致でも失敗します。OSやChromeの版により描画差が出る場合があります。
+6. `series:specimens` は公開予定の画面をオフラインで開き、実際の部品を撮影します。選択部品は「住宅」「飲む」「修正版」を選択した状態を撮影します。出力は `.artifacts/series-samples-*` です。
+
+### 次回の依頼に部品を使う
+
+```sh
+npm run series:input -- sen --with-stock --prompt
+```
+
+[次の制作資料](../tools/series/nextBrief.ts) は保存済みの依頼に、その目的とデータが満たせる構成、親子関係、3つの組版、実使用例のJPEGを加えます。各画面の主役を優先し、同じ役割では異なる業種の見本を先にします。添付上限は実写と見本を合わせ12点です。3案件で入力の作成と添付内容を検査しました。実際の3件の生成はこの登録より前で、当時の入力は `--with-stock` を外すと再現できます。
+
+### 任意の実AI接続と候補の確認
+
+ここからは個人のCLIで実際に依頼と画像を送る操作を含みます。公開デモや通常のテストでは行いません。アカウント、対象のモデル、送信する公開資料、利用枠と予算を自分で確認してください。
+
+- [CLIの処理](../tools/edition/astra.ts) は `gpt-6.3-astra` を指定します。CLIの版、利用枠、各機能の無効化が必要です。枠を確認できないとき、自動で別モデルやAPIキーに切り替える動作はありません。
+- 新しいチェックアウトで生成する場合の例は `npm run series:input -- sen --generate --confirm-included-use` です。明示した場合にのみ実行します。開始済みの同一案件は再送せず、失敗時も自動で再試行しません。利用料金の設定自体はこのプログラムでは変更できません。
+- 回答と実行記録は `.artifacts/series-runs/sen/` に隔離します。承認前の候補を確認するには `npm run series:compare -- sen --candidate` を使います。次回用資料を添付した候補なら、生成・比較の両方で `--with-stock` を使います。比較は追加推論しません。
+- 登録済みの案件には原稿、照合値、採用判断が紐づきます。新しい応答は別の制作記録として扱い、過去の記録を置き換えません。新しい業種や操作を扱うには原票、表示部品、検査、テストの追加が必要です。
+
+### 部品の登録と再検査
+
+[台帳の仕組み](../registry/v5/README.md) と [供給処理](../tools/series/supply.ts) を参照してください。以下は意図的に正本を更新する開発者向けです。
+
+- 調整が必要なときは失敗した箇所を修正してから `series:compare` と `series:check` を再実行します。最新の承認済み比較データと画像だけを `works/series/` に保存します。必要な要素がない場合の代替案は、組版の定義、または検査された新しいTypeScript部品です。
+- `npm run series:check -- --register-reviewed` は採用済みの3案件から `registry/v5/` 内の `recipes.json`、`layouts.json`、`index.json` を作り直します。台帳の食い違いを調べずに実行すると、意図しない差分を登録する恐れがあります。
+- `npm run build` 後に撮影結果を確認し、`npm run series:specimens -- --save` で見本を更新します。再度ビルドし、`npm test`、`npm run e2e`、`npm run series:review -- --match` を行います。
+- 外部の正本はGitHubの固定コミットを参照します。審査済みのコミットを指す `registry/v5.lock.json` と、台帳のSHA-256を照合します。`npm run build:public` はv3、v3.1、v4、v5を読み取り、検証後に静的ファイルを作ります。Gitへの書き込みは別の操作です。
+
+## 初期事例 OPEN YARD
+
+以下は工房の見学計画サイトと、そこから抽出した部品を扱う手順です。
+
 ## 1　Next.js で作例を再現する
 
 [READMEの準備](../README.md#run) に沿って依存関係を入れ、リポジトリ直下で作業します。通常の検証ではAIを呼び出しません。

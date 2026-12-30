@@ -1,3 +1,6 @@
+import { keys } from '../../works/series/briefs'
+import { outputPaths } from '../../registry/v5/routes'
+import { seriesFiles } from '../series/assets'
 import { copyFile, mkdir, rename, readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -17,19 +20,24 @@ const routes = new Set([
   '',
   '_not-found/',
   '404/',
+  ...outputPaths(),
+  ...keys.map((k) => 'design/' + k + '/'),
   'open-yard/',
   'open-yard/guide/',
   'open-yard/afternoon/',
   'library/',
+  'patterns/',
   ...log.jobs.map((j) => 'record/' + j.id + '/'),
   ...Object.keys(stock.categories).map((g) => 'library/category/' + g + '/'),
   ...stock.parts.map((p) => 'library/' + p.id + '/'),
 ])
 const assets = new Set([
+  ...seriesFiles,
   '404.html',
   'cover.jpg',
   'mark.svg',
   'architecture.html',
+  'composition.html',
   'THIRD_PARTY_NOTICES.txt',
   ...[
     'yard.css',
@@ -100,7 +108,10 @@ for (const file of Object.keys(files)) {
   if (!file.endsWith('.html')) await copyFile(from, to)
   else {
     const html = await readFile(from, 'utf8')
-    if (file !== 'architecture.html' && !html.includes(home + '_next/static/'))
+    if (
+      !['architecture.html', 'composition.html'].includes(file) &&
+      !html.includes(home + '_next/static/')
+    )
       throw Error('Next.js 出力の欠落 ' + file)
     await writeFile(to, policy(html))
   }
@@ -111,7 +122,7 @@ const links = await auditLinks(target, contents)
 console.log('HTMLの参照先を確認', links)
 await writeFile(
   join(config.run, 'manifest.json'),
-  json({ source: config.source, v4: config.v4, routes: [...routes], links, contents }),
+  json({ source: config.source, v4: config.v4, v5: config.v5, routes: [...routes], links, contents }),
 )
 if (existsSync('release')) await rename('release', join(config.run, 'previous-' + Date.now()))
 await rename(target, 'release')

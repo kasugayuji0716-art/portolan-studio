@@ -92,6 +92,10 @@ describe('new feature and constrained reuse', () => {
       { ...reply, match: { ...reply.match, starts: '18:00' } },
       { ...reply, story: { ...reply.story, title: '<img>' } },
       { ...reply, blocks: [...reply.blocks, 'PlanSheet'] },
+      {
+        ...reply,
+        blocks: ['YardHeader', 'FieldGuide', 'CourseCompare', 'YardFooter', 'PlanSheet', 'VisitDetails'],
+      },
     ]
     for (const value of invalid) expect(() => approveProposal(value)).toThrow()
   })

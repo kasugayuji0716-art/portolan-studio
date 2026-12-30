@@ -39,7 +39,10 @@
     "studio/e2e",
     "tools/yard",
     "registry/v4",
-    "tools/next"
+    "tools/next",
+    "tools/series",
+    "works/series",
+    "registry/v5"
   ],
   "exclude": [
     "node_modules",

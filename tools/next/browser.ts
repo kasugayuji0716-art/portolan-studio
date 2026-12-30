@@ -15,6 +15,7 @@ export const mime: Record<string, string> = {
   '.png': 'image/png',
   '.txt': 'text/plain; charset=utf-8',
   '.ttf': 'font/ttf',
+  '.woff2': 'font/woff2',
 }
 export function fileKey(pathname: string, mount = home) {
   const path = decodeURIComponent(pathname)

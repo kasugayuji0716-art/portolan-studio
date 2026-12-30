@@ -1,6 +1,6 @@
 {
   "name": "portolan-studio",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,6 +8,11 @@
   },
   "scripts": {
     "dev": "tsx tools/next/prepare.ts && cd studio && NEXT_TELEMETRY_DISABLED=1 next dev --hostname localhost --port 3184",
+    "series:input": "tsx tools/series/generate.ts",
+    "series:check": "tsx tools/series/check.ts",
+    "series:compare": "tsx tools/series/compare.tsx",
+    "series:specimens": "tsx tools/series/specimens.ts",
+    "series:review": "tsx tools/series/capture.ts",
     "bridge": "tsx server/astra.ts",
     "bridge:codex": "tsx server/astra.ts --codex",
     "references:read": "tsx registry/src/harvest.ts",

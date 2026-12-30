@@ -9,9 +9,11 @@ import {
   PanelsTopLeft,
   Workflow,
 } from 'lucide-react'
-import { repo, home, library, jobUrl } from '../paths'
+import { repo, home } from '../paths'
 
 export function Header({ view }: { view: string }) {
+  const legacy = view === 'studio' || view === 'library'
+  const tab = view === 'design' ? 'studio' : view === 'patterns' ? 'library' : view
   const tabs = [
     ['preview', '完成サイト', PanelsTopLeft],
     ['studio', '制作記録', Workflow],
@@ -33,8 +35,14 @@ export function Header({ view }: { view: string }) {
             {tabs.map(([id, label, Icon]) => (
               <a
                 key={id}
-                href={id === 'library' ? library : id === 'studio' ? jobUrl('brief') : home}
-                aria-current={view === id ? 'page' : undefined}
+                href={
+                  id === 'library'
+                    ? home + (legacy ? 'library/' : 'patterns/')
+                    : id === 'studio'
+                      ? home + (legacy ? 'record/brief/' : 'design/sen/')
+                      : home
+                }
+                aria-current={tab === id ? 'page' : undefined}
               >
                 <Icon size={17} />
                 {label}
@@ -42,7 +50,7 @@ export function Header({ view }: { view: string }) {
             ))}
           </nav>
           <div className="external-nav">
-            <a href={home + 'architecture.html'}>
+            <a href={home + (legacy ? 'architecture.html' : 'composition.html')}>
               <FileText size={17} />
               設計図
               <ArrowUpRight size={14} />
@@ -70,8 +78,8 @@ export function Footer() {
             <BookOpen size={16} />
             README
           </a>
-          <a href={home + 'architecture.html#tech'}>データフロー</a>
-          <a href={repo + '/blob/main/works/open-yard/inputs/photographs.json'}>写真の出典</a>
+          <a href={home + 'composition.html#data'}>データフロー</a>
+          <a href={repo + '/blob/main/works/series/photography.json'}>写真の出典</a>
           <a href={home + 'THIRD_PARTY_NOTICES.txt'}>ライセンス</a>
         </nav>
       </div>
@@ -91,7 +99,7 @@ export function Frame({
   view,
   children,
 }: {
-  view: 'preview' | 'studio' | 'library'
+  view: 'preview' | 'studio' | 'library' | 'design' | 'patterns'
   children: ReactNode
 }) {
   return (

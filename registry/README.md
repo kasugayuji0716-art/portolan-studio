@@ -1,6 +1,7 @@
 # Portolan Library
 
-- [v4　用途別の部品](v4/README.md) はNext.jsから使うTypeScript部品43件を10カテゴリに分けた現行版です。
+- [v5　3業種にまたがる構成と組版](v5/README.md) で、部品の役割、隣接条件、採用事例を管理します。[完成サイトの部品見本](https://kasugayuji0716-art.github.io/portolan-studio/patterns/)もあります。
+- [v4　用途別の部品](v4/README.md) はNext.jsから使うTypeScript部品43件を10カテゴリに分けた版です。v5では、そのうち8件の実装を直接参照します。
 
 - [v3.1　午後の特集](v3.1/README.md) は予算と時間で工房を比較する追加部品です。
 - [v3　OPEN YARD](v3/README.md) は機能付きのReact部品10件。完成ページの分解、組み立て、表示と操作の照合を行います。

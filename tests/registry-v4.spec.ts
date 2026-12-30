@@ -50,6 +50,10 @@ describe('versioned Next.js library', () => {
     expect(model.registry.parts.find((p: { id: string }) => p.id === 'VisitCard').components).toContain(
       'TimeSlot',
     )
+    const choices = model.registry.parts.find((p: { id: string }) => p.id === 'ChoiceGroup')
+    expect(choices.host).toContain('44px')
+    expect(choices.parents.length).toBeGreaterThan(0)
+    expect(choices.role).toBe('選択')
     expect(prompt).toContain('Next.js')
     expect(prompt).not.toContain('import {')
     expect(prompt.length).toBeLessThan(60000)

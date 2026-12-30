@@ -10,6 +10,7 @@ import {
   FileCode2,
   Network,
 } from 'lucide-react'
+import { traitsFor, portable } from '../../registry/v5/relations'
 import { Frame } from './Shell'
 import { Specimen } from './Specimen'
 import {
@@ -109,6 +110,7 @@ function landing(key: string, p: Part) {
   return home + 'open-yard/' + pages[key] + anchor
 }
 export function PartDetail({ part: p }: { part: Part }) {
+  const bind = traitsFor(p.id)
   const group = p.category as Group
   const neighbours = parts.filter((item) => item.category === group && p.id !== item.id)
   return (
@@ -142,6 +144,23 @@ export function PartDetail({ part: p }: { part: Part }) {
           <section className={s.paper}>
             <h2>再利用するときの条件</h2>
             <p>{p.rule}</p>
+            <div className="ss-bind">
+              <p>
+                <b>
+                  {bind.role}　/　{bind.expression}　/　{bind.scope}
+                </b>
+              </p>
+              <p>配置の条件　{bind.host}</p>
+              <p>避けたいこと　{bind.avoid}</p>
+              <a href={partUrl(bind.companion)}>
+                組み合わせ例　{bind.companion} <ChevronRight size={15} />
+              </a>
+              {portable.includes(p.id) && (
+                <a href={home + 'patterns/#' + p.id}>
+                  別の案件での採用先 <ChevronRight size={15} />
+                </a>
+              )}
+            </div>
             <div className={s.usage}>
               <h3>使用ページ</h3>
               {p.usedBy.map((entry) => (

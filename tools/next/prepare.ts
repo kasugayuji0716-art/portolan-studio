@@ -1,3 +1,5 @@
+import { copySeries } from '../series/assets'
+import { exportDesigns } from '../series/supply'
 import { embedDiagram } from './diagram'
 import { prepareEvent } from './event'
 import { rename } from 'node:fs/promises'
@@ -23,6 +25,8 @@ if (existsSync(root)) {
 await mkdir(root, { recursive: true })
 await mkdir(generated, { recursive: true })
 await mkdir(run, { recursive: true })
+const v5 = await exportDesigns(mode === 'github', join(generated, 'series'))
+const seriesRights = await copySeries(root)
 const library = await supply(mode, run)
 const folder = join(run, 'open-yard')
 await writeEdition(folder, library)
@@ -61,8 +65,9 @@ const rights =
 
 await prepareEvent('studio', folder, getJson('works/afternoon/answer.json'), true)
 await writeFile(join(root, 'architecture.html'), html)
-await writeFile(join(root, 'THIRD_PARTY_NOTICES.txt'), rights)
-await cp('studio/images/home-desktop.jpg', join(root, 'cover.jpg'))
+await cp('studio/docs/composition.html', join(root, 'composition.html'))
+await writeFile(join(root, 'THIRD_PARTY_NOTICES.txt'), rights + seriesRights)
+await cp('docs/screens/gallery-1440.jpg', join(root, 'cover.jpg'))
 await cp('studio/src/mark.svg', join(root, 'mark.svg'))
 for (const name of [
   'home-desktop',
@@ -81,5 +86,5 @@ for (const name of [
 }
 if (existsSync('studio/specimens'))
   await cp('studio/specimens', join(root, 'specimens'), { recursive: true })
-await writeFile(join(generated, 'build.json'), json({ mode, run, source: library.receipt, v4 }))
-console.log('原版の承認と部品の照合に合格', mode, v4)
+await writeFile(join(generated, 'build.json'), json({ mode, run, source: library.receipt, v4, v5 }))
+console.log('原版の承認と部品の照合に合格', mode, v4, v5)

@@ -30,9 +30,19 @@
     "components": 43,
     "categories": 10
   },
+  "v5": {
+    "version": "5.0.0",
+    "digest": "e1295b7af06c6d7127921cab093b04be03009b80716760cd5fcb3f161000b8f1",
+    "revision": "5bd40b822e07ae71bb4dd030f5d6cd77ab9c841b",
+    "files": 17,
+    "sections": 16,
+    "bound": 8,
+    "recipes": 3,
+    "layouts": 7
+  },
   "links": {
-    "html": 71,
-    "localReferences": 2611,
-    "externalLinks": 92
+    "html": 91,
+    "localReferences": 3557,
+    "externalLinks": 117
   }
 }

@@ -2,7 +2,7 @@ import { ArrowUpRight, LibraryBig } from 'lucide-react'
 import { Frame } from './Shell'
 import { Gallery } from './Gallery'
 import { parts, groups, levels, summarize, revision, version, type Group } from './inventory'
-import { repo } from '../paths'
+import { repo, home } from '../paths'
 import s from './library.module.css'
 
 export function Library({ group = '' }: { group?: Group | '' }) {
@@ -21,6 +21,11 @@ export function Library({ group = '' }: { group?: Group | '' }) {
         <a className="secondary" href={repo + '/tree/' + revision + '/registry/v4'}>
           GitHub<span className={s.long}>の正本</span>
           <ArrowUpRight size={16} />
+        </a>
+      </div>
+      <div className="ss-older">
+        <a href={home + 'patterns/'}>
+          3案件の組み合わせと採用先を見る <ArrowUpRight size={16} />
         </a>
       </div>
       <Gallery

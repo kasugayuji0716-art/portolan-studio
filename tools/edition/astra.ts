@@ -133,8 +133,25 @@ async function preflight(cwd: string) {
   return version
 }
 
-export const argsFor = (schema: string) => [
+type Attachment = { name: string; bytes: Buffer }
+export function imageArgs(images: Attachment[]) {
+  if (images.length > 12 || new Set(images.map((i) => i.name)).size !== images.length)
+    throw Error('画像は12点以内・重複なし')
+  return images.flatMap(({ name, bytes }) => {
+    if (
+      !/^[a-zA-Z]+\.jpg$/.test(name) ||
+      bytes.length > 400000 ||
+      bytes[0] !== 255 ||
+      bytes[1] !== 216 ||
+      bytes[2] !== 255
+    )
+      throw Error('画像を確認してください')
+    return ['--image', name]
+  })
+}
+export const argsFor = (schema: string, images: Attachment[] = []) => [
   'exec',
+  ...imageArgs(images),
   '--ephemeral',
   '--ignore-user-config',
   '--sandbox',
@@ -168,11 +185,14 @@ export function requireConsent(args: string[]) {
   if (!args.includes('--confirm-included-use'))
     throw Error('送信する依頼と利用枠を確認して --confirm-included-use を指定してください。')
 }
-export async function invoke(prompt: string, schema: object, dir: string) {
+export async function invoke(prompt: string, schema: object, dir: string, images: Attachment[] = []) {
   requireConsent(process.argv)
   if (prompt.length > 60000) throw Error('依頼が長すぎます。')
   const cwd = await mkdtemp(join(tmpdir(), 'portolan-edition-'))
+  const args = argsFor('schema.json', images)
   const version = await preflight(cwd)
+  for (const { name, bytes } of images)
+    await writeFile(join(cwd, name), bytes, { mode: 0o600, flag: 'wx' })
   const schemaText = JSON.stringify(schema, null, 2) + '\n'
   await writeFile(join(cwd, 'schema.json'), schemaText, { mode: 0o600, flag: 'wx' })
   await mkdir(dir, { mode: 0o700 })
@@ -186,7 +206,7 @@ export async function invoke(prompt: string, schema: object, dir: string) {
   console.log(version, model, '通常枠を確認。生成を1回開始しました。')
   const { reply, confirmed } = await new Promise<{ reply: string; confirmed: boolean }>(
     (resolve, reject) => {
-      const proc = spawn('codex', argsFor('schema.json'), { cwd, env: environment(), timeout: 600000 })
+      const proc = spawn('codex', args, { cwd, env: environment(), timeout: 600000 })
       let result = '',
         diagnostics = ''
       proc.stdout.setEncoding('utf8').on('data', (chunk) => {
@@ -220,6 +240,9 @@ export async function invoke(prompt: string, schema: object, dir: string) {
     promptSha256: sha(prompt),
     schemaSha256: sha(schemaText),
     outputSha256: sha(reply),
+    ...(images.length
+      ? { images: images.map(({ name, bytes }) => ({ name, sha256: sha(bytes) })) }
+      : {}),
   }
   await keep('answer.json', reply)
   await keep('receipt.json', JSON.stringify(receipt, null, 2) + '\n')
