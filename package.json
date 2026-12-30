@@ -1,6 +1,6 @@
 {
   "name": "portolan-studio",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,19 +8,21 @@
   },
   "scripts": {
     "dev": "vite --host localhost --port 5176 --strictPort",
-    "ai": "tsx server/local.ts",
-    "build:apple": "mkdir -p .artifacts && xcrun swiftc -parse-as-library server/OnDevice.swift -o .artifacts/portolan-on-device",
-    "ai:apple": "npm run build:apple && npm run ai",
-    "examples:apple": "tsx server/record.ts",
+    "bridge": "tsx server/astra.ts",
+    "bridge:codex": "tsx server/astra.ts --codex",
+    "references:read": "tsx registry/src/harvest.ts",
+    "registry:review": "tsx scripts/review.ts",
+    "registry:pack": "tsx registry/src/pack.ts",
     "check": "tsc --noEmit",
     "test": "vitest run --dir tests",
-    "build": "npm run check && vite build",
+    "build": "npm run check && vite build && tsx scripts/pack-site.ts",
     "preview": "vite preview --host localhost --port 4176 --strictPort",
     "e2e": "playwright test",
-    "e2e:apple": "npm run build:apple && PORTOLAN_APPLE_TEST=1 playwright test"
+    "e2e:bridge": "PORTOLAN_BRIDGE_TEST=1 playwright test"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
+    "parse5": "^8.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"

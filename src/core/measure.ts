@@ -9,7 +9,9 @@ function readLayout(doc: Document, width: number) {
   const contentWidth = root.scrollWidth
   if (contentWidth > width)
     issues.push(`横幅が ${contentWidth - width} px 超過（${contentWidth} / ${width} px）`)
-  const controls = [...doc.querySelectorAll('a,summary')].filter((el) => el.getClientRects().length)
+  const controls = [...doc.querySelectorAll('a,summary,.choice')].filter(
+    (el) => el.getClientRects().length,
+  )
   let minTarget = Infinity
   const rects = controls.map((el) => el.getBoundingClientRect())
   controls.forEach((el, i) => {
@@ -46,17 +48,35 @@ export function inspect(doc: Document, width: number): Omit<Report, 'duration'> 
   const toggles = doc.querySelectorAll('details')
   for (const detail of toggles) detail.open = true
   const expanded = readLayout(doc, width)
+  const variants = [expanded]
+  const buttons = doc.querySelectorAll<HTMLInputElement>('.choice input')
+  for (const input of buttons) {
+    input.checked = true
+    const result = readLayout(doc, width)
+    const panel = doc.getElementById(input.getAttribute('aria-controls') ?? '')
+    if (!panel?.getClientRects().length) result.issues.push('選択した項目の内容が開きません。')
+    variants.push(result)
+  }
+  const images = Array.from(doc.images)
+  if (images.some((image) => !image.complete || !image.naturalWidth))
+    expanded.issues.push('表示できない写真があります。')
+
   return {
     width,
     button,
     expanded: toggles.length,
-    minTarget: Math.min(initial.minTarget, expanded.minTarget),
-    contentWidth: Math.max(initial.contentWidth, expanded.contentWidth),
+    choices: buttons.length,
+    images: images.length,
+    minTarget: Math.min(initial.minTarget, ...variants.map((v) => v.minTarget)),
+    contentWidth: Math.max(initial.contentWidth, ...variants.map((v) => v.contentWidth)),
     issues: [
       ...initial.issues,
-      ...expanded.issues
-        .filter((issue) => !initial.issues.includes(issue))
-        .map((issue) => '展開後 ・ ' + issue),
+      ...new Set(
+        variants
+          .flatMap((v) => v.issues)
+          .filter((issue) => !initial.issues.includes(issue))
+          .map((issue) => '展開後 ・ ' + issue),
+      ),
     ],
   }
 }

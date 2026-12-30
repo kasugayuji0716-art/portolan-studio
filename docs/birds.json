@@ -1,0 +1,342 @@
+{
+  "request": "森のガイドと歩く野鳥観察会。午前7時と正午の2つの回を、前に作った時間別の写真と開閉説明で比べたい。参加費は各回1,600円。予約前に、初参加か2回目かで違う持参品をまとめて切り替えられるように。",
+  "result": {
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "森の聴き歩き",
+      "action": "観察会を予約",
+      "objective": "歩きたい時間を選び、自分の参加回数に合った準備を確認して予約できるようにする。",
+      "palette": "woods",
+      "design": "朝の林の写真を広く使う。時間の比較は前の部品を再利用し、持ち物は参加回数を選ぶまで情報を分けておく。",
+      "imagery": "午前の斜光と、昼の木陰が分かる散策路を選ぶ。野鳥そのものの写真がないので、歩く道と耳を澄ます体験を中心にする。",
+      "checks": [
+        "開催日と集合場所、歩行時間、貸出用の双眼鏡の有無は未確定。",
+        "観察できる鳥の種類と出現は保証しません。写真と持参品は架空の企画案です。"
+      ],
+      "create": [
+        {
+          "recipe": {
+            "id": "returning-visitor-kit",
+            "name": "参加回数別の持ち物",
+            "role": "section",
+            "summary": "参加経験を切り替え、それぞれに必要な物と準備のポイントを一緒に見せる。",
+            "basis": null,
+            "tree": [
+              "tint",
+              [
+                "rail",
+                [
+                  "intro",
+                  "eyebrow",
+                  "heading",
+                  "body"
+                ],
+                [
+                  "choices",
+                  [
+                    "aside",
+                    "note",
+                    "text"
+                  ]
+                ]
+              ]
+            ]
+          },
+          "gap": "全員分の持ち物を一覧にすると、初参加の人が前回の記録まで必要だと受け取りかねない。選択した回に必要な準備だけを表示する。"
+        }
+      ],
+      "sections": [
+        {
+          "use": "horizon",
+          "eyebrow": "Birding walk",
+          "title": "森の声に、\n耳を澄ます。",
+          "body": "ガイドと歩き、木々の間に響く鳥の声を探します。",
+          "photo": "forest",
+          "items": [],
+          "reason": "野鳥との出会いを約束せず、森で耳を澄ます体験を入口にする。"
+        },
+        {
+          "use": "slot-photo-tips",
+          "nav": "時間と見どころ",
+          "eyebrow": "Walks",
+          "title": "朝の森と、昼の森。",
+          "body": "参加費は各回1,600円。見どころを開いて、お好きな時間をお選びください。",
+          "items": [
+            {
+              "label": "朝の声を聞き分ける",
+              "text": "木立の前で一度足を止めて、近くと遠くから響く声の違いを探します。",
+              "note": "朝の回　7:00",
+              "photo": "forest"
+            },
+            {
+              "label": "木陰の動きを見つける",
+              "text": "木々の影が重なる場所で、枝の揺れや小さな羽音に注目してみましょう。",
+              "note": "昼の回　12:00",
+              "photo": "trail"
+            }
+          ],
+          "reason": "前回作った時間別の写真と開閉説明が今回も合う。写真、時刻、解説だけを森の内容に替える。"
+        },
+        {
+          "use": "returning-visitor-kit",
+          "nav": "持ち物",
+          "eyebrow": "Field notes",
+          "title": "出発前の支度",
+          "body": "歩きやすい靴と飲み物は両方の回で共通です。参加回数を選んで、ほかの持ち物を確認してください。",
+          "items": [
+            {
+              "label": "初めての方",
+              "text": "聞こえた鳥の声を言葉にしてみます。首から下げられる小さなメモ帳が便利です。",
+              "note": "小さなメモ帳と鉛筆"
+            },
+            {
+              "label": "2回目の方",
+              "text": "前回と同じ場所で聞こえる音を比べます。気になった声に印を付けてお持ちください。",
+              "note": "前回の観察ノートと鉛筆"
+            }
+          ],
+          "reason": "自分に合った持ち物を確認してから、予約へ進める順番にする。"
+        },
+        {
+          "use": "invitation",
+          "eyebrow": "Join the walk",
+          "title": "森を歩く時間を選ぶ。",
+          "body": "参加したい回と人数をお知らせください。",
+          "items": [],
+          "reason": "2つの回に共通の予約先だけを案内する。"
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "horizon",
+        "name": "全面写真の表紙",
+        "role": "hero",
+        "summary": "写真に十分な余白があるとき、景色を入口にする。",
+        "basis": null,
+        "tree": [
+          "cover",
+          "photo",
+          [
+            "stack",
+            [
+              "intro",
+              "eyebrow",
+              "heading",
+              "body"
+            ],
+            "action"
+          ]
+        ]
+      },
+      {
+        "id": "slot-photo-tips",
+        "name": "時間別の写真とヒント",
+        "role": "section",
+        "summary": "写真と時間を並べ、気になる回の解説だけを個別に開く。",
+        "basis": "ref-1dff5599dd986cf7",
+        "tree": [
+          "stack",
+          [
+            "intro",
+            "eyebrow",
+            "heading",
+            "body"
+          ],
+          [
+            "pair",
+            [
+              "each",
+              [
+                "panel",
+                "media",
+                "note",
+                [
+                  "fold",
+                  "label",
+                  "text"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "returning-visitor-kit",
+        "name": "参加回数別の持ち物",
+        "role": "section",
+        "summary": "参加経験を切り替え、それぞれに必要な物と準備のポイントを一緒に見せる。",
+        "basis": null,
+        "tree": [
+          "tint",
+          [
+            "rail",
+            [
+              "intro",
+              "eyebrow",
+              "heading",
+              "body"
+            ],
+            [
+              "choices",
+              [
+                "aside",
+                "note",
+                "text"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "invitation",
+        "name": "申込の案内",
+        "role": "end",
+        "summary": "最後に行動を一つにまとめる。",
+        "basis": "bs-center",
+        "tree": [
+          "dark",
+          [
+            "center",
+            [
+              "intro",
+              "eyebrow",
+              "heading",
+              "body"
+            ],
+            "finish"
+          ]
+        ]
+      }
+    ],
+    "created": [
+      {
+        "id": "returning-visitor-kit",
+        "name": "参加回数別の持ち物",
+        "role": "section",
+        "summary": "参加経験を切り替え、それぞれに必要な物と準備のポイントを一緒に見せる。",
+        "basis": null,
+        "tree": [
+          "tint",
+          [
+            "rail",
+            [
+              "intro",
+              "eyebrow",
+              "heading",
+              "body"
+            ],
+            [
+              "choices",
+              [
+                "aside",
+                "note",
+                "text"
+              ]
+            ]
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "bs-center",
+        "site": "Bootstrap",
+        "name": "Heroes · Centered",
+        "url": "https://getbootstrap.com/docs/5.3/examples/heroes/",
+        "license": "MIT",
+        "selector": ".bg-dark",
+        "pattern": "中央に見出し、説明、アクションを集約",
+        "document": "https://getbootstrap.com/docs/5.3/examples/heroes/",
+        "outline": "div(div(h1,div(p,div(button,button))))",
+        "tags": {
+          "div": 4,
+          "h1": 1,
+          "p": 1,
+          "button": 2
+        },
+        "layout": [
+          "text-center",
+          "col-lg-6"
+        ],
+        "signature": "00fca6385fc0e137ed41c99d011624afc1f9705c2a1f614fb5c71862119574f3"
+      },
+      {
+        "id": "ref-1dff5599dd986cf7",
+        "site": "山の手帖",
+        "name": "時間で選ぶ小さな旅",
+        "url": "https://kasugayuji0716-art.github.io/portolan-studio/reference.html",
+        "license": "自作見本",
+        "selector": "投稿した断片の先頭要素",
+        "pattern": "時間ごとに画像と見出しを並べ、詳細を個別に開く",
+        "document": "https://kasugayuji0716-art.github.io/portolan-studio/reference.html",
+        "outline": "section(header(span,h1),div(article(img,time,h2,details(summary,p)),article(img,time,h2,details(summary,p))))",
+        "tags": {
+          "section": 1,
+          "header": 1,
+          "span": 1,
+          "h1": 1,
+          "div": 1,
+          "article": 2,
+          "img": 2,
+          "time": 2,
+          "h2": 2,
+          "details": 2,
+          "summary": 2,
+          "p": 2
+        },
+        "layout": [
+          "row-cols-md-2"
+        ],
+        "signature": "1dff5599dd986cf75bad6370c04a9aec80ede5359dcba672165b5896c713fc2b"
+      }
+    ],
+    "usedStock": [
+      "slot-photo-tips"
+    ]
+  },
+  "origin": "file",
+  "hash": "fd0f353c1fc9a3a7970b59ad4ab6880ee1b7181f382063058a55a860646f15c1",
+  "revision": 2,
+  "attempt": 1,
+  "reports": {
+    "desktop": {
+      "width": 1200,
+      "button": {
+        "left": 84,
+        "width": 214,
+        "right": 298
+      },
+      "expanded": 3,
+      "choices": 2,
+      "images": 3,
+      "minTarget": 46,
+      "contentWidth": 1200,
+      "issues": [],
+      "duration": 71
+    },
+    "mobile": {
+      "width": 390,
+      "button": {
+        "left": 27,
+        "width": 192,
+        "right": 219
+      },
+      "expanded": 3,
+      "choices": 2,
+      "images": 3,
+      "minTarget": 46,
+      "contentWidth": 390,
+      "issues": [],
+      "duration": 69
+    }
+  },
+  "fault": false,
+  "approved": 2,
+  "registry": {
+    "version": "1.0.0",
+    "hash": "80696b9697a7add05058ba49754035fd5f55f92400349f35d7eaca7542e2d7dd",
+    "source": "local"
+  }
+}

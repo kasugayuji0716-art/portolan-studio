@@ -1,160 +1,155 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 import {
-  Activity,
-  ArrowUpRight,
-  Bot,
-  Box,
-  ChevronRight,
-  CircleHelp,
-  Download,
-  Maximize2,
-  Minimize2,
+  BookOpen,
   Network,
+  ArrowUpRight,
   PanelsTopLeft,
-  Pencil,
-  SlidersHorizontal,
+  Workflow,
+  Boxes,
+  Activity,
+  LifeBuoy,
+  RotateCcw,
 } from 'lucide-react'
-import { devices, passed, widths, type Device } from './core/workflow'
-import { useStudio } from './ui/useStudio'
-import { About, Canvas, Dialog } from './ui/parts'
-import { Inspector } from './ui/Inspector'
-import { HistoryButton, VersionPicker } from './ui/History'
-import { Compare } from './ui/Compare'
-import { Library } from './ui/Library'
-import { ConsolePage, CtaIcon, Review, ScreenIcon, deviceTitle, nextText } from './ui/Review'
-import './ui/app.css'
-
-const narrowScreen = window.matchMedia('(max-width:800px)')
-function watchWidth(callback: () => void) {
-  narrowScreen.addEventListener('change', callback)
-  return () => narrowScreen.removeEventListener('change', callback)
-}
-const sources = { demo: 'デモ', recorded: '保存済み AI', apple: 'Mac 内 AI', ollama: 'Ollama' }
-
+import { repo, loadRegistry, readStock, type StockState } from './director/registry'
+import type { Catalog } from './director/contracts'
+import { useDirector } from './workspace/useDirector'
+import { Builder } from './workspace/Builder'
+import { Atlas } from './workspace/Atlas'
+import { Decisions, Console } from './workspace/Trace'
+import { Help, Packet, Review, History, Briefs } from './workspace/Dialogs'
+import './workspace/app.css'
 const pages = [
-  { key: 'builder', title: 'ビルダー', Icon: PanelsTopLeft },
-  { key: 'compare', title: 'AI生成例', Icon: Bot },
-  { key: 'library', title: 'ライブラリ', Icon: Box },
-  { key: 'console', title: 'コンソール', Icon: Activity },
+  { id: 'builder', label: 'サイト生成', Icon: PanelsTopLeft },
+  { id: 'compare', label: '判断の根拠', Icon: Workflow },
+  { id: 'library', label: 'ライブラリ', Icon: Boxes },
+  { id: 'console', label: '実行状況', Icon: Activity },
 ] as const
-type Page = (typeof pages)[number]['key']
-function current() {
-  return pages.find((p) => location.hash === '#' + p.key)?.key ?? 'builder'
+export type Page = (typeof pages)[number]['id']
+export type Modal = 'about' | 'review' | 'history' | 'examples' | 'packet' | null
+export type Actions = {
+  go: (p: Page) => void
+  show: (m: Modal) => void
+  edit: () => void
+  expanded: boolean
+  expand: (v: boolean) => void
+  panel: boolean
+  drawer: (v: boolean) => void
 }
+function current() {
+  return pages.find((p) => '#' + p.id === location.hash)?.id ?? 'builder'
+}
+
 export default function App() {
-  const s = useStudio()
-  const { job } = s
-  const [page, setPage] = useState<Page>(current)
-  const narrow = useSyncExternalStore(watchWidth, () => narrowScreen.matches)
-  const [device, view] = useState<Device>(narrow ? 'mobile' : 'desktop')
-  const drawerOpen = page === 'builder' && s.drawer && narrow
+  const [loaded, set] = useState<{ lib: Catalog; storage: StockState }>()
+  const [failure, error] = useState('')
+  const [attempt, retry] = useState(0)
   useEffect(() => {
-    if (!drawerOpen) return
-    document.querySelector<HTMLButtonElement>('#inspector .close')?.focus({ preventScroll: true })
-    return () =>
-      document
-        .querySelector<HTMLButtonElement>('[aria-controls="inspector"]')
-        ?.focus({ preventScroll: true })
-  }, [drawerOpen])
-  const [focus, expand] = useState(false)
-  const [dialog, show] = useState<'about' | 'review' | 'rename' | 'history' | null>(null)
-  const [name, rename] = useState('')
+    let live = true
+    error('')
+    loadRegistry()
+      .then(async (lib) => {
+        const storage = await readStock(lib)
+        if (live) set({ lib, storage })
+      })
+      .catch((e) => {
+        if (live)
+          error(
+            e instanceof Error && e.name === 'Error' ? e.message : 'ライブラリを検査できませんでした。',
+          )
+      })
+    return () => {
+      live = false
+    }
+  }, [attempt])
+  if (!loaded)
+    return (
+      <div className="welcome">
+        <img src="./mark.svg" alt="" />
+        <h1>Portolan Studio</h1>
+        <p role="status">{failure || '部品ライブラリの版を照合中…'}</p>
+        {failure && (
+          <button className="primary" onClick={() => retry(attempt + 1)}>
+            <RotateCcw />
+            再試行
+          </button>
+        )}
+      </div>
+    )
+  return <Studio catalog={loaded.lib} storage={loaded.storage} />
+}
+function Studio({ catalog, storage }: { catalog: Catalog; storage: StockState }) {
+  const d = useDirector(catalog, storage)
+  const [page, setPage] = useState<Page>(current)
+  const [modal, show] = useState<Modal>(null)
+  const [expanded, expand] = useState(false)
+  const [panel, drawer] = useState(false)
   const close = () => show(null)
-  function go(key: Page) {
-    close()
+  function go(next: Page) {
+    if (d.phase === 'waiting') return
     expand(false)
-    s.setDrawer(false)
-    setPage(key)
-    location.hash = key
+    drawer(false)
+    close()
+    setPage(next)
+    if (current() !== next || !location.hash) location.hash = next
+  }
+  function edit() {
+    go('builder')
+    drawer(true)
   }
   useEffect(() => {
-    function update() {
+    function sync() {
       setPage(current())
+      if (current() !== 'builder') drawer(false)
       expand(false)
-      close()
-      if (current() !== 'builder') {
-        s.setDrawer(false)
-      }
+      show(null)
     }
-    function key(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
+    function key(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
+        drawer(false)
         expand(false)
-        s.setDrawer(false)
       }
     }
-    window.addEventListener('hashchange', update)
+    window.addEventListener('hashchange', sync)
     window.addEventListener('keydown', key)
     return () => {
-      window.removeEventListener('hashchange', update)
+      window.removeEventListener('hashchange', sync)
       window.removeEventListener('keydown', key)
     }
-  }, [s.setDrawer])
-  useEffect(() => {
-    const timer = window.setTimeout(() => s.setNotice(''), 2700)
-    return () => clearTimeout(timer)
-  }, [s.notice, s.setNotice])
-  const review = () => {
-    if (s.modified) {
-      s.setDrawer(true)
-      s.setNotice('変更を反映するか、構成に戻ってください')
-      return
-    }
-    s.setEdit(undefined)
-    show('review')
-  }
-  function changePage(key: Page) {
-    if (!s.modified) s.setEdit(undefined)
-    go(key)
-  }
-  function builder() {
-    go('builder')
-    s.setDrawer(true)
-  }
-  function next() {
-    if (s.modified) {
-      review()
-      return
-    }
-    if (s.pending) {
-      builder()
-      return
-    }
-    if (!passed(job)) s.validate(job.fault ? 'fix' : 'test')
-    review()
-  }
-  const state = s.pending
-    ? '未反映'
-    : s.downloadable
-      ? '承認済み'
-      : passed(job)
-        ? '検証済み'
-        : job.fault
-          ? '要修正'
-          : '下書き'
+  }, [])
+  const actions = { go, show, edit, expanded, expand, panel, drawer }
   return (
-    <div className={'app' + (focus ? ' focus' : '')}>
+    <div className={'app' + (expanded ? ' expanded' : '')}>
       <header className="top">
-        <button className="brand" onClick={() => changePage('builder')}>
+        <button className="brand" onClick={() => go('builder')}>
           <img src="./mark.svg" alt="" />
           Portolan <span>Studio</span>
         </button>
         <nav>
-          {pages.map(({ key, title, Icon }) => (
-            <button
-              key={key}
-              aria-current={page === key ? 'page' : undefined}
-              onClick={() => changePage(key)}
-            >
+          {pages.map(({ id, label, Icon }) => (
+            <button key={id} aria-current={page === id ? 'page' : undefined} onClick={() => go(id)}>
               <Icon />
-              {title}
+              {label}
             </button>
           ))}
         </nav>
-        <div className="utilities">
-          <button className="icon" aria-label="使い方" title="使い方" onClick={() => show('about')}>
-            <CircleHelp />
+        <div className="group">
+          <button
+            className="help desktop"
+            aria-label="使い方"
+            title="使い方"
+            onClick={() => show('about')}
+          >
+            <LifeBuoy />
+            使い方
           </button>
-          <a className="secondary" href="./architecture.html" target="_blank" rel="noreferrer">
+          <button className="icon mobile" aria-label="使い方" onClick={() => show('about')}>
+            <BookOpen />
+          </button>
+          <a className="help readme" target="_blank" rel="noreferrer" href={repo + '#readme'}>
+            README
+            <ArrowUpRight />
+          </a>
+          <a href="./architecture.html" target="_blank" rel="noreferrer" className="secondary">
             <Network />
             設計図
             <ArrowUpRight />
@@ -162,162 +157,31 @@ export default function App() {
         </div>
       </header>
       {page === 'builder' ? (
-        <main className={'workspace' + (s.drawer ? ' open' : '')}>
-          <div className="curtain" onClick={() => s.setDrawer(false)} />
-          <Inspector s={s} parts={() => changePage('library')} about={() => show('about')} />
-          <div className="workbench" inert={drawerOpen}>
-            <div className="toolbar">
-              <div className="identity">
-                <button
-                  disabled={s.locked || !!s.edit}
-                  onClick={() => {
-                    rename(job.plan.name)
-                    show('rename')
-                  }}
-                  title="サイト名を変更"
-                >
-                  <span>{job.plan.name}</span>
-                  <Pencil />
-                </button>
-                <span className="tag">{state}</span>
-                <small className="origin-text">
-                  {sources[job.source]} · v{job.revision}
-                </small>
-              </div>
-              <div className="devices">
-                {devices.map((d) => (
-                  <button
-                    key={d}
-                    title={deviceTitle[d] + ' ' + widths[d] + ' px'}
-                    aria-label={deviceTitle[d]}
-                    aria-pressed={device === d}
-                    onClick={() => view(d)}
-                  >
-                    <ScreenIcon device={d} />
-                    <span>{deviceTitle[d]}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="tools">
-                {s.history.length > 0 && <HistoryButton s={s} compact onClick={() => show('history')} />}
-                <button
-                  className="icon"
-                  aria-label={focus ? '通常表示に戻す' : 'プレビューを拡大'}
-                  title={focus ? '通常表示に戻す' : 'プレビューを拡大'}
-                  onClick={() => expand(!focus)}
-                >
-                  {focus ? <Minimize2 /> : <Maximize2 />}
-                </button>
-                <button className="secondary" aria-label="書き出し" onClick={review}>
-                  <Download />
-                  <span>書き出し</span>
-                </button>
-              </div>
-            </div>
-            <div className={'surface ' + device}>
-              <Canvas
-                html={s.preview}
-                width={widths[device]}
-                revision={job.revision}
-                target={s.target}
-              />
-              {s.modified && (
-                <span className="draft-note">
-                  {s.editedPlan ? '編集中 ・ 未反映' : '入力を確認してください'}
-                </span>
-              )}
-            </div>
-            <div className="workflow">
-              <button
-                className="secondary mobile"
-                aria-controls="inspector"
-                aria-expanded={drawerOpen}
-                onClick={() => s.setDrawer(true)}
-              >
-                <SlidersHorizontal />
-                依頼・編集
-              </button>
-              <button
-                className="status"
-                title="実行コンソールを開く"
-                onClick={() => changePage('console')}
-              >
-                <Activity className="accent" />
-                <b>検証状況</b>
-                {devices.map((d) => (
-                  <span
-                    key={d}
-                    className={
-                      s.status[d] === '完了' ? 'accent' : s.status[d] === '要修正' ? 'error' : ''
-                    }
-                  >
-                    <i />
-                    {deviceTitle[d]}{' '}
-                    {s.status[d] === '実行可' ? '未検証' : s.status[d] === '完了' ? '合格' : s.status[d]}
-                  </span>
-                ))}
-                <ChevronRight />
-              </button>
-              <button className="primary" disabled={s.busy} onClick={next}>
-                <CtaIcon s={s} />
-                {nextText(s)}
-              </button>
-            </div>
-          </div>
-        </main>
+        <Builder d={d} a={actions} />
       ) : (
         <main className="scroll" key={page}>
-          {page === 'compare' ? (
-            <Compare
-              s={s}
-              builder={() => {
-                go('builder')
-                if (s.pending) s.setDrawer(true)
-              }}
-            />
-          ) : page === 'library' ? (
-            <Library s={s} builder={builder} />
+          {page === 'library' ? (
+            <Atlas d={d} a={actions} />
+          ) : page === 'compare' ? (
+            <Decisions d={d} a={actions} />
           ) : (
-            <ConsolePage s={s} review={review} builder={builder} history={() => show('history')} />
+            <Console d={d} a={actions} />
           )}
         </main>
       )}
-      {dialog === 'history' && <VersionPicker s={s} close={close} applied={() => go('builder')} />}
-      {dialog === 'about' && (
-        <Dialog title="Portolan Studio の使い方" close={close}>
-          <About />
-        </Dialog>
+      {modal === 'about' && <Help close={close} />}
+      {modal === 'packet' && <Packet d={d} a={actions} />}
+      {modal === 'review' && <Review d={d} a={actions} />}
+      {modal === 'history' && <History d={d} a={actions} />}
+      {modal === 'examples' && <Briefs d={d} a={actions} />}
+      {!!d.notice && !modal && (
+        <div role="status" className="toast">
+          {d.notice}
+        </div>
       )}
-      {dialog === 'review' && (
-        <Dialog title="検証・承認・書き出し" close={close}>
-          <Review s={s} returnToBuilder={builder} />
-        </Dialog>
-      )}
-      {dialog === 'rename' && (
-        <Dialog title="サイト名を変更" close={close}>
-          <form
-            className="editform"
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (name.trim()) {
-                s.update({ ...job.plan, name: name.trim() }, 'サイト名を更新しました')
-                close()
-              }
-            }}
-          >
-            <label>
-              サイト名
-              <input value={name} maxLength={36} onChange={(e) => rename(e.target.value)} autoFocus />
-            </label>
-            <button className="primary" disabled={!name.trim()}>
-              変更を反映
-            </button>
-          </form>
-        </Dialog>
-      )}
-      {s.notice && !dialog && (
-        <div className="toast" role="status">
-          {s.notice}
+      {d.phase === 'waiting' && !modal && (
+        <div role="status" className="toast">
+          Astra の応答待ち <button onClick={d.cancel}>キャンセル</button>
         </div>
       )}
     </div>

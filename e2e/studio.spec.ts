@@ -1,326 +1,375 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
-const click = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
-async function openEditor(page: Page) {
-  if (!(await page.locator('aside').isVisible())) await click(page, '依頼・編集')
-}
-async function capture(page: Page, mobile: boolean, slug: string) {
-  if (!process.env.CAPTURE) return
-  await page.waitForTimeout(300)
-  await page.screenshot({ path: 'public/screens/' + slug + (mobile ? '-mobile' : '') + '.png' })
-}
-test.beforeEach(async ({ page }) => {
+import { createHash } from 'node:crypto'
+import { button, capture, click, panel, ready, site, pick, noOverflow } from './support'
+import { registryURL, libraryDigest } from '../src/director/registry'
+import { model } from '../src/director/contracts'
+import { briefOf, cases, matchRecording, replay } from '../src/director/replay'
+const live = !!process.env.STUDIO_URL
+const failures = new WeakMap<Page, string[]>()
+test.beforeEach(async ({ page: p, baseURL }) => {
   const errors: string[] = []
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(m.text())
+  failures.set(p, errors)
+  const origin = new URL(baseURL!).origin
+  p.on('pageerror', (e) => errors.push(e.message))
+  p.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text().slice(0, 150))
   })
-  page.on('request', (req) => {
+  p.on('request', (req) => {
+    if (!/^https?:/.test(req.url())) return
+    const url = new URL(req.url())
     if (
-      /^https?:/.test(req.url()) &&
-      new URL(req.url()).origin !== new URL(page.url() === 'about:blank' ? req.url() : page.url()).origin
+      req.method() !== 'GET' ||
+      url.search.includes('依頼') ||
+      url.pathname.includes('/api/') ||
+      (url.origin !== origin &&
+        ![registryURL + 'library.json', registryURL + 'surface.css'].includes(req.url()))
     )
-      errors.push('External request')
+      errors.push('Unexpected ' + req.method() + ' ' + req.url())
   })
-  await page.goto('./')
-  await expect(page.frameLocator('.surface iframe').locator('h1')).toContainText('灯台')
-  await expect(page.getByLabel('生成方式')).toHaveCount(0)
-  await expect(page.locator('body')).toBeVisible()
-  errorsByPage.set(page, errors)
+  await p.goto('./')
+  await ready(p, 1)
+  await expect(site(p).locator('h1')).toContainText('灯台')
 })
-const errorsByPage = new WeakMap<Page, string[]>()
-test.afterEach(({ page }) => {
-  expect(errorsByPage.get(page)).toEqual([])
-})
-test('依頼 → 生成 → 編集 → 2幅で検証 → 承認 → 保存 → 再編集', async ({ page, isMobile }, info) => {
-  const preview = page.frameLocator('.surface iframe')
-  await capture(page, isMobile, 'builder')
-  await click(page, 'PC')
-  await expect(preview.locator('html')).toHaveJSProperty('clientWidth', 1200)
-  await click(page, 'スマホ')
-  await expect(preview.locator('html')).toHaveJSProperty('clientWidth', 390)
-  await openEditor(page)
-  await page.getByLabel('サンプルを選択').selectOption('1')
-  await click(page, '構成を生成')
-  await expect(preview.locator('h1')).toContainText('焙煎')
-  await expect(preview.locator('#pricing')).toContainText('3,500円')
-  await openEditor(page)
-  await click(page, 'ヒーロー')
-  await page.getByRole('textbox', { name: '見出し', exact: true }).fill('木陰で焙煎。')
-  await click(page, '変更を反映')
-  await expect(preview.locator('h1')).toHaveText('木陰で焙煎。')
-  await click(page, 'レイアウトを検証')
-  const dialog = page.getByRole('dialog')
-  await expect(dialog).toContainText('実測幅 390 px')
-  await expect(dialog).toContainText('実測幅 1200 px')
-  await click(page, 'v3 を承認')
-  const download = page.waitForEvent('download')
-  await click(page, 'HTML を保存')
-  const path = info.outputPath('page.html')
-  await (await download).saveAs(path)
-  expect(await readFile(path, 'utf8')).toContain('木陰で焙煎。')
-  const offline = await page.context().newPage()
-  await offline.goto(pathToFileURL(path).href)
-  await expect(offline.locator('h1')).toHaveText('木陰で焙煎。')
-  await offline.locator('#hero a').click()
-  await offline.locator('#cta summary').click()
-  await expect(offline.locator('#cta p').last()).toContainText('予約や送信は行いません')
-  await offline.close()
-  const json = page.waitForEvent('download')
-  await click(page, '記録を保存')
-  const audit = JSON.parse(await readFile(await (await json).path(), 'utf8'))
-  expect(audit).toMatchObject({ approved: 3, source: 'demo', revision: 3 })
-  await click(page, '閉じる')
-  await click(page, '木立珈琲舎')
-  await page.getByRole('textbox', { name: 'サイト名', exact: true }).fill('森の学校')
-  await click(page, '変更を反映')
-  await click(page, '書き出し')
-  await expect(dialog).toContainText('まだ検証していません')
-  await expect(dialog.getByText('HTML を保存')).toHaveCount(0)
-})
-test('ライブラリで検索・操作・追加、並べ替えと取り外し', async ({ page, isMobile }) => {
-  await click(page, 'ライブラリ')
-  await expect(page.locator('.gallery .component')).toHaveCount(7)
-  await capture(page, isMobile, 'library')
-  await page.getByLabel('部品を検索').fill('FAQ')
-  await click(page, '試す')
-  const part = page.frameLocator('.demo-part iframe')
-  await part.locator('summary').first().click()
-  await expect(part.locator('details[open] p')).toBeVisible()
-  await click(page, '閉じる')
-  await click(page, '追加')
-  await openEditor(page)
-  await expect(page.locator('.row')).toHaveCount(6)
-  await click(page, 'よくある質問')
-  await click(page, '上へ')
-  await openEditor(page)
-  await expect(page.locator('.row').nth(3)).toContainText('よくある質問')
-  await click(page, 'よくある質問')
-  await click(page, 'ページから外す')
-  await openEditor(page)
-  await expect(page.locator('.row')).toHaveCount(5)
-})
-test('スマホだけ実測で失敗し、再試行、修正後に承認可能', async ({ page, isMobile }) => {
-  await click(page, 'コンソール')
-  await click(page, '不具合を再現')
-  await expect(page.locator('.results')).toContainText('横幅が')
-  await expect(page.locator('.bounds')).toContainText('67 px 超過')
-  await expect(page.locator('.results .panel').first()).toContainText('完了')
-  await expect(page.locator('.step').nth(4)).toContainText('待機中')
-  await capture(page, isMobile, 'console')
-  await click(page, '同じ版で再試行')
-  await expect(page.locator('.pagehead')).toContainText('検証 2 回')
-  await expect(page.locator('.results')).toContainText('要修正')
-  await page.locator('.reproduce').getByText('修正して再検証').click()
-  await expect(page.locator('.step').nth(4)).toContainText('承認待ち')
-  await expect(page.locator('.bounds')).toContainText('修正後の超過 0 px')
-  await click(page, '内容を承認')
-  await click(page, 'v3 を承認')
-  await expect(page.getByRole('dialog')).toContainText('承認済み')
-})
-test('自由記述の反映と入力不足からの復帰', async ({ page }) => {
-  await openEditor(page)
-  await page.locator('#request').fill('a')
-  await click(page, '構成を生成')
-  await expect(page.getByRole('alert')).toContainText('5〜500')
-  await page
-    .locator('#request')
-    .fill('帆船クルーズ。17時出発。大人3900円、FAQも掲載、問い合わせが目的。')
-  await click(page, '夕暮れ')
-  await click(page, '構成を生成')
-  const preview = page.frameLocator('.surface iframe')
-  await expect(preview.locator('#pricing')).toContainText('3,900円')
-  await expect(preview.locator('#schedule')).toContainText('17:00')
-  await expect(preview.locator('#hero a')).toContainText('問い合わせる')
-  await click(page, 'レイアウトを検証')
-  await expect(page.getByRole('dialog')).toContainText('内容の最終確認')
-})
+test.afterEach(async ({ page }) => expect(failures.get(page)).toEqual([]))
 
-test('設計図と失敗例の切り替え・コンソールへの導線', async ({ page }) => {
-  const href = await page.getByRole('link', { name: '設計図' }).getAttribute('href')
-  await page.goto(href!)
-  await click(page, 'データフロー')
-  await expect(page.getByText('Zod で Plan を検査')).toBeVisible()
-  await click(page, 'スマホで失敗')
-  await expect(page.getByText('承認と出力は保留')).toBeVisible()
-  await expect(page).toHaveURL(/architecture\.html#data-error$/)
-  await page.reload()
-  await expect(page.getByText('Zod で Plan を検査')).toBeVisible()
-  await expect(page.getByText('承認と出力は保留')).toBeVisible()
-  await expect(page.locator('html')).toHaveJSProperty('scrollWidth', page.viewportSize()!.width)
-  if (process.env.CAPTURE)
-    await page.screenshot({
-      path: '.artifacts/design-' + page.viewportSize()!.width + '.png',
-      fullPage: true,
-    })
-  await page.getByRole('link', { name: /コンソールで/ }).click()
-  await expect(page.locator('h1')).toHaveText('実行コンソール')
-})
-
-test('保存済みの AI 案とデモを比較し、依頼を優先した案だけを承認できる', async ({
-  page,
-  isMobile,
+test('prompt → price change → create → stock → reuse → approve → offline HTML', async ({
+  page: p,
 }, info) => {
-  const requests: string[] = []
-  page.on('request', (r) => {
-    if (r.url().includes('/api/') || r.method() !== 'GET') requests.push(r.url())
+  await noOverflow(p)
+  await capture(p, 'builder')
+  await click(p, 'PC')
+  await expect(site(p).locator('html')).toHaveJSProperty('clientWidth', 1200)
+  await click(p, 'スマホ')
+  await expect(site(p).locator('html')).toHaveJSProperty('clientWidth', 390)
+  if (info.project.name === 'desktop') await click(p, 'PC')
+  await click(p, '拡大表示')
+  await expect(p.locator('.top')).toBeHidden()
+  await click(p, '通常表示')
+  await panel(p)
+  const input = p.locator('#request')
+  await input.fill((await input.inputValue()).replace('2,400', '3,100').replace('1,200', '900'))
+  await expect(button(p, '設計を再生')).toBeEnabled()
+  await click(p, '設計を再生')
+  await ready(p, 2)
+  await expect(site(p).locator('#part-3')).toContainText('3,100円')
+  await panel(p)
+  await click(p, '親子の合計料金を比べたい')
+  await ready(p, 3)
+  const fares = site(p).locator('[data-part="party-fares"]')
+  await expect(fares).toBeInViewport()
+  await expect(fares.locator('.option:visible')).toContainText('4,000円')
+  await fares.locator('.choice').last().click()
+  await expect(fares.locator('.option:visible')).toContainText('8,000円')
+  await capture(p, 'change')
+  await click(p, '判断の根拠')
+  await expect(p.locator('.choices-list')).toContainText('新規設計')
+  await expect(p.locator('.registry-line')).toContainText(
+    live ? 'GitHub の正本と照合済み' : 'ローカル版',
+  )
+  await capture(p, 'compare')
+  await p.locator('.decision').nth(1).getByText('表示位置へ').click()
+  await expect(fares).toBeInViewport()
+  await panel(p)
+  await click(p, '別の企画でこの部品を使う')
+  await ready(p, 4)
+  await expect(site(p).locator('h1')).toContainText('夕陽')
+  await expect(fares.locator('.option:visible')).toContainText('9,600円')
+  await click(p, '判断の根拠')
+  await expect(p.locator('.choices-list')).toContainText('ストックから再利用')
+  await click(p, 'サイト生成')
+  await expect(site(p).locator('#hero')).toBeVisible()
+  await site(p).locator('#hero .action').click()
+  await expect(site(p).locator('#cta')).toBeInViewport()
+  await site(p).locator('#cta summary').click()
+  await expect(site(p).locator('details.finish p')).toContainText('架空')
+  await click(p, '承認・書き出し')
+  await expect(button(p, 'HTML を保存')).toHaveCount(0)
+  await click(p, 'v4 を承認')
+  await capture(p, 'review')
+  const [log] = await Promise.all([p.waitForEvent('download'), click(p, '記録を保存')])
+  const record = JSON.parse(await readFile(await log.path(), 'utf8'))
+  expect(record.approved).toBe(4)
+  expect(record.origin).toBe('recorded')
+  expect(record.registry.hash).toEqual(libraryDigest)
+  expect(record.result.directive.model).toEqual(model)
+  expect(record.result.usedStock).toEqual(['party-fares'])
+  expect(record.reports.mobile.choices).toBe(3)
+  const [download] = await Promise.all([p.waitForEvent('download'), click(p, 'HTML を保存')])
+  const html = await readFile(await download.path(), 'utf8')
+  expect(createHash('sha256').update(html).digest('hex')).toBe(record.hash)
+  expect(html).toContain('data:image/jpeg;base64,')
+  expect(html).not.toMatch(/<script|https?:|<form/i)
+  const local = await p.context().newPage()
+  const remote: string[] = []
+  local.on('request', (r) => {
+    if (/^https?:/.test(r.url())) remote.push(r.url())
   })
-  await click(page, 'AI生成例')
-  await expect(page.locator('.comparison')).toContainText('保存済みの出力')
-  const preview = page.frameLocator('.example-canvas iframe')
-  await expect(preview.locator('h1')).toHaveText('親子で楽しむ灯台の旅')
-  await capture(page, isMobile, 'compare')
-  await click(page, 'ルールのみ')
-  await expect(preview.locator('h1')).toContainText('海と空のあいだ')
-  await click(page, 'AI 案')
-  await expect(page.locator('.decision').last()).toContainText('参加を申し込む')
-  await expect(preview.locator('#hero .action')).toHaveText('ツアーを予約')
-  await page.getByText('生成時の入力・出力を見る').click()
-  await expect(page.locator('.recording-data pre')).toContainText('SystemLanguageModel')
-  await page.getByRole('button', { name: /コーヒー焙煎/ }).click()
-  await expect(preview.locator('#pricing')).toContainText('3,500円')
-  await page.getByRole('button', { name: /帆船クルーズ/ }).click()
-  await expect(preview.locator('#schedule')).toContainText('17:00')
-  await page.getByRole('button', { name: /万華鏡づくり/ }).click()
-  await expect(preview.locator('#hero .action')).toHaveText('工房に相談する')
-  await click(page, 'この AI 案を編集')
-  await expect(page.frameLocator('.surface iframe').locator('h1')).toHaveText('光と海の芸術教室')
-  await click(page, 'レイアウトを検証')
-  await expect(page.getByRole('dialog')).toContainText('保存済みの AI 案')
-  await click(page, 'v2 を承認')
-  const saved = page.waitForEvent('download')
-  await click(page, '記録を保存')
-  const path = info.outputPath('check.json')
-  await (await saved).saveAs(path)
-  const job = JSON.parse(await readFile(path, 'utf8'))
-  expect(job).toMatchObject({
-    source: 'recorded',
-    recording: { proposal: { action: '問い合わせる' } },
-    plan: { action: '工房に相談する' },
-    approved: 2,
-  })
-  await click(page, '閉じる')
-  await openEditor(page)
-  await click(page, 'デモで再生成')
-  await expect(page.frameLocator('.surface iframe').locator('h1')).toContainText('シーグラス')
-  await click(page, 'コンソール')
-  await expect(page.locator('.pagehead')).toContainText('ルールベースのデモ')
-  await expect(page.locator('.pipeline .recording-data')).toHaveCount(0)
-  expect(requests).toEqual([])
+  expect(download.suggestedFilename()).toBe('portolan-v4.html')
+  const saved = info.outputPath(download.suggestedFilename())
+  await download.saveAs(saved)
+  await local.goto(pathToFileURL(saved).href)
+  await expect(local.locator('h1')).toContainText('夕陽')
+  await local.locator('.choice').last().click()
+  await expect(local.locator('.option:visible')).toContainText('13,200円')
+  expect(
+    await local.evaluate(() => Array.from(document.images, (i) => i.naturalWidth > 0).every(Boolean)),
+  ).toBe(true)
+  expect(remote).toEqual([])
+  await local.close()
+  await click(p, '閉じる')
+  await p.reload()
+  await ready(p, 1)
+  await click(p, 'ライブラリ')
+  await expect(p.locator('.library-info')).toContainText('ストック 1 件')
+  await expect(p.locator('.component').first()).toContainText('人数別の合計料金')
 })
 
-test('変更のプレビュー・タブ移動・履歴復元で古い検証と承認が残らない', async ({ page, isMobile }) => {
-  await click(page, 'レイアウトを検証')
-  await click(page, 'v1 を承認')
-  await click(page, '閉じる')
-  await openEditor(page)
-  await click(page, '参加料金')
-  const field = page.getByLabel('項目1の説明')
-  await field.fill('7,800円')
-  const preview = page.frameLocator('.surface iframe')
-  await expect(preview.locator('#pricing')).toContainText('7,800円')
-  if (isMobile) await click(page, '編集パネルを閉じる')
-  await click(page, 'コンソール')
-  await expect(page.locator('.step').last()).toContainText('待機中')
-  await click(page, '編集中の部品へ')
-  await expect(field).toHaveValue('7,800円')
-  await click(page, '変更を反映')
-  await click(page, '版履歴')
-  const modal = page.getByRole('dialog')
-  await expect(modal).toContainText('参加料金の内容')
-  await expect(modal).toContainText('承認済み')
-  await click(page, 'v1 を復元')
-  await expect(preview.locator('#pricing')).toContainText('2,400円')
-  await click(page, '書き出し')
-  await expect(modal).toContainText('v3')
-  await expect(modal).toContainText('まだ検証していません')
-  await expect(modal.getByText('HTML を保存')).toHaveCount(0)
-  await click(page, '閉じる')
-  await click(page, 'レイアウトを検証')
-  await click(page, 'v3 を承認')
-})
-
-test('会場や料金が未定のときの確認とページ内リンク・FAQの動作', async ({ page, isMobile }) => {
-  await openEditor(page)
-  await page
-    .locator('#request')
-    .fill('親子の灯台見学。8/2 13:00〜15:00。参加費は未定。集合場所は調整中。FAQを最後に。')
-  await click(page, '構成を生成')
-  const preview = page.frameLocator('.surface iframe')
-  await expect(preview.locator('#schedule')).toContainText('8月2日 13:00〜15:00')
-  await preview.locator('#faq summary').first().click()
-  await expect(preview.locator('#faq details[open] p')).toBeVisible()
-  await preview.locator('#hero a').click()
-  await expect(preview.locator('#cta')).toBeInViewport()
-  await click(page, 'レイアウトを検証')
-  const dialog = page.getByRole('dialog')
-  await expect(dialog.locator('.toverify li')).toHaveCount(2)
-  await expect(dialog).toContainText('開閉部品4件')
-  if (isMobile) await expect(dialog).toBeInViewport()
-})
-
-test('画面が狭くても制作画面・生成例・コンソールで横にあふれない', async ({ page, isMobile }) => {
-  for (const width of isMobile ? [320, 360, 390, 430] : [801, 960, 1024, 1280]) {
-    await page.setViewportSize({ width, height: 800 })
-    for (const name of ['ビルダー', 'AI生成例', 'ライブラリ', 'コンソール']) {
-      await click(page, name)
-      const geometry = await page.evaluate(() =>
-        [document.documentElement, document.querySelector('.top')!, document.querySelector('main')!].map(
-          (el) => el.scrollWidth - el.clientWidth,
-        ),
-      )
-      expect(Math.max(...geometry), name + ' ' + width).toBeLessThanOrEqual(1)
-    }
-  }
-})
-
-test('連続入力をしてもブラウザの戻る・進むがプレビューの履歴に阻まれない', async ({
-  page,
-  isMobile,
+test('mobile overflow blocks approval, records retry and restores an earlier version with no approval', async ({
+  page: p,
 }) => {
-  await click(page, 'ライブラリ')
-  await click(page, 'ビルダー')
-  await openEditor(page)
-  await click(page, 'ヒーロー')
-  const size = await page.evaluate(() => history.length)
-  const field = page.getByRole('textbox', { name: '見出し', exact: true })
-  await field.fill('岬')
-  await field.pressSequentially('2345', { delay: 60 })
-  await click(page, '変更を反映')
-  const preview = page.frameLocator('.surface iframe').locator('h1')
-  await expect(preview).toHaveText('岬2345')
-  if (isMobile) await expect(page.locator('.origin-text')).toHaveText('デモ · v2')
-  expect(await page.evaluate(() => history.length)).toBe(size)
-  await page.evaluate(() => history.back())
-  await expect(page.locator('h1')).toHaveText('コンポーネントライブラリ')
-  await page.evaluate(() => history.forward())
-  await expect(preview).toHaveText('岬2345')
+  await click(p, '承認・書き出し')
+  await click(p, 'v1 を承認')
+  await click(p, '閉じる')
+  await click(p, '実行状況を開く')
+  await click(p, '不具合を再現')
+  await expect(p.locator('.check-result').last()).toContainText('67 px 超過')
+  await expect(p.locator('.check-result').first()).toContainText('合格')
+  await expect(button(p, '承認・書き出し')).toHaveCount(0)
+  await capture(p, 'console')
+  await click(p, '同じ版で再試行')
+  await expect(p.locator('.pagehead')).toContainText('検証 2 回')
+  await expect(p.locator('.check-result').last()).toContainText('67 px 超過')
+  await click(p, '正本に戻して再検証')
+  await expect(p.locator('.check-result').last()).toContainText('修正後の超過 0 px')
+  await expect(button(p, '承認・書き出し')).toBeEnabled()
+  await click(p, '版履歴')
+  await click(p, 'v1')
+  await click(p, 'v1 を復元')
+  await ready(p, 4)
+  await click(p, '承認・書き出し')
+  await expect(button(p, 'v4 を承認')).toBeEnabled()
+  await expect(button(p, 'HTML を保存')).toHaveCount(0)
+  await click(p, '修正を依頼')
+  await expect(p.locator('#request')).toBeVisible()
+  await expect(p.getByLabel('現在の案を引き継ぐ')).toBeChecked()
+  await click(p, '現在の依頼に戻す')
 })
 
-test('承認前の掲載値から部品を開き、依頼との差を確認して記録に残す', async ({ page, isMobile }) => {
-  await openEditor(page)
-  await page.getByLabel('サンプルを選択').selectOption('1')
-  await click(page, '構成を生成')
-  await click(page, 'レイアウトを検証')
-  const dialog = page.getByRole('dialog')
-  await expect(dialog.locator('.publish-values')).toContainText('3,500円')
-  await expect(dialog.locator('.publish-values strong')).toHaveCount(0)
-  await click(page, '参加料金を修正')
-  await expect(page.getByLabel('項目1の説明')).toHaveValue('3,500円')
-  await page.getByLabel('項目1の説明').fill('4,200円')
-  await click(page, '変更を反映')
-  await click(page, 'レイアウトを検証')
-  await expect(dialog.locator('.publish-values strong')).toContainText('依頼の指定 ・ お一人 3,500円')
-  await expect(dialog.getByRole('button', { name: '参加料金を修正' })).toContainText('4,200円')
-  await capture(page, isMobile, 'review')
-  await click(page, 'v3 を承認')
-  const download = page.waitForEvent('download')
-  await click(page, '記録を保存')
-  const audit = JSON.parse(await readFile(await (await download).path(), 'utf8'))
-  expect(audit.review.fields[0]).toMatchObject({
-    kind: 'pricing',
-    value: 'お一人 4,200円',
-    requested: 'お一人 3,500円',
-  })
+test('rebuilds an extracted example, stores only the structure, reuses it and adds a missing part', async ({
+  page: p,
+}) => {
+  await click(p, 'ライブラリ')
+  await click(p, '参考サイトを追加')
+  await click(p, '自作の見本を読み込む')
+  await click(p, '構造を抽出')
+  await expect(p.locator('dialog pre')).toContainText('article(img,time,h2,details(summary,p))')
+  await expect(p.locator('dialog pre')).not.toContainText('朝の木立')
+  await capture(p, 'source')
+  await click(p, '写真教室の設計を再生')
+  await ready(p, 2)
+  const cards = site(p).locator('[data-part="slot-photo-tips"]')
+  await expect(cards.locator('img')).toHaveCount(2)
+  await cards.locator('summary').first().click()
+  await expect(cards.locator('details p').first()).toBeVisible()
+  await expect(cards.locator('details p').last()).toBeHidden()
+  await capture(p, 'generated')
+  await click(p, '判断の根拠')
+  await expect(p.locator('.choices-list')).toContainText('参考から再構成')
+  await expect(p.locator('.choices-list')).toContainText('山の手帖')
+  await click(p, 'サイト生成')
+  await panel(p)
+  await click(p, '野鳥観察会で再利用する')
+  await ready(p, 3)
+  await expect(cards).toContainText('昼の回')
+  await site(p).locator('.choice').last().click()
+  await expect(site(p).locator('.option:visible')).toContainText('前回の観察ノート')
+  const saved = await p.evaluate(() => localStorage.getItem('portolan-recipes-v1')!)
+  expect(JSON.parse(saved)).toHaveLength(2)
+  expect(saved).not.toMatch(/朝の木立|岬の写真教室|森の聴き歩き|参加費|3,200|1,600/)
+  await click(p, '判断の根拠')
+  await expect(p.locator('.choices-list')).toContainText('ストックから再利用')
+  await expect(p.locator('.choices-list')).toContainText('新規設計')
+  await click(p, 'ライブラリ')
+  await expect(p.locator('.library-info')).toContainText('ストック 2 件')
+  await click(p, '参考元 11')
+  await expect(p.locator('.ref-card')).toHaveCount(11)
+  await p.getByRole('searchbox').fill('山の手帖')
+  await expect(p.locator('.ref-card')).toHaveCount(1)
+})
+
+test('exercises all stock examples, library browsing, preview and component export', async ({
+  page: p,
+}) => {
+  await panel(p)
+  await click(p, '依頼例を選ぶ')
+  await expect(p.locator('.sample-list button')).toHaveCount(8)
+  await noOverflow(p)
+  await click(p, '閉じる')
+  await pick(p, '珈琲焙煎')
+  await site(p).locator('.choice').last().click()
+  await expect(site(p).locator('.option:visible')).toContainText('4,200円')
+  await site(p).locator('.qa summary').first().click()
+  await expect(site(p).locator('.qa details p').first()).toBeVisible()
+  await panel(p)
+  await click(p, '陶芸の2コースにも応用')
+  await ready(p, 3)
+  await expect(site(p).locator('h1')).toContainText('土')
+  await click(p, '判断の根拠')
+  await expect(p.locator('.choices-list')).toContainText('ストックから再利用')
+  await click(p, 'サイト生成')
+  await pick(p, 'ガラス工房')
+  const process = site(p).locator('[data-part="craft-steps"]')
+  await process.locator('summary').nth(1).click()
+  await expect(process.locator('details[open] img')).toBeVisible()
+  await pick(p, '森林散策')
+  await expect(site(p).locator('[data-part="weather-pair"]')).toContainText('雨')
+  await pick(p, '親子の料金')
+  await click(p, 'ライブラリ')
+  await expect(p.locator('.library-info')).toContainText('ストック 4 件')
+  await expect(p.locator('.component .canvas iframe')).toHaveCount(14)
+  await capture(p, 'library')
+  await p.getByRole('searchbox').fill('GOV.UK')
+  await expect(p.locator('.component').first()).toContainText('体験コースの切り替え')
+  await click(p, '体験コースの切り替えを試す')
+  await p.frameLocator('dialog iframe').locator('.choice').nth(1).click()
+  await expect(p.frameLocator('dialog iframe').locator('.option:visible')).toContainText('4,200')
+  const [json] = await Promise.all([p.waitForEvent('download'), click(p, '定義 JSON')])
+  expect(JSON.parse(await readFile(await json.path(), 'utf8')).basis).toBe('uk-tabs')
+  const [html] = await Promise.all([p.waitForEvent('download'), click(p, '部品 HTML を保存')])
+  expect(await readFile(await html.path(), 'utf8')).toContain('data-part="course-switch"')
+  await click(p, '閉じる')
+  await click(p, '実写 15')
+  await expect(p.locator('.photo-card')).toHaveCount(15)
+  await click(p, '参考元 10')
+  await p.getByRole('searchbox').fill('Tabs')
+  await p.locator('.ref-card summary').click()
+  await expect(p.locator('.ref-card pre')).toContainText('ul(')
+  await click(p, '再利用例を開く')
+  await ready(p)
+  await expect(site(p).locator('h1')).toContainText('一杯')
+})
+
+test('free input, inert HTML, matched ticket, malformed and novel imported response', async ({
+  page: p,
+}) => {
+  await click(p, 'ライブラリ')
+  await click(p, '参考サイトを追加')
+  await p.getByLabel('出典 URL').fill('https://example.org/fictional/')
+  await p
+    .getByLabel('部品の HTML')
+    .fill(
+      '<section><h2>Original marker</h2><script>unsafe()</script><img src="https://test.invalid/image"><div onclick="unsafe()"><p>Hidden original</p></div></section>',
+    )
+  await p.getByRole('checkbox').check()
+  await click(p, '構造を抽出')
+  await expect(p.locator('dialog pre')).toHaveText('section(h2,img,div(p))')
+  await click(p, 'この構造で新しい依頼を書く')
+  await expect(p.locator('#request')).toBeVisible()
+  await p.locator('#request').fill('架空の手仕事展。参考の並びで2つの手法を大きな写真で見せたい。')
+  await click(p, 'Astra に依頼')
+  await expect(button(p, '連携を開始')).toHaveCount(0)
+  await expect(button(p, 'Codex に送信')).toHaveCount(0)
+  const [packet] = await Promise.all([p.waitForEvent('download'), click(p, '依頼を保存')])
+  const prompt = await readFile(await packet.path(), 'utf8')
+  expect(prompt).not.toMatch(/unsafe|example.org|Original marker|test.invalid|Hidden original/)
+  const context = JSON.parse(prompt.split('\n').at(-1)!)
+  const sample = cases.find((c) => c.id === 'pottery')!
+  const directive = replay(matchRecording(briefOf(sample))!, [])
+  const draft = directive.create[0].recipe
+  draft.id = 'test-handwork'
+  draft.name = '検証用の制作手法'
+  draft.basis = context.requestedReference
+  draft.tree = [
+    'stack',
+    ['intro', 'eyebrow', 'heading', 'body'],
+    ['pair', ['each', ['panel', 'media', 'label', 'note', 'text']]],
+  ]
+  directive.project = '検証用の架空展'
+  directive.sections[1].use = draft.id
+  const typed = p.locator('dialog textarea')
+  await typed.fill(JSON.stringify({ ticket: crypto.randomUUID(), directive }))
+  await click(p, '回答を検査して生成')
+  await expect(p.locator('dialog [role=alert]')).toContainText('別の依頼')
+  await typed.fill(
+    JSON.stringify({ ticket: context.ticket, directive: { ...directive, model: 'wrong' } }),
+  )
+  await click(p, '回答を検査して生成')
+  await expect(p.locator('dialog [role=alert]')).toContainText('model')
+  expect(await p.evaluate(() => localStorage.getItem('portolan-recipes-v1'))).toBeNull()
+  await p
+    .getByLabel('回答ファイル')
+    .setInputFiles({
+      name: 'answer.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ ticket: context.ticket, directive })),
+    })
+  await click(p, '回答を検査して生成')
+  await ready(p, 2)
+  await expect(site(p).locator('[data-part="test-handwork"] img')).toHaveCount(2)
+  await click(p, '判断の根拠')
+  await expect(p.locator('.pagehead')).toContainText('回答を読込')
+  await expect(p.locator('.audit')).toContainText('認証していません')
+  await click(p, 'サイト生成')
+  await panel(p)
+  await click(p, '追加の依頼を書く')
+  await p.locator('#request').fill('色合いを変え、会場と参加条件は残してください。')
+  await click(p, 'Astra に依頼')
+  const updated = JSON.parse((await p.locator('dialog pre').textContent())!.split('\n').at(-1)!)
+  expect(updated.previous.project).toBe('検証用の架空展')
+  expect(updated.recipes.some((item: { id: string }) => item.id === draft.id)).toBe(true)
+})
+
+test('attaching a pinned source preserves the request and all structured constraints', async ({
+  page: p,
+}) => {
+  await panel(p)
+  await click(p, '新しい依頼を書く')
+  const copy = '海辺の小さな道具店の架空サイト。コースごとの使い方を見比べたい。'
+  await p.locator('#request').fill(copy)
+  await click(p, '参考元を添える')
+  await p.getByRole('searchbox').fill('Tabs')
+  await click(p, 'この構造を参考に依頼')
+  await expect(p.locator('#request')).toHaveValue(copy)
+  await expect(p.locator('.reference-tag')).toContainText('GOV.UK / Tabs')
+  await click(p, 'Astra に依頼')
+  const ctx = JSON.parse((await p.locator('dialog pre').textContent())!.split('\n').at(-1)!)
+  expect(ctx.requestedReference).toBe('uk-tabs')
+  expect(ctx.brief).toEqual(copy)
+  expect(ctx.references.filter((r: { id: string }) => r.id === 'uk-tabs')).toHaveLength(1)
+  await click(p, '閉じる')
+  await click(p, '現在の依頼に戻す')
+})
+test('architecture works offline, switches examples, explains failures and links to the implementation', async ({
+  page: p,
+}) => {
+  const [doc] = await Promise.all([
+    p.waitForEvent('popup'),
+    p.getByRole('link', { name: '設計図' }).click(),
+  ])
+  await doc.waitForLoadState('load')
+  const assertWidth = async () =>
+    expect(await doc.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(
+      true,
+    )
+  await assertWidth()
+  await expect(doc.locator('#reason')).toContainText('写真カード')
+  await doc.getByRole('button', { name: '野鳥観察会' }).click()
+  await expect(doc.locator('#newpart')).toContainText('参加回数')
+  await doc.getByRole('button', { name: '親子料金' }).click()
+  await expect(doc.locator('#reason')).toContainText('暗算')
+  await doc.getByRole('button', { name: '失敗例を見る' }).click()
+  await expect(doc.locator('#gate')).toContainText('67 px')
+  await doc.getByRole('button', { name: '合格時に戻す' }).click()
+  await doc.getByRole('button', { name: 'データフロー' }).click()
+  await expect(doc.locator('#tech')).toBeVisible()
+  await expect(doc).toHaveURL(/architecture.html#tech$/)
+  await assertWidth()
+  await doc.getByRole('button', { name: '設計判断と制約' }).click()
+  await expect(doc.locator('#why')).toBeVisible()
+  await assertWidth()
+  await expect(doc.getByRole('link', { name: '実測処理' })).toHaveAttribute('href', /measure.ts$/)
+  expect(await doc.locator('script[src],link[rel="stylesheet"],img[src^="http"]').count()).toBe(0)
+  await doc.close()
 })

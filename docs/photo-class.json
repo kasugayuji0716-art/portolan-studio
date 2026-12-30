@@ -1,0 +1,325 @@
+{
+  "request": "海辺で撮影を学ぶ灯台写真教室。参考例のように2つの時間を写真と並べ、選ぶ前に撮り方のコツを開けるように。午前は10時、午後は15時、各90分で3,200円。予約へ案内して。",
+  "result": {
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "岬の写真教室",
+      "action": "撮影会を予約",
+      "objective": "朝と午後、撮りたい一枚から時間を選び、参加の予約へ進める。",
+      "palette": "studio",
+      "design": "海の青緑を使い、二つの回を等しい面積で並べる。時間と写真は残し、詳しい撮影方法だけを開閉する。",
+      "imagery": "教室の舞台が分かる灯台の全景を表紙にして、各回では白い塔の輪郭と海岸の奥行きの違いを見せる。",
+      "checks": [
+        "写真は撮影の作例イメージです。各回の日照、集合場所、開催日、貸出機材の有無は主催者に要確認。"
+      ],
+      "create": [
+        {
+          "recipe": {
+            "id": "slot-photo-tips",
+            "name": "時間別の写真とヒント",
+            "role": "section",
+            "summary": "写真と時間を並べ、気になる回の解説だけを個別に開く。",
+            "basis": "ref-1dff5599dd986cf7",
+            "tree": [
+              "stack",
+              [
+                "intro",
+                "eyebrow",
+                "heading",
+                "body"
+              ],
+              [
+                "pair",
+                [
+                  "each",
+                  [
+                    "panel",
+                    "media",
+                    "note",
+                    [
+                      "fold",
+                      "label",
+                      "text"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          },
+          "gap": "写真カードでは説明が常に見え、質問一覧では写真と時間が並ばない。見本の2列と開閉の関係を保ち、時刻を注記、撮影のコツを開閉する本文に置く。"
+        }
+      ],
+      "sections": [
+        {
+          "use": "editorial",
+          "eyebrow": "Cape photography",
+          "title": "一枚に残す、\n海辺の光。",
+          "body": "白い塔と、波のつくる線。岬を歩きながら、写真の中で光を見つける90分です。",
+          "photo": "cape",
+          "items": [],
+          "reason": "写真が主役の教室なので、文字を重ねずに水平線と灯台を見せる。"
+        },
+        {
+          "use": "slot-photo-tips",
+          "nav": "時間と作例",
+          "eyebrow": "Choose a session",
+          "title": "どの景色を撮りますか？",
+          "body": "各回90分、参加費は3,200円。撮りたい景色から時間をお選びください。",
+          "items": [
+            {
+              "label": "白い塔を際立たせるには",
+              "text": "塔の左右に空を残し、白い壁の明るさを見ながら露出を少しずつ変えてみましょう。",
+              "note": "午前の回　10:00 – 11:30",
+              "photo": "tower"
+            },
+            {
+              "label": "海の奥行きを写すには",
+              "text": "手前に岩場を少し入れ、遠くの海との距離が伝わる位置を探します。水平線の高さも変えてみましょう。",
+              "note": "午後の回　15:00 – 16:30",
+              "photo": "shore"
+            }
+          ],
+          "reason": "両方の時間と作例を見比べたまま、それぞれの練習内容を開いて選べる。"
+        },
+        {
+          "use": "invitation",
+          "eyebrow": "Reserve",
+          "title": "光を探しに、岬へ。",
+          "body": "ご希望の時間と参加人数をお知らせください。",
+          "items": [],
+          "reason": "時間を選んだ後に予約方法を一つだけ示す。"
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "editorial",
+        "name": "写真と見出しの分割",
+        "role": "hero",
+        "summary": "作業の写真を大きく、長い説明も読みやすく。",
+        "basis": "bs-split",
+        "tree": [
+          "split",
+          [
+            "stack",
+            [
+              "intro",
+              "eyebrow",
+              "heading",
+              "body"
+            ],
+            "action"
+          ],
+          "photo"
+        ]
+      },
+      {
+        "id": "slot-photo-tips",
+        "name": "時間別の写真とヒント",
+        "role": "section",
+        "summary": "写真と時間を並べ、気になる回の解説だけを個別に開く。",
+        "basis": "ref-1dff5599dd986cf7",
+        "tree": [
+          "stack",
+          [
+            "intro",
+            "eyebrow",
+            "heading",
+            "body"
+          ],
+          [
+            "pair",
+            [
+              "each",
+              [
+                "panel",
+                "media",
+                "note",
+                [
+                  "fold",
+                  "label",
+                  "text"
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "invitation",
+        "name": "申込の案内",
+        "role": "end",
+        "summary": "最後に行動を一つにまとめる。",
+        "basis": "bs-center",
+        "tree": [
+          "dark",
+          [
+            "center",
+            [
+              "intro",
+              "eyebrow",
+              "heading",
+              "body"
+            ],
+            "finish"
+          ]
+        ]
+      }
+    ],
+    "created": [
+      {
+        "id": "slot-photo-tips",
+        "name": "時間別の写真とヒント",
+        "role": "section",
+        "summary": "写真と時間を並べ、気になる回の解説だけを個別に開く。",
+        "basis": "ref-1dff5599dd986cf7",
+        "tree": [
+          "stack",
+          [
+            "intro",
+            "eyebrow",
+            "heading",
+            "body"
+          ],
+          [
+            "pair",
+            [
+              "each",
+              [
+                "panel",
+                "media",
+                "note",
+                [
+                  "fold",
+                  "label",
+                  "text"
+                ]
+              ]
+            ]
+          ]
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "bs-split",
+        "site": "Bootstrap",
+        "name": "Heroes · Responsive image",
+        "url": "https://getbootstrap.com/docs/5.3/examples/heroes/",
+        "license": "MIT",
+        "selector": ".flex-lg-row-reverse",
+        "pattern": "左右に画像と本文、スマホでは縦に配置",
+        "document": "https://getbootstrap.com/docs/5.3/examples/heroes/",
+        "outline": "div(div(img),div(h1,p,div(button,button)))",
+        "tags": {
+          "div": 4,
+          "img": 1,
+          "h1": 1,
+          "p": 1,
+          "button": 2
+        },
+        "layout": [
+          "flex-lg-row-reverse",
+          "col-lg-6"
+        ],
+        "signature": "336f59507f58e92f4adf7ca41456546d79bb09bd1a3ee0280dfa14b5deae349d"
+      },
+      {
+        "id": "bs-center",
+        "site": "Bootstrap",
+        "name": "Heroes · Centered",
+        "url": "https://getbootstrap.com/docs/5.3/examples/heroes/",
+        "license": "MIT",
+        "selector": ".bg-dark",
+        "pattern": "中央に見出し、説明、アクションを集約",
+        "document": "https://getbootstrap.com/docs/5.3/examples/heroes/",
+        "outline": "div(div(h1,div(p,div(button,button))))",
+        "tags": {
+          "div": 4,
+          "h1": 1,
+          "p": 1,
+          "button": 2
+        },
+        "layout": [
+          "text-center",
+          "col-lg-6"
+        ],
+        "signature": "00fca6385fc0e137ed41c99d011624afc1f9705c2a1f614fb5c71862119574f3"
+      },
+      {
+        "id": "ref-1dff5599dd986cf7",
+        "site": "山の手帖",
+        "name": "時間で選ぶ小さな旅",
+        "url": "https://kasugayuji0716-art.github.io/portolan-studio/reference.html",
+        "license": "自作見本",
+        "selector": "投稿した断片の先頭要素",
+        "pattern": "時間ごとに画像と見出しを並べ、詳細を個別に開く",
+        "document": "https://kasugayuji0716-art.github.io/portolan-studio/reference.html",
+        "outline": "section(header(span,h1),div(article(img,time,h2,details(summary,p)),article(img,time,h2,details(summary,p))))",
+        "tags": {
+          "section": 1,
+          "header": 1,
+          "span": 1,
+          "h1": 1,
+          "div": 1,
+          "article": 2,
+          "img": 2,
+          "time": 2,
+          "h2": 2,
+          "details": 2,
+          "summary": 2,
+          "p": 2
+        },
+        "layout": [
+          "row-cols-md-2"
+        ],
+        "signature": "1dff5599dd986cf75bad6370c04a9aec80ede5359dcba672165b5896c713fc2b"
+      }
+    ],
+    "usedStock": []
+  },
+  "origin": "file",
+  "hash": "90b30e7e176c90ab1b9fe8c2136bc032d87a933278d1d8c5f22dc09cb43f68c0",
+  "revision": 2,
+  "attempt": 1,
+  "reports": {
+    "desktop": {
+      "width": 1200,
+      "button": {
+        "left": 84,
+        "width": 214,
+        "right": 298
+      },
+      "expanded": 3,
+      "choices": 0,
+      "images": 3,
+      "minTarget": 46,
+      "contentWidth": 1200,
+      "issues": [],
+      "duration": 56
+    },
+    "mobile": {
+      "width": 390,
+      "button": {
+        "left": 27,
+        "width": 192,
+        "right": 219
+      },
+      "expanded": 3,
+      "choices": 0,
+      "images": 3,
+      "minTarget": 46,
+      "contentWidth": 390,
+      "issues": [],
+      "duration": 55
+    }
+  },
+  "fault": false,
+  "approved": 2,
+  "registry": {
+    "version": "1.0.0",
+    "hash": "80696b9697a7add05058ba49754035fd5f55f92400349f35d7eaca7542e2d7dd",
+    "source": "local"
+  }
+}

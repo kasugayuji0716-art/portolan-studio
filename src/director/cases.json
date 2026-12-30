@@ -1,0 +1,1091 @@
+[
+  {
+    "id": "cape",
+    "label": "灯台見学",
+    "photo": "cape",
+    "brief": "親子で参加できる灯台の見学ツアー。岬の案内所に10時集合、90分。大人{{adult}}円、子ども{{child}}円。見どころと当日の流れを伝え、予約につなげたい。",
+    "slots": {
+      "adult": 2400,
+      "child": 1200
+    },
+    "follow": "family",
+    "followText": "親子の合計料金を比べたい",
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "岬のアトリエ",
+      "action": "ツアーを予約",
+      "objective": "親子が見学の様子と負担を把握し、予約を決められるようにする。",
+      "palette": "harbor",
+      "design": "海の青と紙の白で統一。大きな写真の後はカードと時系列で、情景から予約条件へ視線を移す。",
+      "imagery": "白い灯台と水平線が写る写真を選び、海側の余白に見出しを置く。写真は実在の場所のイメージ。",
+      "checks": [
+        "架空のツアーです。開催日と荒天時の扱いは未指定です。"
+      ],
+      "create": [],
+      "sections": [
+        {
+          "use": "horizon",
+          "eyebrow": "Cape walk  /  Guided tour",
+          "title": "海と空のあいだ、\n灯台をめぐる。",
+          "body": "潮風の中、親子で歩く小さな岬。\n案内人と、海を照らす灯りの秘密を探りに。",
+          "reason": "家族で過ごす場面を最初に想像できるよう、灯台を右に残して見出しを左に重ねる。",
+          "items": [],
+          "photo": "cape"
+        },
+        {
+          "use": "gallery",
+          "eyebrow": "Highlights",
+          "title": "岬で出会う、三つの景色",
+          "body": "",
+          "reason": "体験の違いを、長い説明より先に三つの風景で伝える。",
+          "items": [
+            {
+              "label": "白い塔を見上げる",
+              "text": "真下から見る灯台の高さを体感。",
+              "photo": "tower"
+            },
+            {
+              "label": "波のかたちを探す",
+              "text": "見晴らしのよい道で海を観察。",
+              "photo": "shore"
+            },
+            {
+              "label": "赤い屋根を目印に",
+              "text": "親子でお気に入りの一枚を。",
+              "photo": "cliff"
+            }
+          ],
+          "nav": "見どころ"
+        },
+        {
+          "use": "itinerary",
+          "eyebrow": "Itinerary",
+          "title": "当日の流れ",
+          "body": "ガイドと歩く90分。途中で休憩をはさみます。",
+          "reason": "子どもが歩けるかを判断できるよう、距離の目安になる行程と時間を示す。",
+          "items": [
+            {
+              "label": "10:00　集合",
+              "text": "岬の案内所で受付。海までの道を地図で確認します。"
+            },
+            {
+              "label": "10:15　灯台を見学",
+              "text": "遊歩道をたどり、灯台の外側で光の仕組みを聞きます。"
+            },
+            {
+              "label": "11:30　解散",
+              "text": "岬を見渡す広場で記念撮影をして終了です。"
+            }
+          ],
+          "nav": "当日の流れ"
+        },
+        {
+          "use": "key-facts",
+          "eyebrow": "Visitor information",
+          "title": "参加料金と集合場所",
+          "body": "ガイド料を含む1名分の料金です。",
+          "reason": "予約前に必要な費用と集合先を同じ場所で読めるようにする。",
+          "items": [
+            {
+              "label": "大人",
+              "text": "{{adult}}円"
+            },
+            {
+              "label": "子ども",
+              "text": "{{child}}円"
+            },
+            {
+              "label": "集合",
+              "text": "岬の案内所"
+            }
+          ],
+          "nav": "参加案内"
+        },
+        {
+          "use": "invitation",
+          "eyebrow": "Reserve your visit",
+          "title": "次の休日は、海のそばへ。",
+          "body": "人数とご希望の日程をご用意ください。",
+          "reason": "目的は見学予約。最後の選択肢をひとつに絞る。",
+          "items": []
+        }
+      ]
+    },
+    "carryToFollow": true
+  },
+  {
+    "id": "coffee",
+    "label": "珈琲焙煎",
+    "photo": "beans",
+    "brief": "木立珈琲舎で初めての焙煎体験。浅煎り{{light}}円と深煎り{{dark}}円を写真付きで切り替えて比較。GOV.UKのタブを参考にしたい。FAQを載せて申し込みにつなげて。",
+    "slots": {
+      "light": 3500,
+      "dark": 4200
+    },
+    "follow": "pottery",
+    "followText": "陶芸の2コースにも応用",
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "木立珈琲舎",
+      "action": "焙煎を申し込む",
+      "objective": "好みに合う焙煎コースを初心者が写真と価格で選べるようにする。",
+      "palette": "roast",
+      "design": "浅煎りと深煎りの共通点を残し、変わる情報だけを切り替える。焦げ茶と生成りで作業場の雰囲気を保つ。",
+      "imagery": "手のひらにのる豆を縦位置で見せるため、写真を分割した表紙にする。",
+      "checks": [
+        "焙煎の日時、場所、持ち帰り量は仮の設定です。"
+      ],
+      "create": [
+        {
+          "recipe": {
+            "id": "course-switch",
+            "name": "体験コースの切り替え",
+            "role": "section",
+            "summary": "コース名を選んで、同じ枠の実写、特徴と料金を切り替える。",
+            "basis": "uk-tabs",
+            "tree": [
+              "rail",
+              [
+                "intro",
+                "eyebrow",
+                "heading",
+                "body"
+              ],
+              [
+                "choices",
+                [
+                  "pair",
+                  "media",
+                  [
+                    "stack",
+                    "note",
+                    "text"
+                  ]
+                ]
+              ]
+            ]
+          },
+          "gap": "複数のコースを大きな写真で比べると縦に長くなる。GOV.UK Tabs の見出し列と対応パネルを、実写と金額を持つ選択式の部品に組み直す。"
+        }
+      ],
+      "sections": [
+        {
+          "use": "editorial",
+          "eyebrow": "Coffee roasting workshop",
+          "title": "一杯のはじまりを、\n自分の手で。",
+          "body": "生豆から立ちのぼる、甘い香り。色と音の変化をたどって、初めての焙煎に挑戦します。",
+          "reason": "手元の写真に文字が重なるのを避け、本文と写真を左右に分ける。",
+          "items": [],
+          "photo": "beans"
+        },
+        {
+          "use": "course-switch",
+          "eyebrow": "Find your roast",
+          "title": "好みの一杯から選ぶ",
+          "body": "気になるコースを選んで、味わいと料金を見比べてください。",
+          "reason": "参照したタブの構造で、同じ位置に味と金額を表示。",
+          "items": [
+            {
+              "label": "浅煎り",
+              "text": "明るい酸味と軽い口当たり。色が変わり始める瞬間を見つけます。",
+              "note": "お一人 {{light}}円",
+              "photo": "beans"
+            },
+            {
+              "label": "深煎り",
+              "text": "香ばしく、余韻の長い味わい。香りと豆がはぜる音に耳を澄ませます。",
+              "note": "お一人 {{dark}}円",
+              "photo": "roaster"
+            }
+          ],
+          "nav": "コース比較"
+        },
+        {
+          "use": "three-notes",
+          "eyebrow": "The workshop",
+          "title": "豆からカップまで",
+          "body": "",
+          "reason": "初めての人に、どの作業を自分の手で行えるかを伝える。",
+          "items": [
+            {
+              "label": "豆を知る",
+              "text": "焙煎前の生豆を見比べ、色や形の違いを確かめます。"
+            },
+            {
+              "label": "火を入れる",
+              "text": "講師と一緒に火加減を調整し、香りの変化を感じます。"
+            },
+            {
+              "label": "一杯を味わう",
+              "text": "自分の豆を挽き、淹れたての一杯を飲み比べます。"
+            }
+          ],
+          "nav": "体験の流れ"
+        },
+        {
+          "use": "questions",
+          "eyebrow": "Questions",
+          "title": "よくある質問",
+          "body": "",
+          "reason": "申込直前の不安を、必要な項目だけ開いて解消できるようにする。",
+          "items": [
+            {
+              "label": "道具を持参しますか？",
+              "text": "道具は工房で用意しています。動きやすい服でお越しください。"
+            },
+            {
+              "label": "初心者でも参加できますか？",
+              "text": "はい。講師が道具の使い方からご案内します。"
+            },
+            {
+              "label": "豆の持ち帰りはできますか？",
+              "text": "お土産用の袋をご用意します。分量は当日お尋ねください。"
+            }
+          ],
+          "nav": "よくある質問"
+        },
+        {
+          "use": "invitation",
+          "eyebrow": "Reservations",
+          "title": "森の中で、豆を煎る。",
+          "body": "選んだコースとご希望の日程をお知らせください。",
+          "reason": "2コースとも同じ申込案内に集約する。",
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "cruise",
+    "label": "夕暮れの帆船",
+    "photo": "cruise",
+    "brief": "夕暮れの帆船クルーズ。17時出航。大人{{adult}}円、子ども{{child}}円。人数に応じた合計料金を選んで比べたい。予約前に天候のことを相談できるページに。",
+    "slots": {
+      "adult": 4800,
+      "child": 1800
+    },
+    "follow": "family",
+    "followText": "親子の灯台見学に応用",
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "凪の帆船クラブ",
+      "action": "乗船を相談する",
+      "objective": "海から見る夕景と人数ごとの費用を伝え、出航条件の問い合わせにつなげる。",
+      "palette": "amber",
+      "design": "地平線を広く見せ、色数を絞った夕焼け色の配色を採用。最後は確約を避け、相談に案内する。",
+      "imagery": "画面右の帆船が夕暮れの主役。補足には逆光のヨットを使用する。",
+      "checks": [
+        "集合時刻は出航の15分前と仮定しています。実際の運航案内ではありません。"
+      ],
+      "create": [
+        {
+          "recipe": {
+            "id": "party-fares",
+            "name": "人数別の合計料金",
+            "role": "section",
+            "summary": "参加する人数の組み合わせから、総額と内訳を同じ位置で切り替える。",
+            "basis": null,
+            "tree": [
+              "tint",
+              [
+                "rail",
+                [
+                  "intro",
+                  "eyebrow",
+                  "heading",
+                  "body"
+                ],
+                [
+                  "choices",
+                  [
+                    "panel",
+                    "note",
+                    "text"
+                  ]
+                ]
+              ]
+            ]
+          },
+          "gap": "通常の項目一覧では、一人分の値段から家族の総額を暗算する必要がある。選択と金額表示をひとまとまりにする。"
+        }
+      ],
+      "sections": [
+        {
+          "use": "horizon",
+          "eyebrow": "Sunset sailing",
+          "title": "風を受けて、\n夕陽のほうへ。",
+          "body": "17時、港の先に広がる夕暮れへ。\n帆を上げ、水面を渡る風の音を聞くひとときです。",
+          "reason": "船の進む海に広がりを持たせ、夕暮れの時間を印象付ける。",
+          "items": [],
+          "photo": "cruise"
+        },
+        {
+          "use": "party-fares",
+          "eyebrow": "Group fares",
+          "title": "乗船料の目安",
+          "body": "大人{{adult}}円、子ども{{child}}円。ご乗船の人数を選んでください。",
+          "reason": "人数ごとに総額を切り替える要件は灯台ツアーと共通。同じ部品に乗船料と人数を渡す。",
+          "items": [
+            {
+              "label": "大人2名",
+              "text": "大人2名分の乗船料です。",
+              "note": "合計 {{adult+adult}}円"
+            },
+            {
+              "label": "大人2＋子ども1",
+              "text": "大人2名と子ども1名の乗船料です。",
+              "note": "合計 {{adult+adult+child}}円"
+            },
+            {
+              "label": "大人2＋子ども2",
+              "text": "大人2名と子ども2名の乗船料です。",
+              "note": "合計 {{adult+adult+child+child}}円"
+            }
+          ],
+          "nav": "人数別の料金"
+        },
+        {
+          "use": "story",
+          "eyebrow": "Before setting sail",
+          "title": "空と海を見て、\n出航を決めます。",
+          "body": "16時45分に桟橋へ。風や波の状況により行き先の変更や運休があります。ご心配なことは事前にご相談ください。",
+          "reason": "景色の変化と出航条件を一つの場面で説明する。",
+          "items": [],
+          "photo": "sunset",
+          "nav": "出航の条件"
+        },
+        {
+          "use": "inquiry",
+          "eyebrow": "Ask the crew",
+          "title": "乗船前に、ご相談を。",
+          "body": "ご希望の日程と人数を添えて、スタッフにお尋ねください。",
+          "reason": "予約確定よりも相談を優先するため、控えめな問い合わせ欄を採用。",
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "glass",
+    "label": "ガラス工房",
+    "photo": "glass",
+    "brief": "ガラス工房で親子向けの万華鏡づくり。色を選ぶ、組み合わせる、光に透かす、の順に写真と所要時間を開いて見たい。親子1組{{fee}}円。問い合わせを募る。",
+    "slots": {
+      "fee": 4300
+    },
+    "follow": "forest",
+    "followText": "別の新規部品を見る",
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "波間の工作室",
+      "action": "工房に相談する",
+      "objective": "家族が万華鏡づくりの手順を見て、取り組む時間の見通しを立てられるようにする。",
+      "palette": "studio",
+      "design": "多色のガラスに対して、文字は深い青緑に限定。工程だけを順に開けるようにする。",
+      "imagery": "色ガラスの手元、型紙、光を当てる作業台を対応する工程に割り当てる。",
+      "checks": [
+        "作業時間や対象年齢は事前の確認が必要です。"
+      ],
+      "create": [
+        {
+          "recipe": {
+            "id": "craft-steps",
+            "name": "写真でたどる制作工程",
+            "role": "section",
+            "summary": "作業工程を開閉して、写真・手順・所要時間を確認できる。",
+            "basis": "us-process",
+            "tree": [
+              "rail",
+              [
+                "intro",
+                "eyebrow",
+                "heading",
+                "body"
+              ],
+              [
+                "disclosure",
+                [
+                  "pair",
+                  "media",
+                  [
+                    "stack",
+                    "index",
+                    "text",
+                    "note"
+                  ]
+                ]
+              ]
+            ]
+          },
+          "gap": "手順リストだけでは色ガラスの扱いをイメージしにくい。工程の順序を守り、必要な工程だけ写真を展開できるようにする。"
+        }
+      ],
+      "sections": [
+        {
+          "use": "editorial",
+          "eyebrow": "Glass & light",
+          "title": "小さな筒に、\n光を集めよう。",
+          "body": "色の置き方で、模様がくるくる変わります。\n親子でつくる、世界にひとつの万華鏡。",
+          "reason": "鮮やかな手元の写真を隠さず、タイトルと分割する。",
+          "items": [],
+          "photo": "glass"
+        },
+        {
+          "use": "craft-steps",
+          "eyebrow": "How it works",
+          "title": "万華鏡ができるまで",
+          "body": "工程を開くと、そのときに使う素材と時間が分かります。",
+          "reason": "USWDSの順序リストを基に、時間と実写を開いて見る構造に再設計。",
+          "items": [
+            {
+              "label": "色を選ぶ",
+              "text": "色の組み合わせを考えながら、用意された素材を並べます。",
+              "note": "約15分",
+              "photo": "pieces"
+            },
+            {
+              "label": "模様を組み合わせる",
+              "text": "先生と一緒に小さな色片を重ね、筒の中の模様を調整します。",
+              "note": "約30分",
+              "photo": "glass"
+            },
+            {
+              "label": "光に透かす",
+              "text": "窓際で筒を回しながら、自分だけの模様を探しましょう。",
+              "note": "約15分",
+              "photo": "desk"
+            }
+          ],
+          "nav": "制作の流れ"
+        },
+        {
+          "use": "key-facts",
+          "eyebrow": "Workshop details",
+          "title": "ご参加について",
+          "body": "",
+          "reason": "親子単位の価格と所要時間を短く整理する。",
+          "items": [
+            {
+              "label": "親子1組",
+              "text": "{{fee}}円"
+            },
+            {
+              "label": "所要時間",
+              "text": "約60分"
+            }
+          ],
+          "nav": "参加案内"
+        },
+        {
+          "use": "inquiry",
+          "eyebrow": "Contact",
+          "title": "初めての方もお気軽に。",
+          "body": "お子さまの年齢と参加人数をお知らせください。",
+          "reason": "年齢による対応は事前相談が必要なので問い合わせで終える。",
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "pottery",
+    "label": "陶芸教室",
+    "photo": "clay",
+    "brief": "一日陶芸教室。手びねり{{hand}}円と電動ろくろ{{wheel}}円を写真で見比べられるように。体験後の焼き上がりと受け取り方法も知ってもらいたい。",
+    "slots": {
+      "hand": 3500,
+      "wheel": 4800
+    },
+    "follow": "coffee",
+    "followText": "焙煎コースの比較に応用",
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "土日和の工房",
+      "action": "陶芸体験を予約",
+      "objective": "初めての人が成形方法を選び、完成品を受け取るまで想像できるページにする。",
+      "palette": "clay",
+      "design": "土と白磁を思わせる生成りを基調にし、2つのコースには同じ比較の仕組みを使う。",
+      "imagery": "形を作る指先の寄りと、ろくろ全体が分かる工房の遠景を対比させる。",
+      "checks": [
+        "焼成期間や配送条件は仮の例です。"
+      ],
+      "create": [
+        {
+          "recipe": {
+            "id": "course-switch",
+            "name": "体験コースの切り替え",
+            "role": "section",
+            "summary": "コース名を選んで、同じ枠の実写、特徴と料金を切り替える。",
+            "basis": "uk-tabs",
+            "tree": [
+              "rail",
+              [
+                "intro",
+                "eyebrow",
+                "heading",
+                "body"
+              ],
+              [
+                "choices",
+                [
+                  "pair",
+                  "media",
+                  [
+                    "stack",
+                    "note",
+                    "text"
+                  ]
+                ]
+              ]
+            ]
+          },
+          "gap": "複数のコースを大きな写真で比べると縦に長くなる。GOV.UK Tabs の見出し列と対応パネルを、実写と金額を持つ選択式の部品に組み直す。"
+        }
+      ],
+      "sections": [
+        {
+          "use": "editorial",
+          "eyebrow": "Ceramics workshop",
+          "title": "土に触れて、\n器が生まれる。",
+          "body": "手のひらで丸め、少しずつ広げていく。\n毎日の食卓に並べたい、小さな器をつくる一日です。",
+          "reason": "作業の細部と文章を別々に眺められる見開きにする。",
+          "items": [],
+          "photo": "clay"
+        },
+        {
+          "use": "course-switch",
+          "eyebrow": "Two techniques",
+          "title": "どちらの作り方にしますか？",
+          "body": "手の動かし方や作りたい器から選べます。",
+          "reason": "コースを一つずつ写真・料金とともに比べるため、タブ構造を適用する。",
+          "items": [
+            {
+              "label": "手びねり",
+              "text": "指でつまんで形を整えます。厚みも曲線も自分のペースで。",
+              "note": "お一人 {{hand}}円",
+              "photo": "pottery"
+            },
+            {
+              "label": "電動ろくろ",
+              "text": "回る土に手を添えて、円筒から少しずつ器を広げます。",
+              "note": "お一人 {{wheel}}円",
+              "photo": "clay"
+            }
+          ],
+          "nav": "コース比較"
+        },
+        {
+          "use": "itinerary",
+          "eyebrow": "After the class",
+          "title": "お渡しまでの流れ",
+          "body": "",
+          "reason": "来店日に完成品を持ち帰れない点を、時系列で明確にする。",
+          "items": [
+            {
+              "label": "当日　成形",
+              "text": "お好みの形に仕上げ、釉薬の色を選びます。"
+            },
+            {
+              "label": "乾燥と焼成",
+              "text": "器をお預かりし、工房の窯で焼き上げます。"
+            },
+            {
+              "label": "約1か月後　受け取り",
+              "text": "完成後にご案内します。店頭での受け取りか配送をお選びください。"
+            }
+          ],
+          "nav": "お渡しまで"
+        },
+        {
+          "use": "invitation",
+          "eyebrow": "Reservations",
+          "title": "食卓に並ぶ、自分の器。",
+          "body": "ご希望のコースとお日にちをお伝えください。",
+          "reason": "コース決定後に、日程とあわせて予約できる案内にする。",
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "forest",
+    "label": "森林散策",
+    "photo": "forest",
+    "brief": "朝の森を案内するガイドツアー。初心者が晴れと雨で持ち物の違いを見比べたい。体験は{{fee}}円。森の入口に朝8時集合。",
+    "slots": {
+      "fee": 1800
+    },
+    "follow": "family",
+    "followText": "人数ごとの料金比較を見る",
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "森の案内室",
+      "action": "朝の散策を予約",
+      "objective": "初参加でも当日迷わないよう、天候別の準備と具体的な集合条件を伝える。",
+      "palette": "woods",
+      "design": "新緑と同系色の落ち着いた配色にする。天候の違いは左右に並べて一度に読めるようにする。",
+      "imagery": "朝日の差し込む林と、実際に歩く道を意識した写真を併用する。",
+      "checks": [
+        "雨天時の催行判断は架空の設定です。"
+      ],
+      "create": [
+        {
+          "recipe": {
+            "id": "weather-pair",
+            "name": "2条件の持ち物比較",
+            "role": "section",
+            "summary": "違いのある2条件を同時に確認できる、項目・要点・説明の比較パネル。",
+            "basis": "bs-compare",
+            "tree": [
+              "stack",
+              [
+                "intro",
+                "eyebrow",
+                "heading",
+                "body"
+              ],
+              [
+                "pair",
+                [
+                  "each",
+                  [
+                    "panel",
+                    "label",
+                    "note",
+                    "text"
+                  ]
+                ]
+              ]
+            ]
+          },
+          "gap": "プラン比較表の共通軸を取り入れ、狭い画面では横スクロールを避けて条件ごとに縦積みする。"
+        }
+      ],
+      "sections": [
+        {
+          "use": "horizon",
+          "eyebrow": "Morning in the woods",
+          "title": "森が目覚める、\n朝八時。",
+          "body": "光がゆっくりと降りる森。\n足元の小さな発見を、案内人と一緒に。",
+          "reason": "朝の光を最初に印象付けるため写真を全面にする。",
+          "items": [],
+          "photo": "forest"
+        },
+        {
+          "use": "weather-pair",
+          "eyebrow": "What to bring",
+          "title": "お天気に合わせた準備",
+          "body": "両日とも歩きやすい靴でお越しください。",
+          "reason": "晴雨で異なる持ち物を並べ、必要なものを一度で読み取れるようにする。",
+          "items": [
+            {
+              "label": "晴れの日",
+              "text": "木陰では風が冷たいことも。薄手の上着があると便利です。",
+              "note": "帽子と飲み物"
+            },
+            {
+              "label": "雨の日",
+              "text": "雨具は上下別のものを。濡れた小物用に袋を用意しましょう。",
+              "note": "雨具と替えの靴下"
+            }
+          ],
+          "nav": "天気と持ち物"
+        },
+        {
+          "use": "story",
+          "eyebrow": "Meeting point",
+          "title": "朝8時、森の入口で。",
+          "body": "参加費はお一人{{fee}}円です。天候によって散策路を変更することがあります。",
+          "reason": "道の写真とともに集合条件と費用を案内する。",
+          "items": [],
+          "photo": "trail",
+          "nav": "集合場所"
+        },
+        {
+          "use": "invitation",
+          "eyebrow": "Reserve",
+          "title": "森の朝を歩いてみる。",
+          "body": "参加人数と希望の日をお選びください。",
+          "reason": "条件を確認した後に予約の案内を配置。",
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "family",
+    "label": "親子の料金",
+    "photo": "cape",
+    "brief": "親子で参加できる灯台の見学ツアー。岬の案内所に10時集合、90分。大人{{adult}}円、子ども{{child}}円。見どころと当日の流れを伝え、予約につなげたい。 親子の人数ごとに合計額を切り替え、ページの最初で比較したい。",
+    "slots": {
+      "adult": 2400,
+      "child": 1200
+    },
+    "follow": "cruise",
+    "followText": "別の企画でこの部品を使う",
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "岬のアトリエ",
+      "action": "ツアーを予約",
+      "objective": "家族の合計金額を先に確認できるようにして、予約前の迷いを減らす。",
+      "palette": "harbor",
+      "design": "表紙と配色を維持し、料金を一番上へ移す。既存の一覧を外し、家族の人数で切り替えられる部品を新しく定義する。",
+      "imagery": "白い灯台と水平線が写る写真を選び、海側の余白に見出しを置く。写真は実在の場所のイメージ。",
+      "checks": [
+        "架空のツアーです。開催日と荒天時の扱いは未指定です。"
+      ],
+      "create": [
+        {
+          "recipe": {
+            "id": "party-fares",
+            "name": "人数別の合計料金",
+            "role": "section",
+            "summary": "参加する人数の組み合わせから、総額と内訳を同じ位置で切り替える。",
+            "basis": null,
+            "tree": [
+              "tint",
+              [
+                "rail",
+                [
+                  "intro",
+                  "eyebrow",
+                  "heading",
+                  "body"
+                ],
+                [
+                  "choices",
+                  [
+                    "panel",
+                    "note",
+                    "text"
+                  ]
+                ]
+              ]
+            ]
+          },
+          "gap": "通常の項目一覧では、一人分の値段から家族の総額を暗算する必要がある。選択と金額表示をひとまとまりにする。"
+        }
+      ],
+      "sections": [
+        {
+          "use": "horizon",
+          "eyebrow": "Cape walk  /  Guided tour",
+          "title": "海と空のあいだ、\n灯台をめぐる。",
+          "body": "潮風の中、親子で歩く小さな岬。\n案内人と、海を照らす灯りの秘密を探りに。",
+          "reason": "家族で過ごす場面を最初に想像できるよう、灯台を右に残して見出しを左に重ねる。",
+          "items": [],
+          "photo": "cape"
+        },
+        {
+          "use": "party-fares",
+          "eyebrow": "Family tickets",
+          "title": "家族みんなで、いくら？",
+          "body": "大人{{adult}}円、子ども{{child}}円。人数を選ぶと合計料金が変わります。",
+          "reason": "料金を早く知りたいという追加依頼を優先し、写真のすぐ下に人数別の総額を置く。",
+          "items": [
+            {
+              "label": "大人1＋子ども1",
+              "text": "大人1名と子ども1名のガイド料です。",
+              "note": "合計 {{adult+child}}円"
+            },
+            {
+              "label": "大人2＋子ども1",
+              "text": "大人2名と子ども1名のガイド料です。",
+              "note": "合計 {{adult+adult+child}}円"
+            },
+            {
+              "label": "大人2＋子ども2",
+              "text": "大人2名と子ども2名のガイド料です。",
+              "note": "合計 {{adult+adult+child+child}}円"
+            }
+          ],
+          "nav": "人数別の料金"
+        },
+        {
+          "use": "gallery",
+          "eyebrow": "Highlights",
+          "title": "岬で出会う、三つの景色",
+          "body": "",
+          "reason": "体験の違いを、長い説明より先に三つの風景で伝える。",
+          "items": [
+            {
+              "label": "白い塔を見上げる",
+              "text": "真下から見る灯台の高さを体感。",
+              "photo": "tower"
+            },
+            {
+              "label": "波のかたちを探す",
+              "text": "見晴らしのよい道で海を観察。",
+              "photo": "shore"
+            },
+            {
+              "label": "赤い屋根を目印に",
+              "text": "親子でお気に入りの一枚を。",
+              "photo": "cliff"
+            }
+          ],
+          "nav": "見どころ"
+        },
+        {
+          "use": "itinerary",
+          "eyebrow": "Itinerary",
+          "title": "当日の流れ",
+          "body": "ガイドと歩く90分。途中で休憩をはさみます。",
+          "reason": "子どもが歩けるかを判断できるよう、距離の目安になる行程と時間を示す。",
+          "items": [
+            {
+              "label": "10:00　集合",
+              "text": "岬の案内所で受付。海までの道を地図で確認します。"
+            },
+            {
+              "label": "10:15　灯台を見学",
+              "text": "遊歩道をたどり、灯台の外側で光の仕組みを聞きます。"
+            },
+            {
+              "label": "11:30　解散",
+              "text": "岬を見渡す広場で記念撮影をして終了です。"
+            }
+          ],
+          "nav": "当日の流れ"
+        },
+        {
+          "use": "invitation",
+          "eyebrow": "Reserve your visit",
+          "title": "次の休日は、海のそばへ。",
+          "body": "人数とご希望の日程をご用意ください。",
+          "reason": "目的は見学予約。最後の選択肢をひとつに絞る。",
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "photo-class",
+    "label": "灯台写真教室",
+    "photo": "tower",
+    "brief": "海辺で撮影を学ぶ灯台写真教室。参考例のように2つの時間を写真と並べ、選ぶ前に撮り方のコツを開けるように。午前は10時、午後は15時、各90分で{{fee}}円。予約へ案内して。",
+    "slots": {
+      "fee": 3200
+    },
+    "follow": "birds",
+    "followText": "野鳥観察会で再利用する",
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "岬の写真教室",
+      "action": "撮影会を予約",
+      "objective": "朝と午後、撮りたい一枚から時間を選び、参加の予約へ進める。",
+      "palette": "studio",
+      "design": "海の青緑を使い、二つの回を等しい面積で並べる。時間と写真は残し、詳しい撮影方法だけを開閉する。",
+      "imagery": "教室の舞台が分かる灯台の全景を表紙にして、各回では白い塔の輪郭と海岸の奥行きの違いを見せる。",
+      "checks": [
+        "写真は撮影の作例イメージです。各回の日照、集合場所、開催日、貸出機材の有無は主催者に要確認。"
+      ],
+      "create": [
+        {
+          "recipe": {
+            "id": "slot-photo-tips",
+            "name": "時間別の写真とヒント",
+            "role": "section",
+            "summary": "写真と時間を並べ、気になる回の解説だけを個別に開く。",
+            "basis": "ref-1dff5599dd986cf7",
+            "tree": [
+              "stack",
+              [
+                "intro",
+                "eyebrow",
+                "heading",
+                "body"
+              ],
+              [
+                "pair",
+                [
+                  "each",
+                  [
+                    "panel",
+                    "media",
+                    "note",
+                    [
+                      "fold",
+                      "label",
+                      "text"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          },
+          "gap": "写真カードでは説明が常に見え、質問一覧では写真と時間が並ばない。見本の2列と開閉の関係を保ち、時刻を注記、撮影のコツを開閉する本文に置く。"
+        }
+      ],
+      "sections": [
+        {
+          "use": "editorial",
+          "eyebrow": "Cape photography",
+          "title": "一枚に残す、\n海辺の光。",
+          "body": "白い塔と、波のつくる線。岬を歩きながら、写真の中で光を見つける90分です。",
+          "photo": "cape",
+          "items": [],
+          "reason": "写真が主役の教室なので、文字を重ねずに水平線と灯台を見せる。"
+        },
+        {
+          "use": "slot-photo-tips",
+          "nav": "時間と作例",
+          "eyebrow": "Choose a session",
+          "title": "どの景色を撮りますか？",
+          "body": "各回90分、参加費は{{fee}}円。撮りたい景色から時間をお選びください。",
+          "items": [
+            {
+              "label": "白い塔を際立たせるには",
+              "text": "塔の左右に空を残し、白い壁の明るさを見ながら露出を少しずつ変えてみましょう。",
+              "note": "午前の回　10:00 – 11:30",
+              "photo": "tower"
+            },
+            {
+              "label": "海の奥行きを写すには",
+              "text": "手前に岩場を少し入れ、遠くの海との距離が伝わる位置を探します。水平線の高さも変えてみましょう。",
+              "note": "午後の回　15:00 – 16:30",
+              "photo": "shore"
+            }
+          ],
+          "reason": "両方の時間と作例を見比べたまま、それぞれの練習内容を開いて選べる。"
+        },
+        {
+          "use": "invitation",
+          "eyebrow": "Reserve",
+          "title": "光を探しに、岬へ。",
+          "body": "ご希望の時間と参加人数をお知らせください。",
+          "items": [],
+          "reason": "時間を選んだ後に予約方法を一つだけ示す。"
+        }
+      ]
+    },
+    "sampleReference": "ref-1dff5599dd986cf7"
+  },
+  {
+    "id": "birds",
+    "label": "野鳥観察会",
+    "photo": "trail",
+    "brief": "森のガイドと歩く野鳥観察会。午前7時と正午の2つの回を、前に作った時間別の写真と開閉説明で比べたい。参加費は各回{{fee}}円。予約前に、初参加か2回目かで違う持参品をまとめて切り替えられるように。",
+    "slots": {
+      "fee": 1600
+    },
+    "follow": "photo-class",
+    "followText": "写真教室の構成と見比べる",
+    "directive": {
+      "model": "gpt-6.3-astra",
+      "library": "1.0.0",
+      "project": "森の聴き歩き",
+      "action": "観察会を予約",
+      "objective": "歩きたい時間を選び、自分の参加回数に合った準備を確認して予約できるようにする。",
+      "palette": "woods",
+      "design": "朝の林の写真を広く使う。時間の比較は前の部品を再利用し、持ち物は参加回数を選ぶまで情報を分けておく。",
+      "imagery": "午前の斜光と、昼の木陰が分かる散策路を選ぶ。野鳥そのものの写真がないので、歩く道と耳を澄ます体験を中心にする。",
+      "checks": [
+        "開催日と集合場所、歩行時間、貸出用の双眼鏡の有無は未確定。",
+        "観察できる鳥の種類と出現は保証しません。写真と持参品は架空の企画案です。"
+      ],
+      "create": [
+        {
+          "recipe": {
+            "id": "returning-visitor-kit",
+            "name": "参加回数別の持ち物",
+            "role": "section",
+            "summary": "参加経験を切り替え、それぞれに必要な物と準備のポイントを一緒に見せる。",
+            "basis": null,
+            "tree": [
+              "tint",
+              [
+                "rail",
+                [
+                  "intro",
+                  "eyebrow",
+                  "heading",
+                  "body"
+                ],
+                [
+                  "choices",
+                  [
+                    "aside",
+                    "note",
+                    "text"
+                  ]
+                ]
+              ]
+            ]
+          },
+          "gap": "全員分の持ち物を一覧にすると、初参加の人が前回の記録まで必要だと受け取りかねない。選択した回に必要な準備だけを表示する。"
+        }
+      ],
+      "sections": [
+        {
+          "use": "horizon",
+          "eyebrow": "Birding walk",
+          "title": "森の声に、\n耳を澄ます。",
+          "body": "ガイドと歩き、木々の間に響く鳥の声を探します。",
+          "photo": "forest",
+          "items": [],
+          "reason": "野鳥との出会いを約束せず、森で耳を澄ます体験を入口にする。"
+        },
+        {
+          "use": "slot-photo-tips",
+          "nav": "時間と見どころ",
+          "eyebrow": "Walks",
+          "title": "朝の森と、昼の森。",
+          "body": "参加費は各回{{fee}}円。見どころを開いて、お好きな時間をお選びください。",
+          "items": [
+            {
+              "label": "朝の声を聞き分ける",
+              "text": "木立の前で一度足を止めて、近くと遠くから響く声の違いを探します。",
+              "note": "朝の回　7:00",
+              "photo": "forest"
+            },
+            {
+              "label": "木陰の動きを見つける",
+              "text": "木々の影が重なる場所で、枝の揺れや小さな羽音に注目してみましょう。",
+              "note": "昼の回　12:00",
+              "photo": "trail"
+            }
+          ],
+          "reason": "前回作った時間別の写真と開閉説明が今回も合う。写真、時刻、解説だけを森の内容に替える。"
+        },
+        {
+          "use": "returning-visitor-kit",
+          "nav": "持ち物",
+          "eyebrow": "Field notes",
+          "title": "出発前の支度",
+          "body": "歩きやすい靴と飲み物は両方の回で共通です。参加回数を選んで、ほかの持ち物を確認してください。",
+          "items": [
+            {
+              "label": "初めての方",
+              "text": "聞こえた鳥の声を言葉にしてみます。首から下げられる小さなメモ帳が便利です。",
+              "note": "小さなメモ帳と鉛筆"
+            },
+            {
+              "label": "2回目の方",
+              "text": "前回と同じ場所で聞こえる音を比べます。気になった声に印を付けてお持ちください。",
+              "note": "前回の観察ノートと鉛筆"
+            }
+          ],
+          "reason": "自分に合った持ち物を確認してから、予約へ進める順番にする。"
+        },
+        {
+          "use": "invitation",
+          "eyebrow": "Join the walk",
+          "title": "森を歩く時間を選ぶ。",
+          "body": "参加したい回と人数をお知らせください。",
+          "items": [],
+          "reason": "2つの回に共通の予約先だけを案内する。"
+        }
+      ]
+    },
+    "requires": "slot-photo-tips"
+  }
+]
