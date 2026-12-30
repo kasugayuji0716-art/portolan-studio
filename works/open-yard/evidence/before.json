@@ -1,0 +1,97 @@
+{
+  "browser": "159.0.8154.113",
+  "results": [
+    {
+      "page": "index",
+      "width": 1440,
+      "height": 3767,
+      "controls": 45,
+      "images": 8,
+      "issues": [],
+      "png": "13eca5e4564fe5c83e90bef305fb1d642527e881fd5ca11de552f358ce7ed892"
+    },
+    {
+      "page": "index",
+      "width": 390,
+      "height": 5711,
+      "controls": 42,
+      "images": 8,
+      "issues": [],
+      "png": "09a991947e144cd1479ea717a0895f2ff5155133f1d748812dfa82090b0083bc"
+    },
+    {
+      "page": "index",
+      "width": 320,
+      "height": 5569,
+      "controls": 42,
+      "images": 8,
+      "issues": [],
+      "png": "5f2ddcdf233a6bb7e634c6dc638c9248664fce1719cf6bc83ce6c039b4f3f431"
+    },
+    {
+      "page": "index",
+      "width": 768,
+      "height": 4023,
+      "controls": 42,
+      "images": 8,
+      "issues": [
+        "FORGING　/　金工\n灯町鍛造所 の操作領域 144.73×43.78"
+      ],
+      "png": "6e82d78e6029220beb8177337f6a5db1e8218cf33a3050c4dfb0517f953824f9"
+    },
+    {
+      "page": "index",
+      "width": 1024,
+      "height": 4035,
+      "controls": 45,
+      "images": 8,
+      "issues": [],
+      "png": "c1f2a9dd6e92fd652df8b10ffed24ce7964ee853f4c745a262d2687694fbda0d"
+    },
+    {
+      "page": "guide",
+      "width": 1440,
+      "height": 3107,
+      "controls": 15,
+      "images": 3,
+      "issues": [],
+      "png": "890d15273e8c9867b8248f885fab28bc8b1836f912be8875a4ebdc386dc41e70"
+    },
+    {
+      "page": "guide",
+      "width": 390,
+      "height": 3251,
+      "controls": 12,
+      "images": 3,
+      "issues": [],
+      "png": "ed16a233896a42445c71dacb982bbf2a127474c65b34fdcc49708b3dde91d5db"
+    },
+    {
+      "page": "guide",
+      "width": 320,
+      "height": 3245,
+      "controls": 12,
+      "images": 3,
+      "issues": [],
+      "png": "5900abb9c48e179a38db192ccd1f1498852c9cb63b771635abe1dd28a74db5c9"
+    },
+    {
+      "page": "guide",
+      "width": 768,
+      "height": 3848,
+      "controls": 12,
+      "images": 3,
+      "issues": [],
+      "png": "bba9304f99ebc4fd46ffe464bb32ea7b8b71ba554b0d25528a12d02682c3b389"
+    },
+    {
+      "page": "guide",
+      "width": 1024,
+      "height": 2559,
+      "controls": 15,
+      "images": 3,
+      "issues": [],
+      "png": "7857dd048da647009069ffb997efc5213c4a3e80dbd07218e7225aaf5de63fd7"
+    }
+  ]
+}

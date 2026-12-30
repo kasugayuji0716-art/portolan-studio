@@ -1,0 +1,11 @@
+{
+  "event": "OPEN YARD",
+  "revision": 2,
+  "changes": [
+    {
+      "leg": "forge:glass",
+      "minutes": 12,
+      "answer": "灯町鍛造所から六号炉までは運河を渡って徒歩12分。逆方向も同じです。"
+    }
+  ]
+}

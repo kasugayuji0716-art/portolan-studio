@@ -1,6 +1,6 @@
 {
   "name": "portolan-studio",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -28,7 +28,9 @@
     "edition:divide": "tsx tools/edition/divide.ts",
     "edition:extract": "tsx tools/edition/register.ts",
     "edition:reuse": "tsx tools/edition/commission.ts",
-    "edition:rebuild": "tsx tools/edition/build.ts"
+    "edition:rebuild": "tsx tools/edition/build.ts",
+    "yard:draft": "tsx tools/yard/draft.ts",
+    "yard:check": "tsx tools/yard/check.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
@@ -43,6 +45,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "esbuild": "^0.28.2",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",

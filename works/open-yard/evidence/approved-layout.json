@@ -1,0 +1,105 @@
+{
+  "browser": "159.0.8154.113",
+  "results": [
+    {
+      "page": "index",
+      "width": 1440,
+      "height": 3767,
+      "controls": 45,
+      "images": 8,
+      "leadTarget": 61.59375,
+      "issues": [],
+      "png": "13eca5e4564fe5c83e90bef305fb1d642527e881fd5ca11de552f358ce7ed892"
+    },
+    {
+      "page": "index",
+      "width": 390,
+      "height": 5711,
+      "controls": 42,
+      "images": 8,
+      "leadTarget": 48,
+      "issues": [],
+      "png": "30cbc800ac296032009805a2b3f15bde5b916c12f516a108649298fd3f6f9afd"
+    },
+    {
+      "page": "index",
+      "width": 320,
+      "height": 5569,
+      "controls": 42,
+      "images": 8,
+      "leadTarget": 48,
+      "issues": [],
+      "png": "fba75e1c2ab46f08e63fedfe7214cdace1b60ef7603202ac067de09e68e24d27"
+    },
+    {
+      "page": "index",
+      "width": 768,
+      "height": 4023,
+      "controls": 42,
+      "images": 8,
+      "leadTarget": 48,
+      "issues": [],
+      "png": "5210670cda29e5f11a90f8da4b566d4a8e53759939a6ea3bc67d80bd4584b0d7"
+    },
+    {
+      "page": "index",
+      "width": 1024,
+      "height": 4035,
+      "controls": 45,
+      "images": 8,
+      "leadTarget": 54.1875,
+      "issues": [],
+      "png": "c1f2a9dd6e92fd652df8b10ffed24ce7964ee853f4c745a262d2687694fbda0d"
+    },
+    {
+      "page": "guide",
+      "width": 1440,
+      "height": 3107,
+      "controls": 15,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "png": "890d15273e8c9867b8248f885fab28bc8b1836f912be8875a4ebdc386dc41e70"
+    },
+    {
+      "page": "guide",
+      "width": 390,
+      "height": 3251,
+      "controls": 12,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "png": "ed16a233896a42445c71dacb982bbf2a127474c65b34fdcc49708b3dde91d5db"
+    },
+    {
+      "page": "guide",
+      "width": 320,
+      "height": 3245,
+      "controls": 12,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "png": "5900abb9c48e179a38db192ccd1f1498852c9cb63b771635abe1dd28a74db5c9"
+    },
+    {
+      "page": "guide",
+      "width": 768,
+      "height": 3848,
+      "controls": 12,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "png": "bba9304f99ebc4fd46ffe464bb32ea7b8b71ba554b0d25528a12d02682c3b389"
+    },
+    {
+      "page": "guide",
+      "width": 1024,
+      "height": 2559,
+      "controls": 15,
+      "images": 3,
+      "leadTarget": null,
+      "issues": [],
+      "png": "7857dd048da647009069ffb997efc5213c4a3e80dbd07218e7225aaf5de63fd7"
+    }
+  ]
+}

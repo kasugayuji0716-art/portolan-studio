@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "forge-cover",
+    "by": "Soner Arkan",
+    "source": "https://www.pexels.com/photo/blacksmith-forging-metal-with-flying-sparks-33343627/",
+    "alt": "火花の向こうで金属を加工する職人",
+    "width": 2240
+  },
+  {
+    "slug": "forge",
+    "by": "Beth Fitzpatrick",
+    "source": "https://www.pexels.com/photo/blacksmith-hammering-hot-iron-in-workshop-37278119/",
+    "alt": "金床の上で赤く熱した鉄を打つ手元",
+    "width": 1700
+  },
+  {
+    "slug": "glass",
+    "by": "Gu Ko",
+    "source": "https://www.pexels.com/photo/glassblowing-process-in-nagano-japan-workshop-33013275/",
+    "alt": "橙色に光るガラスを作業台に落とすところ",
+    "width": 1680
+  },
+  {
+    "slug": "glass-detail",
+    "by": "Gu Ko",
+    "source": "https://www.pexels.com/photo/artisan-glass-blowing-process-in-nagano-workshop-33013265/",
+    "alt": "窯の前でガラスを熱する作業",
+    "width": 1300
+  },
+  {
+    "slug": "letter",
+    "by": "Antoni Shkraba",
+    "source": "https://www.pexels.com/photo/close-up-of-a-printing-machine-6620992/",
+    "alt": "活版印刷機のローラーに橙色のインクをのせる手",
+    "width": 1540
+  },
+  {
+    "slug": "letter-detail",
+    "by": "Erik Mclean",
+    "source": "https://www.pexels.com/photo/metal-letterpress-on-printing-plate-on-desk-4140916/",
+    "alt": "組んだ金属活字と印刷の道具",
+    "width": 1300
+  },
+  {
+    "slug": "clay",
+    "by": "Aakash Goel",
+    "source": "https://www.pexels.com/photo/close-up-of-artisan-hands-crafting-pottery-on-wheel-30147980/",
+    "alt": "ろくろで器の口元を整える指",
+    "width": 1580
+  },
+  {
+    "slug": "clay-detail",
+    "by": "Elkhan Ganiyev",
+    "source": "https://www.pexels.com/photo/potter-at-work-15118790/",
+    "alt": "上から見たろくろと作り手の両手",
+    "width": 1100
+  },
+  {
+    "slug": "wood",
+    "by": "Ono Kosuki",
+    "source": "https://www.pexels.com/photo/man-planing-wooden-plank-with-manual-tool-5974239/",
+    "alt": "鉋から薄く巻き上がる木の削りくず",
+    "width": 1540
+  },
+  {
+    "slug": "wood-detail",
+    "by": "Đậu Photograph",
+    "source": "https://www.pexels.com/photo/craftsman-using-japanese-hand-plane-for-woodwork-30907889/",
+    "alt": "木の継ぎ手を削る手元",
+    "width": 1300
+  },
+  {
+    "slug": "loom",
+    "by": "Onur Yumlu",
+    "source": "https://www.pexels.com/photo/close-up-of-a-hand-weaving-on-a-traditional-loom-37892690/",
+    "alt": "窓辺の織機に渡した糸を整える手",
+    "width": 1450
+  },
+  {
+    "slug": "loom-detail",
+    "by": "Mounir El Barji",
+    "source": "https://www.pexels.com/photo/close-up-of-handcrafting-on-a-traditional-loom-32160896/",
+    "alt": "織機に張った糸のあいだを確かめる手",
+    "width": 1250
+  },
+  {
+    "slug": "forge-detail",
+    "by": "j.mt_photography",
+    "source": "https://www.pexels.com/photo/man-forging-metal-3680094/",
+    "alt": "赤い鉄と金づちのあいだに散る火花",
+    "width": 1260
+  }
+]

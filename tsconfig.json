@@ -23,6 +23,8 @@
     "e2e",
     "*.ts",
     "tools/edition",
-    "press"
+    "works/open-yard/production",
+    "studio",
+    "tools/yard"
   ]
 }
