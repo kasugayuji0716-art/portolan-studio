@@ -1,18 +1,20 @@
 {
   "base": "https://kasugayuji0716-art.github.io/portolan-studio/",
-  "source": "57e058c7218922b1c826aac05e6d06e171918417",
-  "pages": "b59fdfac6b9116d19247458c2e2a3c73303459a4",
-  "deployment": "https://github.com/kasugayuji0716-art/portolan-studio/actions/runs/52680930931",
-  "finishedAt": "2026-12-30T04:43:07+00:00",
+  "source": "cc0fc000428a38eb2f1d40a02cc2053b10f879aa",
+  "pages": "3307a4e397147b8301d117ffead57cad860888ba",
+  "deployment": "https://github.com/kasugayuji0716-art/portolan-studio/actions/runs/52689336703",
+  "deployedAt": "2026-12-30T05:47:12Z",
+  "checkedAt": "2026-12-30T05:48:11+00:00",
   "commands": [
     "npm run verify:live",
     "npm run e2e:live"
   ],
   "environment": {
+    "browser": "159.0.8154.113",
     "PC": "Chrome 1440x900",
     "mobile": "Chrome mobile emulation 390x844 DPR2 touch"
   },
-  "passed": 16,
+  "passed": 24,
   "failed": 0,
   "checks": {
     "read-only presentation, device preview, enlargement and three actual sites": [
@@ -46,64 +48,40 @@
     "the independently opened event and course pages follow one plan": [
       "PC",
       "mobile"
+    ],
+    "filters 43 components by category, level and Japanese or TypeScript search": [
+      "PC",
+      "mobile"
+    ],
+    "isolated examples render the real actions, carousel, filter and dialog without changing saved visits": [
+      "PC",
+      "mobile"
+    ],
+    "server-rendered pages keep the catalog, source and event description without JavaScript": [
+      "PC",
+      "mobile"
+    ],
+    "delayed scripts leave ordinary links readable and arm controls only after hydration": [
+      "PC",
+      "mobile"
     ]
   },
-  "http200AndMatched": 55,
-  "sha256": {
-    "THIRD_PARTY_NOTICES.txt": "56e301a671450cfc334a99808699d7adbf780050eadac4d03b71b48d05a155c0",
-    "architecture.html": "84552cbcceab409dc183e875cf4813233c075dc96b1c1c2fd35381d0dfeed018",
-    "assets/CourseCompare-Bma236XG.jpg": "96a7d0f557b91742f506f3b35a0105dd9fc9418b519d2ce6bc2b91e1d88f006a",
-    "assets/FieldGuide-DMrRDnrV.jpg": "26d4c0d4906b25824ce85d32f64b5746822338ff3092748464534208a4a3a1de",
-    "assets/FirstVisit-CcLads6E.jpg": "de628a4c1286aa89cd5e792227b8ca8cccdb911c8d9fda35f2e24527a4ca2ea5",
-    "assets/MorningWalk-BOv15p1I.jpg": "f2d06a5313131a52372a10895fd9c35581e72e7ee7ee6f00f482d792756917b6",
-    "assets/PlanSheet-CKPsvszi.jpg": "1a067b4523b4989a05d9ac3f5ecb992888df57a47b009e6a27dc2d674638a261",
-    "assets/Poster-AFVPm7aZ.jpg": "921c1f484da14263a9d30f8c3ce9aa43867a43862e7d65588721c392e2918ce3",
-    "assets/Schedule-BEyh_71G.jpg": "7999f04f1bad2d049b126eef7b22857f5ba26c416e5e10e875f491048e07a515",
-    "assets/VisitCard-DVzr6cpJ.jpg": "2f6846e1495f737d44a0eb495e8debb016b9c4829d1c24c7e04d916f8ef00128",
-    "assets/VisitDetails-pbAJhzUH.jpg": "df0c5d6b7da6cd508c284530bfb72ab4777034c2bbee36475a014cafd7dda956",
-    "assets/YardFooter-C2jwfKyM.jpg": "9fab31a9c9d4641a01f66b20ec0262a7216bbdfe71e8b0b3ae44459ad07a9b4e",
-    "assets/YardHeader-DQB8vZn0.jpg": "a6191bb799d0dabc71a17528b23e8eb3c2cbfee7ea99bdfa1e32b5dfe3e1df1d",
-    "assets/afternoon-desktop-mOZYZ9Lg.jpg": "0764dae4151d7276a812f61d7615979ad8e149829bc4d706c7d3d5e7610e2500",
-    "assets/afternoon-mobile-Cg7CkH1q.jpg": "27e02e5b047065c2dc77f62515aee270cb52dcbccebd2c70dd543a5c86a962bc",
-    "assets/conflict-desktop-D_xyvr28.jpg": "787af2e3326b9a651261bd5183a6ac3d9790809048179ad1de3424bd222bb5cb",
-    "assets/conflict-mobile-Diw5_hGf.jpg": "c2a8ec1bfb6cd8456d89bb660ce64bb4c85a6801b938b02c785c2f396d842a94",
-    "assets/guide-desktop-B4cjuc-C.jpg": "940bbc479db69b75d28d542f5a5566466ec0024521ac111a1f08519aef50b81a",
-    "assets/guide-mobile-knGwBGbe.jpg": "61d3cf03f283e60d527bb00779ebff0b6c516a0c7abd9d438b08d6f77fee9329",
-    "assets/home-desktop-B5XWulne.jpg": "e7d6815ae1ee1c18030baf66dfe239828f207fef4b51f0b4376f6d9ed4c6e0bb",
-    "assets/home-mobile-CxJL6kgt.jpg": "638924579dbd41c72cd815626839a121b9140b1821e627507dfc99506d520685",
-    "assets/index-CBkJlHEb.js": "094bba7cdd4c668bd5e6d96c8bf3691c957c3d274c562433d586a2624085919a",
-    "assets/index-DF0Emrqp.css": "6d875869a21746fc38a1d03a8a11bf64f705feae98c63a9b1e7bda47297a8503",
-    "assets/mark-D-NIAWZI.svg": "e7e2f247b44b5db9fd4d8eca0f18d9f4d4f309f9014f4acba981774a513ab36e",
-    "assets/plan-desktop-8Fd3h6yX.jpg": "280c9f3ccd7b94a4c1b88817076c8457b6b7d3a6aba8386b7fbccc52db5c96ac",
-    "assets/plan-mobile-1-iU1Ux3.jpg": "b1c34ab756c5d7cb8edbf2c06e4b2143b485b04a2399bd4457e71874c3be51f2",
-    "cover.jpg": "e7d6815ae1ee1c18030baf66dfe239828f207fef4b51f0b4376f6d9ed4c6e0bb",
-    "index.html": "15c71c6802e67fa8681c09d49f1b13a804774c300bb128726f1134f3373f028a",
-    "open-yard/afternoon/index.html": "146e3be4b7f4c22c5b04eadf101a3c32e4dfca742a89e16834bef67a5ed271be",
-    "open-yard/design-28ee4b20ef.css": "28ee4b20efea0e6055c7bc8bbafae52b81f26b98af504cb1aaa16729fe1794f1",
-    "open-yard/design-fb1f4907e2.css": "fb1f4907e20c79525ba609855a4d64b0130b72c0bdc550984baf294bfbf6207b",
-    "open-yard/fonts/Anton-Regular.ttf": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
-    "open-yard/fonts/OFL.txt": "9267baca92b7a7ce9db6dd9e6cc32c9fe3ddf1ac96e421d5f87c5746b9089d6a",
-    "open-yard/guide/index.html": "390da7ea40f3ccdfbe0022d1a14a790e7c0961aefc1fb2a2a43bf059f0bead96",
-    "open-yard/index.html": "d98a55ba087bdce283d467cb34fea7f0af9a7348d3feb1fb4b126bf19c2ecd82",
-    "open-yard/mark.svg": "49195bcd2ae19a54700703a635c13e6e735d41ed67685621674ec33a631cab35",
-    "open-yard/media/clay-detail.webp": "a70b42d5d13e089f55ae194a68fb87800c58a3f17e129bd908fb67dc6ccf2fe3",
-    "open-yard/media/clay.webp": "fe3753eedd74d11cc1e7c3ca471fd8561db89f8a0dddbc8327ef4df0925fce01",
-    "open-yard/media/forge-cover.webp": "702a5ca7b9e16ef4a7a806711f0b42ae87a2e2f0179b354a5e16525e035ca334",
-    "open-yard/media/forge-detail.webp": "c1c8db34da7af7014be5b39566dccd59900fa371b5f9e74fe518b9456f35708a",
-    "open-yard/media/forge.webp": "c8d4c2ed80cbd9859c7cb05aa645e87d7c144d3767cbf7bfcdcd695cc6a1f910",
-    "open-yard/media/glass-detail.webp": "fe6d78cb86f30a9c8a431b25c52859e97e86a83749ff2f9f3e6919aa0f433545",
-    "open-yard/media/glass.webp": "8474aa1fdc530a6c6d6ce4a298267cdfffaa4a4b277894fcea06fbe7c25d8728",
-    "open-yard/media/letter-detail.webp": "6135b6e5fa286d9e4d18e610e2ad99299a586d4bff20a3162b01bd4f5ce88a12",
-    "open-yard/media/letter.webp": "5ef0c84eddad3141803d160570e57d4c03463870b9d2a6b58a816e69edbd5510",
-    "open-yard/media/loom-detail.webp": "7cbbd07c92238f5755f03b843a431b4b732523046b1c5d72e526496eb00a88dd",
-    "open-yard/media/loom.webp": "b86c2c8f53a834ebdefb1d46733d5d251c3a977fc689b987c17cd195b80d838c",
-    "open-yard/media/wood-detail.webp": "935b1af1e297a277f086ff85b7a9b1b10bee15ac33168bda0fc975853987f29d",
-    "open-yard/media/wood.webp": "918007a27311a72a6479d0998bdbc1152004626406d5fd8d6a5baa7db4942363",
-    "open-yard/reader-2eb78c0190.js": "2eb78c01901cb835929e79f92394214c5f7b1a0fee016d11045b48fa3e29958e",
-    "open-yard/reader-9c1689875a.js": "9c1689875af6d05a16d0648f1d56b41aa6d292f72302d894ee32d8573a82d3f3",
-    "./": "15c71c6802e67fa8681c09d49f1b13a804774c300bb128726f1134f3373f028a",
-    "open-yard/": "d98a55ba087bdce283d467cb34fea7f0af9a7348d3feb1fb4b126bf19c2ecd82",
-    "open-yard/guide/": "390da7ea40f3ccdfbe0022d1a14a790e7c0961aefc1fb2a2a43bf059f0bead96",
-    "open-yard/afternoon/": "146e3be4b7f4c22c5b04eadf101a3c32e4dfca742a89e16834bef67a5ed271be"
+  "http200AndMatchingSha256": {
+    "manifest": "works/next/pages-manifest.json",
+    "manifestSha256": "d971610bdc14fa8db4c4d8ce09e778dd531a401602889027fc9ffdc99a4690c2",
+    "excluded": [
+      ".nojekyll"
+    ],
+    "files": 386,
+    "pageUrls": 67,
+    "total": 453,
+    "failed": 0
+  },
+  "initialRun": {
+    "pages": "9670514cc10303101ef27ba6763c4d71fc40c259",
+    "passed": 19,
+    "failed": 3,
+    "issue": "Search, category filters and stage selection could be used before event handlers were attached.",
+    "fix": "Delayed controls until hydration, preserved static links and tested slow loading and disabled scripts on both viewports."
   }
 }
