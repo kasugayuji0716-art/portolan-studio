@@ -19,7 +19,13 @@ export async function writeDraft(answer: unknown, github = false) {
   const tag = basename(path)
   const { receipt } = await supply(github ? 'github' : 'local', path)
   const project = join(path, 'studio')
-  for (const file of ['app/open-yard', 'app/global-not-found.tsx', 'tsconfig.json', 'next.config.ts']) {
+  for (const file of [
+    'app/open-yard',
+    'app/global-not-found.tsx',
+    'Ready.tsx',
+    'tsconfig.json',
+    'next.config.ts',
+  ]) {
     await cp('studio/' + file, join(project, file), { recursive: true })
   }
   for (const key of Object.keys(stock.files)) {

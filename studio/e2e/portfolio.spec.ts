@@ -417,6 +417,16 @@ test('isolated examples render the real actions, carousel, filter and dialog wit
   await start('ActionButton')
   await byName(page, 'コースに追加する').click()
   await expect(byName(page, '追加済み・取り消す')).toBeVisible()
+  await start('Panel')
+  await page.locator('.oy-still').click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.oy-still')).toBeFocused()
+  for (const part of ['PhotoCarousel', 'IconButton']) {
+    await start(part)
+    await byName(page, '次の工房写真').click()
+    await expect(page.locator('.oy-lead-tools a')).toContainText('六号炉')
+  }
   await start('Disclosure')
   await page.locator('summary').click()
   await expect(page.locator('details[open]')).toContainText('架空の工房開放日')
@@ -443,9 +453,12 @@ test('server-rendered pages keep the catalog, source and event description witho
     const page = await context.newPage()
     await page.goto('library/category/dialogs/')
     await expect(page.locator('a[data-part]')).toHaveCount(3)
+    await expect(page.locator('nav[aria-label="部品カテゴリ"] a').first()).toBeVisible()
     await page.locator('[data-part=PlanSheet]').click()
     await expect(page.getByRole('heading', { name: '見学プラン', exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: '実装を見る' })).toBeVisible()
+    await page.goto('record/brief/')
+    await expect(page.locator('.browse nav a').first()).toBeVisible()
     await page.goto('open-yard/')
     await expect(page.locator('h1')).toContainText('OPEN')
     await page.locator('#info summary').first().click()
@@ -453,4 +466,42 @@ test('server-rendered pages keep the catalog, source and event description witho
   } finally {
     await context.close()
   }
+})
+
+test('delayed scripts leave ordinary links readable and arm controls only after hydration', async ({
+  page,
+}) => {
+  // Hold the actual JS responses, not the HTML. The browser can paint the page before any listener exists.
+  const deferred = async (path: string, control: string, link: string) => {
+    let grant!: () => void
+    const gate = new Promise<void>((resolve) => {
+      grant = resolve
+    })
+    const pattern = '**/_next/static/**/*.js'
+    await page.route(pattern, async (route) => {
+      await gate
+      await route.fallback()
+    })
+    try {
+      await page.goto(path, { waitUntil: 'commit' })
+      await expect(page.locator(link).first()).toBeVisible()
+      await expect(page.locator(control).first()).toBeDisabled({ timeout: 3000 })
+    } finally {
+      grant()
+    }
+    await page.waitForLoadState('load')
+    await expect(page.locator(control).first()).toBeEnabled()
+    await page.unroute(pattern)
+  }
+  await deferred('library/category/select/?demo=1', 'input[type=search]', 'a[data-part=TimeSlot]')
+  await expect(page.getByRole('checkbox', { name: '動作を試せる' })).toBeChecked()
+  await page.getByRole('searchbox').fill('ＴｉｍｅＳｌｏｔ')
+  await expect(page.locator('a[data-part]')).toHaveCount(1)
+  await deferred('record/facts/', '.select-mobile select', '.next-step a')
+  await deferred('library/TimeSlot/', 'button[aria-label="実画面を拡大"]', 'a[href$="/VisitCard/"]')
+  await byName(page, '動作を試す').click()
+  await expect(page.locator('[data-live]')).toBeVisible()
+  await deferred('open-yard/', '#venue-forge .oy-slot', '.oy-brand')
+  await forge(page).first().click()
+  await expect(glass(page).first()).toContainText('7分不足')
 })

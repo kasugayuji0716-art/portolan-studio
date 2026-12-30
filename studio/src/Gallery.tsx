@@ -1,4 +1,5 @@
 'use client'
+import { useReady } from '../Ready'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import {
@@ -49,6 +50,7 @@ type Props = {
 }
 const normal = (str: string) => str.normalize('NFKC').trim().toLowerCase()
 export function Gallery({ categories, parts, levels, group, version }: Props) {
+  const ready = useReady()
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState('')
   const [standalone, limit] = useState(false)
@@ -137,6 +139,7 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
           <label className={s.search}>
             <Search size={19} />
             <input
+              disabled={!ready}
               type="search"
               aria-label="部品を検索"
               ref={input}
@@ -147,6 +150,7 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
             />
             {query ? (
               <button
+                disabled={!ready}
                 type="button"
                 aria-label="検索語を消す"
                 onClick={() => {
@@ -163,6 +167,7 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
           <label className={s.mobileCategories}>
             <LayoutGrid size={16} />
             <select
+              disabled={!ready}
               aria-label="部品カテゴリ"
               value={group}
               onChange={(e) => location.assign(groupUrl(e.target.value) + suffix())}
@@ -178,6 +183,7 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
           <div className={s.levels} role="group" aria-label="部品の大きさ">
             {filters.map(([key, name]) => (
               <button
+                disabled={!ready}
                 key={key}
                 type="button"
                 aria-pressed={key === level}
@@ -196,6 +202,7 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
           <div className={s.checks}>
             <label className={s.check}>
               <input
+                disabled={!ready}
                 type="checkbox"
                 checked={interactive}
                 onChange={(e) => update(query, level, standalone, e.target.checked)}
@@ -204,6 +211,7 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
             </label>
             <label className={s.check}>
               <input
+                disabled={!ready}
                 type="checkbox"
                 checked={standalone}
                 onChange={(e) => update(query, level, e.target.checked)}
@@ -251,7 +259,7 @@ export function Gallery({ categories, parts, levels, group, version }: Props) {
             <Search size={30} />
             <h3>該当する部品がありません</h3>
             {active && (
-              <button type="button" onClick={() => update('', '', false, false)}>
+              <button disabled={!ready} type="button" onClick={() => update('', '', false, false)}>
                 <RotateCcw size={15} />
                 絞り込みを解除
               </button>

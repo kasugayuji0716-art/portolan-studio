@@ -1047,3 +1047,17 @@ body:has(dialog[open]) {
     letter-spacing: -0.07em;
   }
 }
+
+#root :is(input, button, select):disabled {
+  cursor: progress;
+  opacity: 0.68;
+}
+@media (scripting: none) {
+  #root .select-mobile,
+  #root .devices {
+    display: none;
+  }
+  #root .browse nav {
+    display: block;
+  }
+}

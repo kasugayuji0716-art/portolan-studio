@@ -1,4 +1,5 @@
 'use client'
+import { useReady } from '../Ready'
 import { useState, useEffect } from 'react'
 import { library, partUrl, jobUrl } from '../paths'
 import {
@@ -15,6 +16,7 @@ import {
 import { pages, assetUrl } from './data'
 import { Zoom } from './Zoom'
 export function Preview({ parts, jobIds }: { parts: { id: string; name: string }[]; jobIds: string[] }) {
+  const ready = useReady()
   const [id, choose] = useState('home')
   useEffect(() => {
     function navigate() {
@@ -71,6 +73,7 @@ export function Preview({ parts, jobIds }: { parts: { id: string; name: string }
             </nav>
             <div className="devices">
               <button
+                disabled={!ready}
                 className="hit"
                 aria-label="PCの表示"
                 title="PCの表示"
@@ -80,6 +83,7 @@ export function Preview({ parts, jobIds }: { parts: { id: string; name: string }
                 <Monitor size={18} />
               </button>
               <button
+                disabled={!ready}
                 className="hit"
                 aria-label="スマホの表示"
                 title="スマホの表示"
@@ -90,6 +94,7 @@ export function Preview({ parts, jobIds }: { parts: { id: string; name: string }
               </button>
               <i />
               <button
+                disabled={!ready}
                 className="hit"
                 aria-label="実画面を拡大"
                 title="拡大"

@@ -1316,3 +1316,18 @@
     font-size: 11px;
   }
 }
+
+@media (scripting: none) {
+  .side {
+    display: block;
+    position: static;
+    margin-bottom: 20px;
+  }
+  .tools,
+  .checks,
+  .variantList,
+  .sampleLabel,
+  .panelTitle button {
+    display: none;
+  }
+}

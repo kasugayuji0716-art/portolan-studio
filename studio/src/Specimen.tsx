@@ -1,4 +1,5 @@
 'use client'
+import { useReady } from '../Ready'
 import { useState } from 'react'
 import { Expand, MousePointerClick, ScanEye } from 'lucide-react'
 import { Zoom } from './Zoom'
@@ -8,6 +9,7 @@ import type { Sample } from './inventory'
 import s from './library.module.css'
 
 export function Specimen({ id, name, samples }: { id: string; name: string; samples: Sample[] }) {
+  const ready = useReady()
   const [index, choose] = useState(0)
   const [zoom, enlarge] = useState(false)
   const [live, start] = useState(false)
@@ -18,7 +20,13 @@ export function Specimen({ id, name, samples }: { id: string; name: string; samp
       <div className={s.panelTitle}>
         <h2>プレビュー</h2>
         {hasExample(id) && (
-          <button type="button" className={s.tryIt} aria-pressed={live} onClick={() => start(!live)}>
+          <button
+            disabled={!ready}
+            type="button"
+            className={s.tryIt}
+            aria-pressed={live}
+            onClick={() => start(!live)}
+          >
             {live ? (
               <>
                 <ScanEye size={16} />
@@ -33,7 +41,12 @@ export function Specimen({ id, name, samples }: { id: string; name: string; samp
           </button>
         )}
         {!live && (
-          <button className="hit" aria-label="部品を拡大" onClick={() => enlarge(true)}>
+          <button
+            disabled={!ready}
+            className="hit"
+            aria-label="部品を拡大"
+            onClick={() => enlarge(true)}
+          >
             <Expand size={18} />
           </button>
         )}
@@ -42,7 +55,12 @@ export function Specimen({ id, name, samples }: { id: string; name: string; samp
         {live ? (
           <Example id={id} />
         ) : (
-          <button type="button" aria-label="実画面を拡大" onClick={() => enlarge(true)}>
+          <button
+            disabled={!ready}
+            type="button"
+            aria-label="実画面を拡大"
+            onClick={() => enlarge(true)}
+          >
             <img src={active.file} alt={label} />
           </button>
         )}
@@ -50,7 +68,13 @@ export function Specimen({ id, name, samples }: { id: string; name: string; samp
       {!live && samples.length > 1 && (
         <div className={s.variantList} role="group" aria-label="表示例">
           {samples.map((sample, i) => (
-            <button key={sample.file} type="button" aria-pressed={i === index} onClick={() => choose(i)}>
+            <button
+              disabled={!ready}
+              key={sample.file}
+              type="button"
+              aria-pressed={i === index}
+              onClick={() => choose(i)}
+            >
               {sample.label}
             </button>
           ))}

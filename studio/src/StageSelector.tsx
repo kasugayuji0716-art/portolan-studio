@@ -1,4 +1,5 @@
 'use client'
+import { useReady } from '../Ready'
 import { jobUrl } from '../paths'
 export function StageSelector({
   jobs,
@@ -7,10 +8,15 @@ export function StageSelector({
   jobs: { id: string; label: string; attempts: number }[]
   selected: string
 }) {
+  const ready = useReady()
   return (
     <label className="select-mobile">
       工程を選択
-      <select value={selected} onChange={(e) => location.assign(jobUrl(e.target.value))}>
+      <select
+        disabled={!ready}
+        value={selected}
+        onChange={(e) => location.assign(jobUrl(e.target.value))}
+      >
         {jobs.map((j, i) => (
           <option key={j.id} value={j.id}>
             {i + 1}. {j.label}
