@@ -1,0 +1,165 @@
+{
+  "browser": "159.0.8154.113",
+  "library": "e1295b7af06c6d7127921cab093b04be03009b80716760cd5fcb3f161000b8f1",
+  "samples": [
+    {
+      "id": "Panorama",
+      "route": "sites/sen/",
+      "width": 1100,
+      "height": 792,
+      "digest": "731c228ed600ffe78e70889bdabbe9fec7dbedb076be0a98ab850357c2cab6ac"
+    },
+    {
+      "id": "IndexGrid",
+      "route": "sites/sen/",
+      "width": 1100,
+      "height": 1335,
+      "digest": "a88a92e280bb4b6b6287151a28fe92d42fcf9e067837dfc517d06f870eae1abd"
+    },
+    {
+      "id": "Door",
+      "route": "sites/sen/",
+      "width": 1100,
+      "height": 340,
+      "digest": "65a71a9a4004c7e2a844a6dc4c640daa2b95ae3f4f8fee2aa0c717b24d09d40a"
+    },
+    {
+      "id": "ChoiceGroup-sen",
+      "route": "sites/sen/",
+      "width": 343,
+      "height": 46,
+      "digest": "53b1b22eca86bb8b8dabd17c02ef37f42cbe8f65cd49f3b3a1e721da7d03c047"
+    },
+    {
+      "id": "Chapter",
+      "route": "sites/sen/studio/",
+      "width": 1100,
+      "height": 336,
+      "digest": "5db0d29947473ba47b3c29ee62903a84e5963ebca72e1e7f48a1012280986ff1"
+    },
+    {
+      "id": "PhotoEssay",
+      "route": "sites/sen/studio/",
+      "width": 1100,
+      "height": 612,
+      "digest": "a4674c2d46535505390fc40bc16810f2d9861368280ba8d266d5115356914216"
+    },
+    {
+      "id": "Questions",
+      "route": "sites/sen/studio/",
+      "width": 1100,
+      "height": 609,
+      "digest": "25ee8ee3f3296f452a7ef905ebe8c0c1bc935d66143e4544aa6899df635a3fab"
+    },
+    {
+      "id": "ObjectView",
+      "route": "sites/sen/works/louvre/",
+      "width": 1100,
+      "height": 841,
+      "digest": "201b692e6cb11bb2d4cdfaf27e8eac0760f3018cf72ee9b871b1c8a405d23dbd"
+    },
+    {
+      "id": "Specifications",
+      "route": "sites/sen/works/louvre/",
+      "width": 1100,
+      "height": 667,
+      "digest": "d9811ad2f32ba844c5a78bda0a4379a4b7399309862b95a2cf2ea394f0ac7733"
+    },
+    {
+      "id": "NextWork",
+      "route": "sites/sen/works/louvre/",
+      "width": 1100,
+      "height": 185,
+      "digest": "a370685177285d67d0c74e36b6d82d61dcfa5c49c78b79789a7a69ab4491851b"
+    },
+    {
+      "id": "StillLife",
+      "route": "sites/tohaku/",
+      "width": 1100,
+      "height": 666,
+      "digest": "e3e93dbf47c255ddd8025eae1f93e608dc85d4af33cdb6116f4813296123e724"
+    },
+    {
+      "id": "ChoiceGroup-tohaku",
+      "route": "sites/tohaku/",
+      "width": 340,
+      "height": 46,
+      "digest": "6d4373824aafe03239270e6beae912419fc5190e6052ae98c517e25fbad4831e"
+    },
+    {
+      "id": "ObjectView-tohaku",
+      "route": "sites/tohaku/pieces/steep/",
+      "width": 1100,
+      "height": 666,
+      "digest": "7940ac7d8605358ab7e874711924830610ba8d6fa513a798989ed7e0ceb17264"
+    },
+    {
+      "id": "Launch",
+      "route": "sites/cuepin/",
+      "width": 1100,
+      "height": 673,
+      "digest": "89acc086a520a2749a17886b2e2cb4a8ad2a8330d652a794043ebee5835f724d"
+    },
+    {
+      "id": "PinBoard",
+      "route": "sites/cuepin/",
+      "width": 250,
+      "height": 323,
+      "digest": "5cc4c5b68cd1a99d28b47e05740dd54a093e814f9f5dbfd6f7205be4a1fdb0f1"
+    },
+    {
+      "id": "Method",
+      "route": "sites/cuepin/",
+      "width": 1100,
+      "height": 455,
+      "digest": "eba68ae608935b86685d4673b2032c355bad680d7fa39769d6779e49da9d2823"
+    },
+    {
+      "id": "Estimator",
+      "route": "sites/cuepin/pricing/",
+      "width": 1100,
+      "height": 388,
+      "digest": "b655e0a22298282c81bfa4b90751de6453807db54c442bea5035fd31806cd12f"
+    },
+    {
+      "id": "PlanTable",
+      "route": "sites/cuepin/pricing/",
+      "width": 1100,
+      "height": 502,
+      "digest": "dbd86db3ffc1b6c5474fcd1b282545b33cfdc178af01473fab8811dee57afab4"
+    },
+    {
+      "id": "Desk",
+      "route": "sites/cuepin/review/",
+      "width": 1100,
+      "height": 860,
+      "digest": "24b5649b36f74e6e5eb3a574bc116a52cec13ed02d456dd131894b20349d0e0f"
+    },
+    {
+      "id": "ChoiceGroup-cuepin",
+      "route": "sites/cuepin/review/",
+      "width": 198,
+      "height": 54,
+      "digest": "418b059087e6aa7b1881f48ff87953dc609a32b68568aa358d350cc135543309"
+    }
+  ],
+  "photos": {
+    "bisque": "9e0ecc7c3ab6986800cefe0d29241aa7d3a17c09fb868ad68bf8b93d9ef5b91a",
+    "cut": "1a30bbc0367353f39de08216fc76b9313395df73760de9994980e831147436f3",
+    "edge": "23fa43ea374d56321d1192e065e4fcb7c18d1dd7a162213f840f5a147a07017d",
+    "gable": "9c701916dcb967fd27b47d5aa6155a6268864ec7f95e9a7eadc59afa03bb6247",
+    "grove": "9022b1266f75df692dc0b9fda6c5fb48a9eedf8f84ab9ce5be8ea62d707b740c",
+    "jar": "76ca6e9f9b5b8be0753dd8a0b3eb242ee94a254896d6e3b58f2267317d5baa82",
+    "joint": "18759e9116913d110b036a9a7803bface208ae1a205aa8e9cbec13aba5f05c7f",
+    "kiln": "198a7f398bcaeea4f7f707c6c946a620463706ed1115c808240953c5cf52cb88",
+    "louvre": "c27ca3e40e38efe2209ad3e5e472c6fe06d37b48b1d96ab52cf2742b8a99ca39",
+    "mat": "16853d9b6f57e833a0a091702d9e03201a2ac17f47e8a2d50ee27951e07a13fc",
+    "shelf": "b1ef4dd32eeb84657bea7556506744392dacb5db9fbabecf48fe4f7f563587db",
+    "slat": "514362392e021bc8789a542f20b20a98f1628ca8de6ee0d68f9bd002ea52c6bb",
+    "steep": "aa4ac9dab05be5f603ead2c9c8b56a929bbdea94a355fc4eba79525512dc6688",
+    "surf": "cc5a40d94d2278498474569a70df35c8b5caf4bc15573c2f3411e7b9adb77ef1",
+    "tree": "0146063af4d9f4eec4ffd252c5020252400029f3c907d046e5d35341546fc7e4",
+    "vessel": "9704fe9717bdc94e886a076bfbbf7582b46aff1b95bbd22238601b3e7d2c2ed3",
+    "wheel": "2c3dcb1412a76b493bc1942640dde053b02cc76ce2a6dce846576b29bf9b7bdc"
+  }
+}

@@ -1,0 +1,1043 @@
+{
+  "version": "5.0.0",
+  "base": {
+    "revision": "d8f9e60bf29e66890cb7d7e1bbc3796d10bd37f7",
+    "digest": "d82bf91fade4cea0539537620d146432790e90dd18edf84be1c38999ac2a2a2e"
+  },
+  "files": {
+    "catalog.ts": "309aef30f9b438a5dbe3ce2777364d281c8f8e722231f5316deca9ec556812b5",
+    "contract.ts": "9a289b9594ad57b532b4e10ac18093aefa112ea076812712dbacb0d2c9b61068",
+    "relations.ts": "eb9b9a1571843f4349e431ecfdb268e3fd352b9dd80fa20563ed20f43ce55822",
+    "Binding.tsx": "5219eb4d1aa2b5b89b957885494e2fae5d076bc18f34fd61f4ed1279e3afda7f",
+    "Collection.tsx": "423e311a191169c4768e4be16c4e8c02debfe4e2737ed64b489bf7eded008f16",
+    "Proof.tsx": "6d11170975c279ec4aaff4db6cd9fd201f0f27f7f2fc74a68e1303412a72c5af",
+    "Page.tsx": "a8f442a1e6c0ce6911e569d8967fca4f26c5b1508518728c13eb3711f184603d",
+    "scene.tsx": "a8d9cb92642f746d1f8c93c0a16c0df42d80103e58e18fde7d279d4588b15e09",
+    "routes.ts": "8f0ab7cab55f91a065b1f381876e1796ba0d5589ee32a1c1a9cea64491d02063",
+    "reviewState.ts": "edc0cff62cd9d01cd9aa99803707176d2513937f04d031e0e3c79bd416858012",
+    "styles/objects.css": "dd9fe45e8a188e2922f4f52128fe26710d3b6c7c41eb3c360f7e7dfc35b91fdd",
+    "styles/core.css": "8d45623253f111b96d388257bcc23efd774d803280a16544930474e760bf9f55",
+    "styles/proof.css": "e8a5efb373b44f3b148418b1830b6a6b9ea5106633a301894f03d2b35675f6bb",
+    "recipes.json": "444bd93de1b6dde9d5e53c8478ac86f7bf39ceac95e30e8e8ebc070ec1ec3d1f",
+    "composition.ts": "9167bb00474f1b9ed940bcc556cf5b6412e7cb78c3aacdc304354f22f71ffa39",
+    "layouts.json": "8e9dd860c4d60db777b433170dd25760d41844c2d3bd6caad37be302378b567f"
+  },
+  "screens": {
+    "sen-A-390.jpg": "a3539565542100a54d98b89941a204f71451edfff111782acbdd1f41cf3ae374",
+    "sen-A-1440.jpg": "4c9d40d9f0fa49660a477327cdb3c54fe9b19df7f432d2a64cedc4c6452faeb5",
+    "sen-B-390.jpg": "72330a95899ebf63a0c9733a2d30ea8f87c2d75babc44699a0a054827beef0b8",
+    "sen-B-1440.jpg": "cf12cd5184a1cd3a8efaf84a103675a2ef6c848e1b76d188bf34b1694289e50a",
+    "tohaku-A-390.jpg": "3b7426a88eb08e635e99d2bbbf3cbef9327e6c69c366c67045634ac0597f3648",
+    "tohaku-A-1440.jpg": "05f3c094c37c9de09df20e82198cef93689d4ae15f34e3d898832f31b726b688",
+    "tohaku-B-390.jpg": "3921d02d7784c6468d9a4d2cf0d1f5e20185ab974e654e58a92fbe4c4c90204c",
+    "tohaku-B-1440.jpg": "0304083ff7746dce51c0274af526dbd67767bc9595c81c8ae4d0fed3adffc032",
+    "cuepin-A-390.jpg": "94f745a7703483b997fdf51fea0fac83004f54b8fc6e50bb600be54b91f1d8b7",
+    "cuepin-A-1440.jpg": "d997c4f824216413f0c192753744eaa3b1a96664954c81b683bd1c86640971de",
+    "cuepin-B-390.jpg": "edde594f86147a4dad1ddfe5dc54fa2c12423053cc7514695814337561257307",
+    "cuepin-B-1440.jpg": "8b311de3ad2ace96adbfd788f9efc40780c05994fb3136019fb0b2a4cef9a203"
+  },
+  "parts": [
+    {
+      "id": "Panorama",
+      "name": "全景から入る作品扉",
+      "need": "series",
+      "slot": "lead",
+      "serves": [
+        "introduce"
+      ],
+      "expression": "画面いっぱいの一枚と送り操作",
+      "weight": 3,
+      "condition": "写真の上に案件名と通し番号。横長や空のある写真向き。選んだ作品の詳細へ。",
+      "variants": [
+        "bleed",
+        "margin"
+      ],
+      "children": [
+        "SlideCounter",
+        "IconButton",
+        "ActionLink"
+      ],
+      "prefer": [
+        "IndexGrid",
+        "Manifesto"
+      ],
+      "avoid": [
+        "PhotoEssay"
+      ],
+      "dependencies": [
+        "SlideCounter",
+        "IconButton",
+        "ActionLink"
+      ],
+      "usedBy": [
+        "sen/home"
+      ]
+    },
+    {
+      "id": "StillLife",
+      "name": "余白のある写真扉",
+      "need": "series",
+      "slot": "lead",
+      "serves": [
+        "introduce"
+      ],
+      "expression": "組み写真・余白・二行の言葉",
+      "weight": 3,
+      "condition": "文字と写真を別の領域に置く。縦長写真向き。一覧へ進む。",
+      "variants": [
+        "offset",
+        "paired"
+      ],
+      "children": [
+        "ActionLink"
+      ],
+      "prefer": [
+        "Manifesto",
+        "IndexGrid"
+      ],
+      "avoid": [
+        "PhotoEssay"
+      ],
+      "dependencies": [
+        "ActionLink"
+      ],
+      "usedBy": [
+        "tohaku/home"
+      ]
+    },
+    {
+      "id": "Launch",
+      "name": "操作できる製品扉",
+      "need": "teaser",
+      "slot": "lead",
+      "serves": [
+        "introduce"
+      ],
+      "expression": "短い約束と指摘を読めるポスター",
+      "weight": 3,
+      "condition": "主操作は校正体験。ポスターの2つのピンをタップ可能。",
+      "variants": [
+        "side",
+        "center"
+      ],
+      "children": [
+        "PinBoard",
+        "ActionLink"
+      ],
+      "prefer": [
+        "Method"
+      ],
+      "avoid": [],
+      "dependencies": [
+        "PinBoard",
+        "IconButton",
+        "ActionLink"
+      ],
+      "usedBy": [
+        "cuepin/home"
+      ]
+    },
+    {
+      "id": "Desk",
+      "name": "校正ワークスペース",
+      "need": "proof",
+      "slot": "lead",
+      "serves": [
+        "review"
+      ],
+      "expression": "2版とコメント、承認、書き出し",
+      "weight": 3,
+      "condition": "確認は修正版だけ。2件確認済みで承認、承認後に保存。",
+      "variants": [
+        "canvas",
+        "columns"
+      ],
+      "children": [
+        "PinBoard",
+        "ChoiceGroup",
+        "ActionButton",
+        "DownloadButton"
+      ],
+      "prefer": [
+        "Method",
+        "Door"
+      ],
+      "avoid": [],
+      "dependencies": [
+        "PinBoard",
+        "IconButton",
+        "ChoiceGroup",
+        "ActionButton",
+        "DownloadButton"
+      ],
+      "usedBy": [
+        "cuepin/detail"
+      ]
+    },
+    {
+      "id": "ObjectView",
+      "name": "作品の肖像",
+      "need": "item",
+      "slot": "lead",
+      "serves": [
+        "subject"
+      ],
+      "expression": "単品の写真と短い読み解き",
+      "weight": 3,
+      "condition": "作品ごとに画像と作品名を差し替える。",
+      "variants": [
+        "wide",
+        "portrait"
+      ],
+      "children": [
+        "ActionLink"
+      ],
+      "prefer": [
+        "Specifications",
+        "Manifesto"
+      ],
+      "avoid": [
+        "PhotoEssay"
+      ],
+      "dependencies": [
+        "ActionLink"
+      ],
+      "usedBy": [
+        "sen/detail",
+        "tohaku/detail"
+      ]
+    },
+    {
+      "id": "Chapter",
+      "name": "章の扉",
+      "need": "heading",
+      "slot": "lead",
+      "serves": [
+        "orient"
+      ],
+      "expression": "和文と欧文の短い表題",
+      "weight": 3,
+      "condition": "最初の画面で次の判断材料が見える程度に短く。",
+      "variants": [
+        "center",
+        "left"
+      ],
+      "children": [],
+      "prefer": [
+        "Estimator",
+        "PhotoEssay",
+        "Manifesto"
+      ],
+      "avoid": [],
+      "dependencies": [],
+      "usedBy": [
+        "sen/more",
+        "tohaku/more",
+        "cuepin/more"
+      ]
+    },
+    {
+      "id": "IndexGrid",
+      "name": "用途で選べる索引",
+      "need": "index",
+      "slot": "body",
+      "serves": [
+        "browse"
+      ],
+      "expression": "写真の反復と切り替え",
+      "weight": 2,
+      "condition": "4件を2用途で絞り込める。各項目から詳細へ。",
+      "variants": [
+        "stagger",
+        "grid",
+        "list"
+      ],
+      "children": [
+        "ChoiceGroup",
+        "ActionLink"
+      ],
+      "prefer": [
+        "PhotoEssay",
+        "Door",
+        "Manifesto"
+      ],
+      "avoid": [],
+      "dependencies": [
+        "ChoiceGroup",
+        "ActionLink"
+      ],
+      "usedBy": [
+        "sen/home",
+        "tohaku/home"
+      ]
+    },
+    {
+      "id": "PhotoEssay",
+      "name": "写真と読み物",
+      "need": "journal",
+      "slot": "body",
+      "serves": [
+        "explain"
+      ],
+      "expression": "本文と写真の対",
+      "weight": 2,
+      "condition": "写真は扉に使ったものを連続させない。詳細では各作品の部分写真を引く。",
+      "variants": [
+        "reverse",
+        "forward"
+      ],
+      "children": [],
+      "prefer": [
+        "Questions",
+        "Specifications",
+        "Door"
+      ],
+      "avoid": [],
+      "dependencies": [],
+      "usedBy": [
+        "sen/more",
+        "tohaku/home",
+        "tohaku/more"
+      ]
+    },
+    {
+      "id": "Manifesto",
+      "name": "言葉の間",
+      "need": "journal",
+      "slot": "body",
+      "serves": [
+        "explain"
+      ],
+      "expression": "行間を広くした散文",
+      "weight": 1,
+      "condition": "強い写真の後に静かなまとまりをつくる。",
+      "variants": [
+        "indent",
+        "center"
+      ],
+      "children": [],
+      "prefer": [
+        "IndexGrid",
+        "Questions",
+        "Specifications"
+      ],
+      "avoid": [],
+      "dependencies": [],
+      "usedBy": []
+    },
+    {
+      "id": "Specifications",
+      "name": "素材と寸法",
+      "need": "specifics",
+      "slot": "body",
+      "serves": [
+        "facts"
+      ],
+      "expression": "部分写真と事実を整列",
+      "weight": 2,
+      "condition": "原票から名称、数値、素材を引く。部分写真は他と重複させない。",
+      "variants": [
+        "inline",
+        "rail"
+      ],
+      "children": [
+        "FactList"
+      ],
+      "prefer": [
+        "NextWork"
+      ],
+      "avoid": [
+        "PhotoEssay"
+      ],
+      "dependencies": [
+        "FactList"
+      ],
+      "usedBy": [
+        "sen/detail",
+        "tohaku/detail"
+      ]
+    },
+    {
+      "id": "Method",
+      "name": "操作の道筋",
+      "need": "process",
+      "slot": "body",
+      "serves": [
+        "steps"
+      ],
+      "expression": "番号と動作の組",
+      "weight": 1,
+      "condition": "指摘、修正、承認を同じ順に見せる。",
+      "variants": [
+        "rows",
+        "columns"
+      ],
+      "children": [],
+      "prefer": [
+        "Questions",
+        "Door"
+      ],
+      "avoid": [],
+      "dependencies": [],
+      "usedBy": [
+        "cuepin/home"
+      ]
+    },
+    {
+      "id": "Estimator",
+      "name": "料金の試算",
+      "need": "rate",
+      "slot": "body",
+      "serves": [
+        "estimate"
+      ],
+      "expression": "人数・期間と集計値",
+      "weight": 2,
+      "condition": "年額は月額10か月分。編集者は1〜30名。",
+      "variants": [
+        "split",
+        "bar"
+      ],
+      "children": [
+        "ChoiceGroup",
+        "IconButton"
+      ],
+      "prefer": [
+        "PlanTable"
+      ],
+      "avoid": [],
+      "dependencies": [
+        "ChoiceGroup",
+        "IconButton"
+      ],
+      "usedBy": [
+        "cuepin/more"
+      ]
+    },
+    {
+      "id": "PlanTable",
+      "name": "プランの比較",
+      "need": "rate",
+      "slot": "body",
+      "serves": [
+        "compare"
+      ],
+      "expression": "条件を揃えた二列",
+      "weight": 1,
+      "condition": "料金の試算結果に続ける。",
+      "variants": [
+        "rows",
+        "cards"
+      ],
+      "children": [
+        "FactList"
+      ],
+      "prefer": [
+        "Questions"
+      ],
+      "avoid": [],
+      "dependencies": [
+        "FactList"
+      ],
+      "usedBy": [
+        "cuepin/more"
+      ]
+    },
+    {
+      "id": "Questions",
+      "name": "よくある質問",
+      "need": "questions",
+      "slot": "body",
+      "serves": [
+        "answer"
+      ],
+      "expression": "開閉する項目",
+      "weight": 1,
+      "condition": "本文と主操作の後。補足だけを隠す。",
+      "variants": [
+        "split",
+        "stack"
+      ],
+      "children": [
+        "Disclosure"
+      ],
+      "prefer": [
+        "Door"
+      ],
+      "avoid": [],
+      "dependencies": [
+        "Disclosure"
+      ],
+      "usedBy": [
+        "sen/more",
+        "tohaku/more",
+        "cuepin/more"
+      ]
+    },
+    {
+      "id": "NextWork",
+      "name": "次の作品",
+      "need": "item",
+      "slot": "exit",
+      "serves": [
+        "continue"
+      ],
+      "expression": "次の一枚へのリンク",
+      "weight": 1,
+      "condition": "現在の作品を飛ばし、末尾では先頭に戻る。",
+      "variants": [
+        "photo",
+        "type"
+      ],
+      "children": [
+        "ActionLink"
+      ],
+      "prefer": [],
+      "avoid": [],
+      "dependencies": [
+        "ActionLink"
+      ],
+      "usedBy": [
+        "sen/detail",
+        "tohaku/detail"
+      ]
+    },
+    {
+      "id": "Door",
+      "name": "次の行き先",
+      "need": "switch",
+      "slot": "exit",
+      "serves": [
+        "continue"
+      ],
+      "expression": "ページをまたぐ案内",
+      "weight": 1,
+      "condition": "隣のページへの実在するリンク。",
+      "variants": [
+        "band",
+        "line"
+      ],
+      "children": [
+        "ActionLink"
+      ],
+      "prefer": [],
+      "avoid": [],
+      "dependencies": [
+        "ActionLink"
+      ],
+      "usedBy": [
+        "sen/home",
+        "sen/more",
+        "tohaku/home",
+        "tohaku/more",
+        "cuepin/home",
+        "cuepin/detail",
+        "cuepin/more"
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "id": "TimeSlot",
+      "name": "時刻ボタン",
+      "scope": "OPEN YARD内",
+      "role": "選択",
+      "host": ".oy-card 内の時刻行",
+      "companion": "Advice",
+      "avoid": "理由が読めない無効化",
+      "weight": 2,
+      "expression": "時刻の反復"
+    },
+    {
+      "id": "PhotoTrigger",
+      "name": "写真から詳細を開く",
+      "scope": "OPEN YARD内",
+      "role": "発見",
+      "host": "VisitCard 内",
+      "companion": "PhotoLabel",
+      "avoid": "説明のない画像リンク",
+      "weight": 2,
+      "expression": "横長の写真"
+    },
+    {
+      "id": "PlanButton",
+      "name": "件数付きボタン",
+      "scope": "OPEN YARD内",
+      "role": "移動",
+      "host": "YardHeader 内",
+      "companion": "PlanSheet",
+      "avoid": "別の強いボタンとの並置",
+      "weight": 2,
+      "expression": "反転した件数"
+    },
+    {
+      "id": "DateRange",
+      "name": "開催日ラベル",
+      "scope": "OPEN YARD内",
+      "role": "理解",
+      "host": "Poster 内",
+      "companion": "EventRibbon",
+      "avoid": "年や曜日の省略",
+      "weight": 1,
+      "expression": "日付と曜日"
+    },
+    {
+      "id": "ChoiceGroup",
+      "name": "単一選択グループ",
+      "scope": "枠付きで再利用",
+      "role": "選択",
+      "host": ".af-tools または選択用の枠。最小高44px、選択色と文字色を対で指定",
+      "companion": "FactList",
+      "avoid": "選択色を親のCSSから切り離す",
+      "weight": 2,
+      "expression": "等幅の分割"
+    },
+    {
+      "id": "VisitCard",
+      "name": "見学カード",
+      "scope": "OPEN YARD内",
+      "role": "比較",
+      "host": "Schedule 内",
+      "companion": "TimeSlot",
+      "avoid": "カード全体を一つのリンクにする",
+      "weight": 2,
+      "expression": "写真と操作の対"
+    },
+    {
+      "id": "SectionHeading",
+      "name": "和英の見出し",
+      "scope": "OPEN YARD内",
+      "role": "案内",
+      "host": "章の冒頭",
+      "companion": "SectionNav",
+      "avoid": "主見出しとの競合",
+      "weight": 1,
+      "expression": "和英の対"
+    },
+    {
+      "id": "ActionButton",
+      "name": "アクションボタン",
+      "scope": "枠付きで再利用",
+      "role": "行動",
+      "host": "操作領域44px、反転色をもつ枠",
+      "companion": "Toast",
+      "avoid": "隣り合う複数の主操作",
+      "weight": 2,
+      "expression": "単独の強調"
+    },
+    {
+      "id": "CarouselControls",
+      "name": "写真の送り・戻し",
+      "scope": "OPEN YARD内",
+      "role": "移動",
+      "host": "PhotoCarousel 内",
+      "companion": "SlideCounter",
+      "avoid": "戻る操作の省略",
+      "weight": 1,
+      "expression": "対の矢印"
+    },
+    {
+      "id": "IconButton",
+      "name": "アイコンボタン",
+      "scope": "枠付きで再利用",
+      "role": "移動",
+      "host": "名前と44px以上の領域をもつ操作枠",
+      "companion": "SlideCounter",
+      "avoid": "アイコンだけで意味を伝える",
+      "weight": 1,
+      "expression": "単一の記号"
+    },
+    {
+      "id": "DownloadButton",
+      "name": "テキスト保存ボタン",
+      "scope": "枠付きで再利用",
+      "role": "保存",
+      "host": "承認結果または予定表、ファイル名が必要",
+      "companion": "FactList",
+      "avoid": "確定前の結果の保存",
+      "weight": 2,
+      "expression": "文字と保存記号"
+    },
+    {
+      "id": "ScheduleFilters",
+      "name": "日付と種類の絞り込み",
+      "scope": "OPEN YARD内",
+      "role": "選択",
+      "host": "Schedule 内",
+      "companion": "ChoiceGroup",
+      "avoid": "選択件数と候補数の不一致",
+      "weight": 2,
+      "expression": "二軸の選択肢"
+    },
+    {
+      "id": "ActionLink",
+      "name": "矢印付きリンク",
+      "scope": "枠付きで再利用",
+      "role": "移動",
+      "host": "実在する遷移先と44px以上の余白",
+      "companion": "SectionHeading",
+      "avoid": "移動と状態変更の混同",
+      "weight": 1,
+      "expression": "文字と方向"
+    },
+    {
+      "id": "SectionNav",
+      "name": "ページ内ナビ",
+      "scope": "OPEN YARD内",
+      "role": "案内",
+      "host": "YardHeader 内",
+      "companion": "SectionHeading",
+      "avoid": "移動先の見出しがない",
+      "weight": 1,
+      "expression": "短い語の列"
+    },
+    {
+      "id": "YardHeader",
+      "name": "固定ヘッダー",
+      "scope": "OPEN YARD内",
+      "role": "案内",
+      "host": "イベント最上部",
+      "companion": "PlanButton",
+      "avoid": "ページ中盤への挿入",
+      "weight": 1,
+      "expression": "横並びの固定帯"
+    },
+    {
+      "id": "YardFooter",
+      "name": "フッター",
+      "scope": "OPEN YARD内",
+      "role": "案内",
+      "host": "イベント本文末尾",
+      "companion": "FieldGuide",
+      "avoid": "後続の本文",
+      "weight": 1,
+      "expression": "静かな終端"
+    },
+    {
+      "id": "Mark",
+      "name": "シンボルマーク",
+      "scope": "OPEN YARD内",
+      "role": "識別",
+      "host": "OPEN YARD専用",
+      "companion": "YardHeader",
+      "avoid": "他ブランドへの転用",
+      "weight": 1,
+      "expression": "三本の形"
+    },
+    {
+      "id": "PhotoLabel",
+      "name": "写真の番号札",
+      "scope": "OPEN YARD内",
+      "role": "案内",
+      "host": "VisitCard 内",
+      "companion": "PhotoTrigger",
+      "avoid": "低コントラストの直置き",
+      "weight": 1,
+      "expression": "写真上の番号"
+    },
+    {
+      "id": "SlideCounter",
+      "name": "写真カウンター",
+      "scope": "枠付きで再利用",
+      "role": "現在地",
+      "host": "送り操作と同じ枠に置く。単位は写真、先頭は01",
+      "companion": "IconButton",
+      "avoid": "表示枚数と分母の不一致",
+      "weight": 1,
+      "expression": "等幅の分数"
+    },
+    {
+      "id": "PhotoCarousel",
+      "name": "写真カルーセル",
+      "scope": "OPEN YARD内",
+      "role": "発見",
+      "host": "Poster 内",
+      "companion": "CarouselControls",
+      "avoid": "同時に動く別の写真",
+      "weight": 3,
+      "expression": "横断する大写真"
+    },
+    {
+      "id": "FeatureCover",
+      "name": "数値付きカバー",
+      "scope": "OPEN YARD内",
+      "role": "訴求",
+      "host": "CourseCompare の冒頭。各幅の実描画で2行以内",
+      "companion": "CoursePair",
+      "avoid": "先に開催概要を置く",
+      "weight": 3,
+      "expression": "数値と主見出し"
+    },
+    {
+      "id": "Poster",
+      "name": "イベントの表紙",
+      "scope": "OPEN YARD内",
+      "role": "訴求",
+      "host": "イベント先頭",
+      "companion": "FirstVisit",
+      "avoid": "FeatureCover との連続",
+      "weight": 3,
+      "expression": "実写と題字"
+    },
+    {
+      "id": "CourseStop",
+      "name": "比較用の小型カード",
+      "scope": "OPEN YARD内",
+      "role": "理解",
+      "host": "CoursePair 内",
+      "companion": "Transfer",
+      "avoid": "訪問順序の逆転",
+      "weight": 1,
+      "expression": "時刻の小見出し"
+    },
+    {
+      "id": "CoursePair",
+      "name": "コース比較行",
+      "scope": "OPEN YARD内",
+      "role": "比較",
+      "host": "CourseCompare 内",
+      "companion": "CourseStop",
+      "avoid": "移動時間の欠落",
+      "weight": 2,
+      "expression": "二地点を一組にする"
+    },
+    {
+      "id": "JourneyCard",
+      "name": "立ち寄り先カード",
+      "scope": "OPEN YARD内",
+      "role": "理解",
+      "host": "MorningWalk 内",
+      "companion": "TravelNote",
+      "avoid": "順序の入れ替え",
+      "weight": 2,
+      "expression": "行程と時刻"
+    },
+    {
+      "id": "PlanItem",
+      "name": "予定の明細行",
+      "scope": "OPEN YARD内",
+      "role": "確認",
+      "host": "PlanSheet 内",
+      "companion": "Transfer",
+      "avoid": "合計と異なる順序",
+      "weight": 1,
+      "expression": "時系列の列"
+    },
+    {
+      "id": "EventRibbon",
+      "name": "開催情報の帯",
+      "scope": "OPEN YARD内",
+      "role": "理解",
+      "host": "Poster 直下",
+      "companion": "DateRange",
+      "avoid": "情報源が二つある日程",
+      "weight": 1,
+      "expression": "一行の案内"
+    },
+    {
+      "id": "FactList",
+      "name": "項目と値の一覧",
+      "scope": "枠付きで再利用",
+      "role": "理解",
+      "host": "dl の親が列幅を決める。長い値は折り返す",
+      "companion": "Disclosure",
+      "avoid": "一行固定での切り捨て",
+      "weight": 1,
+      "expression": "項目と値の整列"
+    },
+    {
+      "id": "PlanTotals",
+      "name": "合計サマリー",
+      "scope": "OPEN YARD内",
+      "role": "確認",
+      "host": "PlanSheet 内",
+      "companion": "PlanItem",
+      "avoid": "合算対象が曖昧",
+      "weight": 2,
+      "expression": "数値の強弱"
+    },
+    {
+      "id": "Transfer",
+      "name": "移動時間と余裕",
+      "scope": "OPEN YARD内",
+      "role": "判断",
+      "host": "予定と予定の間",
+      "companion": "PlanItem",
+      "avoid": "経路未確認の断定",
+      "weight": 1,
+      "expression": "つなぎの短文"
+    },
+    {
+      "id": "TravelNote",
+      "name": "移動の補足案内",
+      "scope": "OPEN YARD内",
+      "role": "理解",
+      "host": "MorningWalk 内",
+      "companion": "JourneyCard",
+      "avoid": "主操作を分断",
+      "weight": 1,
+      "expression": "短い補足"
+    },
+    {
+      "id": "Toast",
+      "name": "操作結果の通知",
+      "scope": "OPEN YARD内",
+      "role": "通知",
+      "host": "イベントの通知領域",
+      "companion": "ActionButton",
+      "avoid": "重要条件の一時表示",
+      "weight": 1,
+      "expression": "一時表示"
+    },
+    {
+      "id": "Advice",
+      "name": "選べない理由と代替案",
+      "scope": "OPEN YARD内",
+      "role": "回復",
+      "host": "VisitCard 内",
+      "companion": "TimeSlot",
+      "avoid": "別カードに理由を表示",
+      "weight": 2,
+      "expression": "理由と次の操作"
+    },
+    {
+      "id": "Disclosure",
+      "name": "開閉式の質問と回答",
+      "scope": "枠付きで再利用",
+      "role": "補足",
+      "host": "summary に44px以上の高さと開閉記号を用意",
+      "companion": "FactList",
+      "avoid": "必須情報を閉じたままにする",
+      "weight": 1,
+      "expression": "縦に開く行"
+    },
+    {
+      "id": "EmptyState",
+      "name": "空の状態",
+      "scope": "OPEN YARD内",
+      "role": "回復",
+      "host": "PlanSheet 内",
+      "companion": "ActionLink",
+      "avoid": "行き止まり",
+      "weight": 1,
+      "expression": "空状態の説明"
+    },
+    {
+      "id": "Panel",
+      "name": "サイドパネル",
+      "scope": "OPEN YARD内",
+      "role": "集中",
+      "host": "フォーカスを戻せる呼び出し元",
+      "companion": "IconButton",
+      "avoid": "二重に開く",
+      "weight": 3,
+      "expression": "側面の重なり"
+    },
+    {
+      "id": "PlanSheet",
+      "name": "見学プラン",
+      "scope": "OPEN YARD内",
+      "role": "確認",
+      "host": "見学プランの入口が必要",
+      "companion": "PlanTotals",
+      "avoid": "開く入口がない状態",
+      "weight": 3,
+      "expression": "予定のまとまり"
+    },
+    {
+      "id": "VisitDetails",
+      "name": "工房の詳細",
+      "scope": "OPEN YARD内",
+      "role": "理解",
+      "host": "見学カードから開く",
+      "companion": "IconButton",
+      "avoid": "操作後に呼び出し元を失う",
+      "weight": 3,
+      "expression": "写真と詳細"
+    },
+    {
+      "id": "Schedule",
+      "name": "工房と時間の一覧",
+      "scope": "OPEN YARD内",
+      "role": "選択",
+      "host": "訪問案内の後",
+      "companion": "ScheduleFilters",
+      "avoid": "同格の比較表を隣に並べる",
+      "weight": 2,
+      "expression": "カード群"
+    },
+    {
+      "id": "FirstVisit",
+      "name": "初めての人への案内",
+      "scope": "OPEN YARD内",
+      "role": "案内",
+      "host": "Poster の後",
+      "companion": "Schedule",
+      "avoid": "予定選択の後に手順を置く",
+      "weight": 1,
+      "expression": "短い手順"
+    },
+    {
+      "id": "FieldGuide",
+      "name": "開催概要とよくある質問",
+      "scope": "OPEN YARD内",
+      "role": "補足",
+      "host": "イベントの主題と主操作の後",
+      "companion": "Disclosure",
+      "avoid": "主見出しを初期画面の外へ押し出す",
+      "weight": 1,
+      "expression": "概要と開閉行"
+    },
+    {
+      "id": "MorningWalk",
+      "name": "午前のモデルコース",
+      "scope": "OPEN YARD内",
+      "role": "訴求",
+      "host": "午前案内の冒頭",
+      "companion": "JourneyCard",
+      "avoid": "別の主役との連続",
+      "weight": 3,
+      "expression": "順路の縦列"
+    },
+    {
+      "id": "CourseCompare",
+      "name": "予算と時間でコースを比較",
+      "scope": "OPEN YARD内",
+      "role": "訴求",
+      "host": "特集の最初の本文",
+      "companion": "FieldGuide",
+      "avoid": "開催概要からの開始",
+      "weight": 3,
+      "expression": "条件と比較結果"
+    }
+  ],
+  "signedOff": [
+    {
+      "brand": "sen",
+      "answer": "303cf83554421111b703548f80243c7af31d3dd1ca5323d79af2dd2eece4b2f0",
+      "review": "2d4c35b6b522ab7d391d185b096d9093f8cb71164c491af5146833672965a52c",
+      "measurements": "bf6a97a992860e2a6d6d601d3a656fa4b59b244a7873392ec21c71e22bedd13e",
+      "design": "6a4fdbf13c818be966d7ccc27346e34d0d4e180bf08572b3521d68306c09cdec",
+      "brief": "a452b4390d989572e7a6b59dceaedfd513514d0b54db91420098da2b70a5755b",
+      "signature": "SenkeiDatum"
+    },
+    {
+      "brand": "tohaku",
+      "answer": "09bc756d9a022135bca843d49790595ac2f608b9f15300a41611a3eb8da4cc3f",
+      "review": "8a1a6bd53225c509b986bfd26774cda163acf1ebcbe9c732f8a6c2d1175ece6f",
+      "measurements": "a0a49431b06e30cb68e294cf11d5688c5286bfb23ec159d15881d63192c8fbe1",
+      "design": "8104b409ac49262efb969b6ed48e89a6f8dd429974244fac1abdc16774d07ba4",
+      "brief": "8893bdbf48c6d4b07521099e6d578dfad3c18e872f8af6c00f641843f4b663ea",
+      "signature": "TohakuClayImprint"
+    },
+    {
+      "brand": "cuepin",
+      "answer": "7a16b646699eac048d7e8daa90ea7b30298f747aed3b2643df9fd712df0146fe",
+      "review": "22a3487a14a1c63041e141fbd8e5cc65656b167af781ac75bea8cb538638476b",
+      "measurements": "cd0f7059755e8ee8bb3c105fc0d8d710c9a22791ec07f790e0005dcc63d6d2e4",
+      "design": "4fbd77bf44bdba3eb2d0b9ff150e199de4575498f61e6f289e4a39b30694229e",
+      "brief": "448c37f8d2b81db20421b3f15224b36334aecb30c03a0aa53906348666abb32d",
+      "signature": "CuepinAnchor"
+    }
+  ]
+}

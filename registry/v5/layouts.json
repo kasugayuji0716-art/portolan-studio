@@ -1,0 +1,227 @@
+{
+  "Panorama.IndexGrid.Door": {
+    "parts": [
+      "Panorama",
+      "IndexGrid",
+      "Door"
+    ],
+    "requires": [
+      "series",
+      "index",
+      "switch"
+    ],
+    "serves": [
+      "introduce",
+      "browse",
+      "continue"
+    ],
+    "instances": [
+      {
+        "brand": "sen",
+        "page": "home",
+        "variants": [
+          "bleed",
+          "grid",
+          "line"
+        ]
+      }
+    ]
+  },
+  "ObjectView.Specifications.NextWork": {
+    "parts": [
+      "ObjectView",
+      "Specifications",
+      "NextWork"
+    ],
+    "requires": [
+      "item",
+      "specifics"
+    ],
+    "serves": [
+      "subject",
+      "facts",
+      "continue"
+    ],
+    "instances": [
+      {
+        "brand": "sen",
+        "page": "detail",
+        "variants": [
+          "wide",
+          "rail",
+          "type"
+        ]
+      },
+      {
+        "brand": "tohaku",
+        "page": "detail",
+        "variants": [
+          "portrait",
+          "rail",
+          "photo"
+        ]
+      }
+    ]
+  },
+  "Chapter.PhotoEssay.Questions.Door": {
+    "parts": [
+      "Chapter",
+      "PhotoEssay",
+      "Questions",
+      "Door"
+    ],
+    "requires": [
+      "heading",
+      "journal",
+      "questions",
+      "switch"
+    ],
+    "serves": [
+      "orient",
+      "explain",
+      "answer",
+      "continue"
+    ],
+    "instances": [
+      {
+        "brand": "sen",
+        "page": "more",
+        "variants": [
+          "left",
+          "reverse",
+          "stack",
+          "line"
+        ]
+      },
+      {
+        "brand": "tohaku",
+        "page": "more",
+        "variants": [
+          "left",
+          "forward",
+          "stack",
+          "line"
+        ]
+      }
+    ]
+  },
+  "StillLife.IndexGrid.PhotoEssay.Door": {
+    "parts": [
+      "StillLife",
+      "IndexGrid",
+      "PhotoEssay",
+      "Door"
+    ],
+    "requires": [
+      "series",
+      "index",
+      "journal",
+      "switch"
+    ],
+    "serves": [
+      "introduce",
+      "browse",
+      "explain",
+      "continue"
+    ],
+    "instances": [
+      {
+        "brand": "tohaku",
+        "page": "home",
+        "variants": [
+          "offset",
+          "grid",
+          "reverse",
+          "line"
+        ]
+      }
+    ]
+  },
+  "Launch.Method.Door": {
+    "parts": [
+      "Launch",
+      "Method",
+      "Door"
+    ],
+    "requires": [
+      "teaser",
+      "process",
+      "switch"
+    ],
+    "serves": [
+      "introduce",
+      "steps",
+      "continue"
+    ],
+    "instances": [
+      {
+        "brand": "cuepin",
+        "page": "home",
+        "variants": [
+          "side",
+          "columns",
+          "band"
+        ]
+      }
+    ]
+  },
+  "Desk.Door": {
+    "parts": [
+      "Desk",
+      "Door"
+    ],
+    "requires": [
+      "proof",
+      "switch"
+    ],
+    "serves": [
+      "review",
+      "continue"
+    ],
+    "instances": [
+      {
+        "brand": "cuepin",
+        "page": "detail",
+        "variants": [
+          "columns",
+          "line"
+        ]
+      }
+    ]
+  },
+  "Chapter.Estimator.PlanTable.Questions.Door": {
+    "parts": [
+      "Chapter",
+      "Estimator",
+      "PlanTable",
+      "Questions",
+      "Door"
+    ],
+    "requires": [
+      "heading",
+      "rate",
+      "questions",
+      "switch"
+    ],
+    "serves": [
+      "orient",
+      "estimate",
+      "compare",
+      "answer",
+      "continue"
+    ],
+    "instances": [
+      {
+        "brand": "cuepin",
+        "page": "more",
+        "variants": [
+          "left",
+          "split",
+          "rows",
+          "stack",
+          "band"
+        ]
+      }
+    ]
+  }
+}

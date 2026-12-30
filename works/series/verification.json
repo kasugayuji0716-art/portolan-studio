@@ -1,0 +1,195 @@
+{
+  "browser": "159.0.8154.113",
+  "modelCalls": 0,
+  "matched": [
+    {
+      "route": "sites/sen/",
+      "width": 390,
+      "reference": "sen-A-390.jpg",
+      "sha256": "a3539565542100a54d98b89941a204f71451edfff111782acbdd1f41cf3ae374",
+      "match": true
+    },
+    {
+      "route": "sites/sen/",
+      "width": 1440,
+      "reference": "sen-A-1440.jpg",
+      "sha256": "4c9d40d9f0fa49660a477327cdb3c54fe9b19df7f432d2a64cedc4c6452faeb5",
+      "match": true
+    },
+    {
+      "route": "sites/tohaku/",
+      "width": 390,
+      "reference": "tohaku-B-390.jpg",
+      "sha256": "3921d02d7784c6468d9a4d2cf0d1f5e20185ab974e654e58a92fbe4c4c90204c",
+      "match": true
+    },
+    {
+      "route": "sites/tohaku/",
+      "width": 1440,
+      "reference": "tohaku-B-1440.jpg",
+      "sha256": "0304083ff7746dce51c0274af526dbd67767bc9595c81c8ae4d0fed3adffc032",
+      "match": true
+    },
+    {
+      "route": "sites/cuepin/",
+      "width": 390,
+      "reference": "cuepin-A-390.jpg",
+      "sha256": "94f745a7703483b997fdf51fea0fac83004f54b8fc6e50bb600be54b91f1d8b7",
+      "match": true
+    },
+    {
+      "route": "sites/cuepin/",
+      "width": 1440,
+      "reference": "cuepin-A-1440.jpg",
+      "sha256": "d997c4f824216413f0c192753744eaa3b1a96664954c81b683bd1c86640971de",
+      "match": true
+    }
+  ],
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    430,
+    540,
+    620,
+    700,
+    701,
+    740,
+    741,
+    768,
+    820,
+    880,
+    910,
+    911,
+    1024,
+    1200,
+    1280,
+    1440,
+    1920
+  ],
+  "seen": [
+    {
+      "route": "",
+      "viewports": 21,
+      "maxControls": 25
+    },
+    {
+      "route": "design/sen/",
+      "viewports": 21,
+      "maxControls": 55
+    },
+    {
+      "route": "design/tohaku/",
+      "viewports": 21,
+      "maxControls": 54
+    },
+    {
+      "route": "design/cuepin/",
+      "viewports": 21,
+      "maxControls": 52
+    },
+    {
+      "route": "patterns/",
+      "viewports": 21,
+      "maxControls": 201
+    },
+    {
+      "route": "patterns/#ChoiceGroup",
+      "viewports": 21,
+      "maxControls": 201
+    },
+    {
+      "route": "composition.html",
+      "viewports": 21,
+      "maxControls": 17
+    },
+    {
+      "route": "composition.html#data",
+      "viewports": 21,
+      "maxControls": 16
+    },
+    {
+      "route": "composition.html#stock",
+      "viewports": 21,
+      "maxControls": 15
+    },
+    {
+      "route": "sites/sen/",
+      "viewports": 21,
+      "maxControls": 19
+    },
+    {
+      "route": "sites/sen/studio/",
+      "viewports": 21,
+      "maxControls": 12
+    },
+    {
+      "route": "sites/sen/works/louvre/",
+      "viewports": 21,
+      "maxControls": 11
+    },
+    {
+      "route": "sites/sen/works/grove/",
+      "viewports": 21,
+      "maxControls": 11
+    },
+    {
+      "route": "sites/sen/works/edge/",
+      "viewports": 21,
+      "maxControls": 11
+    },
+    {
+      "route": "sites/sen/works/cut/",
+      "viewports": 21,
+      "maxControls": 11
+    },
+    {
+      "route": "sites/tohaku/",
+      "viewports": 21,
+      "maxControls": 22
+    },
+    {
+      "route": "sites/tohaku/kiln/",
+      "viewports": 21,
+      "maxControls": 13
+    },
+    {
+      "route": "sites/tohaku/pieces/bisque/",
+      "viewports": 21,
+      "maxControls": 13
+    },
+    {
+      "route": "sites/tohaku/pieces/steep/",
+      "viewports": 21,
+      "maxControls": 13
+    },
+    {
+      "route": "sites/tohaku/pieces/jar/",
+      "viewports": 21,
+      "maxControls": 13
+    },
+    {
+      "route": "sites/tohaku/pieces/vessel/",
+      "viewports": 21,
+      "maxControls": 13
+    },
+    {
+      "route": "sites/cuepin/",
+      "viewports": 21,
+      "maxControls": 14
+    },
+    {
+      "route": "sites/cuepin/pricing/",
+      "viewports": 21,
+      "maxControls": 18
+    },
+    {
+      "route": "sites/cuepin/review/",
+      "viewports": 21,
+      "maxControls": 18
+    }
+  ],
+  "total": 504,
+  "problems": []
+}

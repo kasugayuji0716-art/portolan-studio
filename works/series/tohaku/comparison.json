@@ -1,0 +1,107 @@
+{
+  "browser": "159.0.8154.113",
+  "raw": true,
+  "modelCalls": 0,
+  "snapshots": [
+    {
+      "label": "A",
+      "width": 1440,
+      "height": 900,
+      "headingTop": 242,
+      "headingBottom": 424,
+      "actionBottom": 636,
+      "visiblePins": 0,
+      "overflow": 0
+    },
+    {
+      "label": "A",
+      "width": 390,
+      "height": 844,
+      "headingTop": 543,
+      "headingBottom": 633,
+      "actionBottom": 761,
+      "visiblePins": 0,
+      "overflow": 0
+    },
+    {
+      "label": "A",
+      "width": 320,
+      "height": 650,
+      "headingTop": 385,
+      "headingBottom": 470,
+      "actionBottom": 623,
+      "visiblePins": 0,
+      "overflow": 0
+    },
+    {
+      "label": "A",
+      "width": 768,
+      "height": 1024,
+      "headingTop": 298,
+      "headingBottom": 390,
+      "actionBottom": 629,
+      "visiblePins": 0,
+      "overflow": 0
+    },
+    {
+      "label": "A",
+      "width": 1024,
+      "height": 800,
+      "headingTop": 237,
+      "headingBottom": 360,
+      "actionBottom": 569,
+      "visiblePins": 0,
+      "overflow": 0
+    },
+    {
+      "label": "B",
+      "width": 1440,
+      "height": 900,
+      "headingTop": 299,
+      "headingBottom": 490,
+      "actionBottom": 699,
+      "visiblePins": 0,
+      "overflow": 0
+    },
+    {
+      "label": "B",
+      "width": 390,
+      "height": 844,
+      "headingTop": 539,
+      "headingBottom": 633,
+      "actionBottom": 803,
+      "visiblePins": 0,
+      "overflow": 0
+    },
+    {
+      "label": "B",
+      "width": 320,
+      "height": 650,
+      "headingTop": 385,
+      "headingBottom": 474,
+      "actionBottom": 630,
+      "visiblePins": 0,
+      "overflow": 0
+    },
+    {
+      "label": "B",
+      "width": 768,
+      "height": 1024,
+      "headingTop": 362,
+      "headingBottom": 458,
+      "actionBottom": 692,
+      "visiblePins": 0,
+      "overflow": 0
+    },
+    {
+      "label": "B",
+      "width": 1024,
+      "height": 800,
+      "headingTop": 295,
+      "headingBottom": 423,
+      "actionBottom": 627,
+      "visiblePins": 0,
+      "overflow": 0
+    }
+  ]
+}

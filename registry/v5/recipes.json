@@ -1,0 +1,50 @@
+{
+  "sen": {
+    "id": "SenkeiDatum",
+    "name": "軒先の通し線",
+    "reason": "小さな方形を柱の位置に見立て、そこから引いた水平線の先に番号と欧文を置く。写真を送るたびに同じ位置で現在地を読める。",
+    "reference": "suppose",
+    "atoms": [
+      "square",
+      "rule",
+      "number",
+      "label"
+    ],
+    "gap": "calm",
+    "shape": "plain",
+    "ink": "text",
+    "check": "狭い画面では水平線だけを短くし、方形と二桁の番号、欧文を一行に保つ。写真送りの操作領域には重ねない。"
+  },
+  "tohaku": {
+    "id": "TohakuClayImprint",
+    "name": "土白の丸印と作品番号",
+    "reason": "カップの内底に見える小さな印を、焼き色の丸で表す。番号の右に細い罫線を引き、作品名や章を示す欧文までをひと続きに読む。",
+    "reference": "hasami",
+    "atoms": [
+      "disc",
+      "number",
+      "rule",
+      "label"
+    ],
+    "gap": "calm",
+    "shape": "plain",
+    "ink": "accent",
+    "check": "狭い画面では罫線から短くし、丸印と二桁の番号を離さない。欧文まで一行に収め、和文の見出しとは行を分ける。"
+  },
+  "cuepin": {
+    "id": "CuepinAnchor",
+    "name": "ピンと引き出し線",
+    "reason": "写真上の指摘位置からコメントへ伸びる引き出し線を、各ページの冒頭と末尾にも小さく繰り返す。",
+    "reference": "pastel",
+    "atoms": [
+      "disc",
+      "rule",
+      "number",
+      "label"
+    ],
+    "gap": "tight",
+    "shape": "plain",
+    "ink": "accent",
+    "check": "狭い画面では罫線を短くし、丸印と二桁の番号、欧文を一行に保つ。操作用のピンとは大きさを分ける。"
+  }
+}

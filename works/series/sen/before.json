@@ -1,0 +1,164 @@
+{
+  "browser": "159.0.8154.113",
+  "modelCalls": 0,
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    430,
+    540,
+    620,
+    700,
+    701,
+    740,
+    741,
+    768,
+    820,
+    880,
+    910,
+    911,
+    1024,
+    1200,
+    1280,
+    1440,
+    1920
+  ],
+  "seen": [
+    {
+      "route": "",
+      "viewports": 21,
+      "maxControls": 25
+    },
+    {
+      "route": "design/sen/",
+      "viewports": 21,
+      "maxControls": 54
+    },
+    {
+      "route": "design/tohaku/",
+      "viewports": 21,
+      "maxControls": 53
+    },
+    {
+      "route": "design/cuepin/",
+      "viewports": 21,
+      "maxControls": 51
+    },
+    {
+      "route": "patterns/",
+      "viewports": 21,
+      "maxControls": 165
+    },
+    {
+      "route": "patterns/#ChoiceGroup",
+      "viewports": 21,
+      "maxControls": 165
+    },
+    {
+      "route": "composition.html",
+      "viewports": 21,
+      "maxControls": 17
+    },
+    {
+      "route": "composition.html#data",
+      "viewports": 21,
+      "maxControls": 15
+    },
+    {
+      "route": "composition.html#stock",
+      "viewports": 21,
+      "maxControls": 14
+    },
+    {
+      "route": "sites/sen/",
+      "viewports": 21,
+      "maxControls": 19
+    },
+    {
+      "route": "sites/sen/studio/",
+      "viewports": 21,
+      "maxControls": 12
+    },
+    {
+      "route": "sites/sen/works/louvre/",
+      "viewports": 21,
+      "maxControls": 10
+    },
+    {
+      "route": "sites/sen/works/grove/",
+      "viewports": 21,
+      "maxControls": 10
+    },
+    {
+      "route": "sites/sen/works/edge/",
+      "viewports": 21,
+      "maxControls": 10
+    },
+    {
+      "route": "sites/sen/works/cut/",
+      "viewports": 21,
+      "maxControls": 10
+    },
+    {
+      "route": "sites/tohaku/",
+      "viewports": 21,
+      "maxControls": 22
+    },
+    {
+      "route": "sites/tohaku/kiln/",
+      "viewports": 21,
+      "maxControls": 13
+    },
+    {
+      "route": "sites/tohaku/pieces/bisque/",
+      "viewports": 21,
+      "maxControls": 12
+    },
+    {
+      "route": "sites/tohaku/pieces/steep/",
+      "viewports": 21,
+      "maxControls": 12
+    },
+    {
+      "route": "sites/tohaku/pieces/jar/",
+      "viewports": 21,
+      "maxControls": 12
+    },
+    {
+      "route": "sites/tohaku/pieces/vessel/",
+      "viewports": 21,
+      "maxControls": 12
+    },
+    {
+      "route": "sites/cuepin/",
+      "viewports": 21,
+      "maxControls": 14
+    },
+    {
+      "route": "sites/cuepin/pricing/",
+      "viewports": 21,
+      "maxControls": 18
+    },
+    {
+      "route": "sites/cuepin/review/",
+      "viewports": 21,
+      "maxControls": 18
+    }
+  ],
+  "total": 504,
+  "problems": [
+    "sites/sen/works/louvre/ 1280 主見出し",
+    "sites/sen/works/louvre/ 1440 主見出し",
+    "sites/sen/works/louvre/ 1920 主見出し",
+    "sites/sen/works/grove/ 1280 主見出し",
+    "sites/sen/works/grove/ 1440 主見出し",
+    "sites/sen/works/grove/ 1920 主見出し",
+    "sites/sen/works/edge/ 1280 主見出し",
+    "sites/sen/works/edge/ 1440 主見出し",
+    "sites/sen/works/edge/ 1920 主見出し",
+    "sites/sen/works/cut/ 1280 主見出し",
+    "sites/sen/works/cut/ 1440 主見出し",
+    "sites/sen/works/cut/ 1920 主見出し"
+  ]
+}

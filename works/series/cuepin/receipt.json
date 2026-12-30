@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6.3-astra",
+  "cli": "codex-cli 0.177.4",
+  "bannerMatchesModel": true,
+  "startedAt": "2026-12-30T06:12:10.858Z",
+  "completedAt": "2026-12-30T06:13:05.469Z",
+  "promptSha256": "d9db73c007afbae1cfa45efd196dfb74659ba20a259390d0ea1a0052b6e3f5e0",
+  "schemaSha256": "fd99189b1f85cb0ffdce39a6285ac861dd8deb8cb2446dac6560ab601402ea20",
+  "outputSha256": "7a16b646699eac048d7e8daa90ea7b30298f747aed3b2643df9fd712df0146fe",
+  "images": [
+    {
+      "name": "surf.jpg",
+      "sha256": "d2f2a419eb94b77c21f631cabafddfdb4b993a1de28c11353ae664797e4176e0"
+    },
+    {
+      "name": "cape.jpg",
+      "sha256": "f24e9570063274e0de6617a3216477bcd293c2730a30e9bd5202ef4276082c4d"
+    },
+    {
+      "name": "cove.jpg",
+      "sha256": "6fe44d1ba0ed299d782f90445075f81cbc50c3925df6f88fd8bb5a79839006dd"
+    },
+    {
+      "name": "DownloadButton.jpg",
+      "sha256": "c29339d79e5bde1fef024b6455e44da400da0e9f3f85fcba467b6b54c088fbb9"
+    },
+    {
+      "name": "ChoiceGroup.jpg",
+      "sha256": "802c1966af40fb55a49614cf653c7cc6dc4fd91ecb347208fb2814311892483f"
+    }
+  ]
+}

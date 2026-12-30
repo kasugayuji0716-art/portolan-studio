@@ -1,0 +1,52 @@
+{
+  "model": "gpt-6.3-astra",
+  "cli": "codex-cli 0.177.4",
+  "bannerMatchesModel": true,
+  "startedAt": "2026-12-30T06:11:07.987Z",
+  "completedAt": "2026-12-30T06:12:19.519Z",
+  "promptSha256": "055a58e5bc699cda64410750c3477013f621dc95b8fc5cf71cacaf0d56d89fad",
+  "schemaSha256": "edef86d875bb4440a7e45b1fa16d6e5e2b55f0d86faf975d82b40f6266555179",
+  "outputSha256": "09bc756d9a022135bca843d49790595ac2f608b9f15300a41611a3eb8da4cc3f",
+  "images": [
+    {
+      "name": "kiln.jpg",
+      "sha256": "dfd772f1f48b1f3baa828fe7838ea3e79019cbfac51cd9fad7713adf5807f9aa"
+    },
+    {
+      "name": "bisque.jpg",
+      "sha256": "8ace5b207a0485af8d3e66b15c61f41e5dc714a8f3a4c7f0b9d196d351f9f9b0"
+    },
+    {
+      "name": "steep.jpg",
+      "sha256": "9b90526e3864496372c09e56c40252e338f9621be03d50cde7e49e8d77e17c12"
+    },
+    {
+      "name": "pale.jpg",
+      "sha256": "5a3fccc79356a057ae0f9da12bbcffa4d1894955fcf59daa3342cb65b9a4ab69"
+    },
+    {
+      "name": "jar.jpg",
+      "sha256": "6a32923c27b8ca5763236ef14a4806a2254646ec8ae2957026e8786ab2544e22"
+    },
+    {
+      "name": "shelf.jpg",
+      "sha256": "f763cef9b2b529a09975bb57bcb8d5ded00063521e9d56035406af8d70c387c5"
+    },
+    {
+      "name": "wheel.jpg",
+      "sha256": "b7223009d32235a8c3eec63514c21817b345aec3130f7a30193ade4367ee1dc2"
+    },
+    {
+      "name": "vessel.jpg",
+      "sha256": "14f98dfb0c0458f4b13873078d70e7391c4c852e31b57e62b606410d2f6a7a51"
+    },
+    {
+      "name": "ChoiceGroup.jpg",
+      "sha256": "802c1966af40fb55a49614cf653c7cc6dc4fd91ecb347208fb2814311892483f"
+    },
+    {
+      "name": "FactList.jpg",
+      "sha256": "6f4377d39b5377b0c3fc1e052b1400af53c4ce76c985a49a3877c61b155d15c6"
+    }
+  ]
+}
