@@ -41,9 +41,9 @@ export function PlanSheet() {
                           <Transfer minutes={walk} margin={v.start - prev.end - walk} />
                         )}
                         <PlanItem
-                          time={clock(v.start) + ' – ' + clock(v.end)}
+                          time={[clock(v.start), clock(v.end)]}
                           title={v.venue.name}
-                          detail={v.venue.address + '　/　' + fee(v.venue.price)}
+                          detail={[v.venue.address, fee(v.venue.price)]}
                           removeLabel={d + v.venue.name + 'を外す'}
                           onRemove={() => choose(v)}
                         />

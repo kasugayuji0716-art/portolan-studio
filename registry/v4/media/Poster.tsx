@@ -26,14 +26,14 @@ export function Poster() {
           href: '#venue-' + venue.id,
           no: venue.no,
           title: venue.name,
-          subtitle: copy(venue.id).latin + '　/　' + venue.craft,
+          subtitle: [copy(venue.id).latin, venue.craft],
           photo: image(i === 0 ? site.cover : venue.id),
         }))}
         onFollow={() => filter('すべて')}
       />
       <EventRibbon
         place={ops.place}
-        hours={ops.opens + ' – ' + ops.closes}
+        hours={[ops.opens, ops.closes]}
         entrance={ops.entrance}
         href="#program"
         label="見学する工房を選ぶ"

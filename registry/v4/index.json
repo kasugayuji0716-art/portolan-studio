@@ -1,5 +1,5 @@
 {
-  "version": "4.0.0",
+  "version": "4.0.1",
   "model": "gpt-6.3-astra",
   "origin": "session",
   "base": {
@@ -859,7 +859,7 @@
         },
         {
           "name": "kicker",
-          "type": "string",
+          "type": "readonly [string, string]",
           "optional": false
         },
         {
@@ -1021,12 +1021,12 @@
         },
         {
           "name": "caption",
-          "type": "string",
+          "type": "readonly [string, string]",
           "optional": false
         },
         {
           "name": "time",
-          "type": "string",
+          "type": "readonly [string, string]",
           "optional": false
         },
         {
@@ -1077,7 +1077,7 @@
       "props": [
         {
           "name": "time",
-          "type": "string",
+          "type": "readonly [string, string]",
           "optional": false
         },
         {
@@ -1087,7 +1087,7 @@
         },
         {
           "name": "detail",
-          "type": "string",
+          "type": "readonly [string, string]",
           "optional": false
         },
         {
@@ -1134,7 +1134,7 @@
         },
         {
           "name": "hours",
-          "type": "string",
+          "type": "readonly [string, string]",
           "optional": false
         },
         {
@@ -1834,16 +1834,16 @@
     "identity/PhotoLabel.tsx": "4b576fa7c929e58881f6a949117ebc457d7071ce3ff2cd56732c46283ed0a08f",
     "identity/SectionHeading.tsx": "13abf306b8e1c06ab89af61cfdeae44e25615a82da3715e3d46e5f573f142d6f",
     "identity/SlideCounter.tsx": "a13201401d9026caff817987a0dfd0ca277ab7b2e1a9a3b061cfb143ef83bc2a",
-    "media/FeatureCover.tsx": "afffb0f396fd2ef8ac99b00ef7e6f95921e6cda29ae9472fe062ed42d298d952",
-    "media/PhotoCarousel.tsx": "f8e7184579efc91496b4addabe8dd6c7075bcb2b464ceb0d74c1793c03a0e0a9",
+    "media/FeatureCover.tsx": "eb69c7b4f010ca3f265a2b851dc7b1c4ffecd16a10bf648cf3aa70171a88b994",
+    "media/PhotoCarousel.tsx": "c150f25f7dff7d64001bce1a991991d24f6d945bc1b90c211fc08b0e9b8eac7f",
     "media/PhotoTrigger.tsx": "73af572444ff2ff32ef5b92ecf39e14837244d3942f5c25fe694f07ebe948385",
-    "media/Poster.tsx": "5d616c24e663c26782b2e92ded81277bdc0c981e3ed392e71f02237e2cc3f72f",
+    "media/Poster.tsx": "a10da8f08f3ed8e32a9103bdd2aec50b119ac42683f0f483e856cfaa2caf4b24",
     "cards/CoursePair.tsx": "a890ddad99fa1e18c1b1f4dc5fb7b5cdffa726c86ef5d684ec1a6d4a918cfb3e",
     "cards/CourseStop.tsx": "8001a19a81d1dac5320f7fb957aec47e41ec5fc0caefa30a453a4f948b58f1d9",
-    "cards/JourneyCard.tsx": "71ee651e8b5fae7ea6a10e24a5fd9ccce41d87f898d2d12ad3e21692c0afa0d0",
-    "cards/PlanItem.tsx": "1cc7392fce63169d0f6b1217e3ec49542fedb8d73bbb66d7eedb61cc80f28318",
+    "cards/JourneyCard.tsx": "bf957099533a22ce5c117701fe0db7d98067ed076110b53326642efbabcb8051",
+    "cards/PlanItem.tsx": "0b65e57c7c031ca7b6990e69a35dce55022cfc33e1c38cc1b1cceafd86a45ccc",
     "cards/VisitCard.tsx": "795cf836241e29d865cc4dd6732ef98211241de0be897f330802e2cfe5f15e6a",
-    "info/EventRibbon.tsx": "52f5660e5284efdbb00a7da97fd0adff032daf1771cf9599f79000e3275038b6",
+    "info/EventRibbon.tsx": "aa6d2cb2b4d48bf3a00f22d66db17aa097b9b1902ee790418c51ff1e212aac6e",
     "info/FactList.tsx": "a9e823e61761aa003a81d871844c5410bacc1b8618fedd0632b8470cfffa6a19",
     "info/PlanTotals.tsx": "5405d32c1adf26c8ce833839c14cacda76c7287d60b2d5624a8cd37327d5c222",
     "info/Transfer.tsx": "324d7366551c1d32dac40442a3c9f966e0e13e0c34e9b93b9cccf003565142cc",
@@ -1853,12 +1853,12 @@
     "feedback/EmptyState.tsx": "85cfc923c936f78833d326668a8da17b09ad333350014d58be8a8efd779790da",
     "feedback/Toast.tsx": "52539c9ffe35460b2f24673aa8507e89d88c98b212d61eee168791534bfd39c3",
     "dialogs/Panel.tsx": "9dec8588b6b8775c0ea1166101b6629fb70b208ff30f29ea23540a9df2d9ae7f",
-    "dialogs/PlanSheet.tsx": "f05f195c24d2d2ce4872e1b5603f4127e5aea93ef550e1eda66568e85e90abcd",
+    "dialogs/PlanSheet.tsx": "b3216c9fdefa5cf2bf3838958938d868c72668477c0e5c87d4291cb012fbbb8e",
     "dialogs/VisitDetails.tsx": "154939986730173e8fccd3d02429e1be7ceb91592563f60f668afc6e6de75bdc",
-    "sections/CourseCompare.tsx": "7a187e0e526de77e431f8ff2384a6a36269925470eec533eb73db45e929c6424",
+    "sections/CourseCompare.tsx": "f1f5b20d7cd9f70b5e725a2ce4f6ddf9ee05f22c8a544262223f797217ae6ba8",
     "sections/FieldGuide.tsx": "55499320c0aa555860deca8c49d71970e04de56a136940868cc7512d42074618",
     "sections/FirstVisit.tsx": "3b9a7435182db510819d3330f54e9c1fc831078537ba91f2aef7fdf1aacfe7cf",
-    "sections/MorningWalk.tsx": "383472f5de91e98b847ae7534dc78776acb9b7e65b0be9b43dea3068ec4fefc9",
+    "sections/MorningWalk.tsx": "9cc858800767f40927606785cfa9c7a96269c71789a98f1fcc4cbb8e462a3959",
     "sections/Schedule.tsx": "56a54835d022b275b597f62d3483006dc615d20d09f70058720b92a6b6802123",
     "pages/Campaign.tsx": "2a0c8fbcf4d1aa94b8fa0a85968e8e4bf165312c9e5efa749869f92135c0df2c",
     "pages/Guide.tsx": "10ff7f0afeec83318925951898d72e29196df00e08e9514040e53ca0166d39ce",

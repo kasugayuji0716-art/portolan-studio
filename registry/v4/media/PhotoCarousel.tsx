@@ -7,7 +7,7 @@ type Slide = {
   href: string
   no: string
   title: string
-  subtitle: string
+  subtitle: readonly [string, string]
   photo: { src: string; alt: string }
 }
 export function PhotoCarousel({
@@ -29,7 +29,9 @@ export function PhotoCarousel({
       <div className="oy-lead-tools">
         <a href={slide.href} onClick={onFollow} aria-live="polite">
           <span>
-            <small>{slide.subtitle}</small>
+            <small>
+              {slide.subtitle[0]}　/　{slide.subtitle[1]}
+            </small>
             {slide.title}
           </span>
           <ArrowDownRight />

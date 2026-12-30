@@ -8,18 +8,22 @@ export function PlanItem({
   removeLabel,
   onRemove,
 }: {
-  time: string
+  time: readonly [string, string]
   title: string
-  detail: string
+  detail: readonly [string, string]
   removeLabel: string
   onRemove: () => void
 }) {
   return (
     <div className="oy-stop">
       <div>
-        <span>{time}</span>
+        <span>
+          {time[0]} – {time[1]}
+        </span>
         <h4>{title}</h4>
-        <p>{detail}</p>
+        <p>
+          {detail[0]}　/　{detail[1]}
+        </p>
       </div>
       <IconButton label={removeLabel} onPress={onRemove}>
         <X size={18} />

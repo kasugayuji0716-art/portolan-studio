@@ -8,7 +8,7 @@ export function FeatureCover({
   unit,
 }: {
   tone: 'ink' | 'fire' | 'paper'
-  kicker: string
+  kicker: readonly [string, string]
   heading: readonly [string, string]
   lead: string
   photo: { src: string; alt: string }
@@ -18,7 +18,9 @@ export function FeatureCover({
   return (
     <section className="af-lead" data-tone={tone}>
       <div>
-        <p>{kicker}</p>
+        <p>
+          {kicker[0]}　/　{kicker[1]}
+        </p>
         <h1>
           {heading[0]}
           <br />

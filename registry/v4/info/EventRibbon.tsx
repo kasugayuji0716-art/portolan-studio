@@ -8,7 +8,7 @@ export function EventRibbon({
   label,
 }: {
   place: string
-  hours: string
+  hours: readonly [string, string]
   entrance: string
   href: string
   label: string
@@ -21,7 +21,7 @@ export function EventRibbon({
       </span>
       <span>
         <Clock3 />
-        {hours}
+        {hours[0]} – {hours[1]}
       </span>
       <span>{entrance}</span>
       <a href={href}>

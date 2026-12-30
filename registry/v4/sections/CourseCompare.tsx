@@ -24,7 +24,7 @@ export function CourseCompare({ proposal }: { proposal: Proposal }) {
     <main id="intro">
       <FeatureCover
         tone={story.tone}
-        kicker={days[match.day] + '　/　' + story.title}
+        kicker={[days[match.day], story.title]}
         heading={story.heading}
         lead={story.lead}
         photo={image(story.cover)}

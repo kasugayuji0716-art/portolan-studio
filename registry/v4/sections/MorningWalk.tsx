@@ -28,8 +28,8 @@ export function MorningWalk() {
     return (
       <JourneyCard
         image={image(v.venue.id)}
-        caption={v.venue.craft + '　/　' + v.venue.address}
-        time={clock(v.start) + ' – ' + clock(v.end)}
+        caption={[v.venue.craft, v.venue.address]}
+        time={[clock(v.start), clock(v.end)]}
         title={v.venue.name}
         description={word.detail}
         label="手元の写真を見る"

@@ -134,7 +134,7 @@ export function catalog() {
     }
   })
   return {
-    version: '4.0.0',
+    version: '4.0.1',
     model: 'gpt-6.3-astra',
     origin: 'session',
     base: { revision, digest, supplementRevision, supplementDigest },
