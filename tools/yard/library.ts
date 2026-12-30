@@ -3,8 +3,8 @@ import { join } from 'node:path'
 import { sha } from '../edition/astra'
 import { versionRoot, type extract } from './stock'
 
-export const revision = '65065c38eae6675f7149bf10151fff9f14559ed8'
-export const digest = 'd9f35b2134e71ea5ac758227ba6a57ba10fe9e4dd263a2169b6143191be18223'
+export const revision = '1c629092caaf08d1e908e41ca5e376f01ca1bdec'
+export const digest = '60c7d106a6a7d360fe70139763ccb11e7eb5de8bba3a2b150a168998d524d540'
 export const source =
   'https://raw.githubusercontent.com/kasugayuji0716-art/portolan-studio/' + revision + '/registry/v3/'
 export const registryPage =
