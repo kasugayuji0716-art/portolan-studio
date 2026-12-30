@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-etqMRltnr7xd7/UvXr+A5oK91TR5A/tsh13xP/ZQ1FE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3つのサイトができるまで | Portolan Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#2049ce;--thin:var(--border,#d8dfef);--quiet:var(--muted-foreground,#57647d);--ink:var(--foreground,#161e34);--corner:var(--radius,13px)}
+body{margin:0;color:var(--ink);font:14px/1.75 var(--font-sans,-apple-system),BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+.online{background:#f7f9fc;padding:0 5% 40px}
+main{max-width:960px;margin-inline:auto}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+button{background:none;border:0;padding:0;text-align:left}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ring,#0b63de);outline-offset:3px}
+header,footer,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--thin);min-height:72px}
+header a:first-child{font-weight:750;font-size:18px;letter-spacing:-.03em}
+header a:first-child:before{content:'';width:15px;height:15px;background:var(--blue);margin-right:10px;transform:rotate(-12deg);border-radius:3px}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em;line-height:1.5;margin:34px 0 12px}
+.intro{margin-bottom:22px;color:var(--quiet)}
+nav{border-bottom:1px solid var(--thin);gap:clamp(18px,4vw,38px)}
+nav a{position:relative;font-weight:650;color:var(--quiet);font-size:14px}
+nav a[aria-current]{color:var(--ink)}
+nav a[aria-current]:after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:#3465ee}
+#overall,#data,#stock{scroll-margin-top:56px}
+section{padding-top:20px}
+.map{display:flex;align-items:stretch}
+.intake{flex:1;display:grid;gap:8px}
+.node{flex:1;display:flex;align-items:flex-start;flex-direction:column;gap:5px;padding:16px;text-align:left;border:1px solid var(--thin);border-radius:var(--corner);background:var(--card,white);line-height:1.45}
+.node b{font-weight:680;font-size:15px}
+.node span,.node small{font-size:12px;color:var(--quiet)}
+.node small{font:600 11px/1.5 var(--font-mono,monospace);letter-spacing:.025em}
+.node:hover,.node[aria-pressed=true]{border-color:#3e67e8;box-shadow:inset 0 0 0 1px #3e67e8}
+.ai{background:#234bd5;color:#fff;align-items:center}
+.ai span,.ai small{color:#e1e9ff}
+.ai b{font-size:clamp(17px,3vw,23px);letter-spacing:-.04em}
+.ai span{text-align:center}
+.arr{flex:none;align-self:center;width:clamp(24px,4.2vw,46px);height:28px;color:#7d8ba6}
+.connector{height:36px;display:flex;justify-content:flex-end;padding-right:13.5%}
+.connector .arr{transform:rotate(90deg)}
+.bottom{flex-direction:row-reverse}
+.bottom .arr{transform:rotate(180deg)}
+.legend{display:flex;gap:12px;margin:14px 0;color:var(--quiet);font-size:12px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{border-radius:50%;width:8px;height:8px;background:#4266eb;display:block;flex:none}
+.legend span+span i{background:#269174}
+.feedback{display:flex;align-items:center;justify-content:center;border-block:1px dashed var(--thin);color:var(--quiet);font-size:13px;padding-block:12px;margin-top:16px;gap:12px}
+.feedback svg{flex:none}
+.info{padding:16px 18px;background:var(--muted,#eaf0ff);border-radius:var(--corner);margin-top:10px}
+h2{font-size:16px;margin-bottom:6px}
+.info p,.data span{color:var(--quiet);font-size:13px}
+.info a,.data a,footer a,.link{color:var(--foreground,#234abd);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.data li{display:grid;grid-template-columns:35px minmax(100px,.66fr) 1.5fr;gap:10px 16px;border-top:1px solid var(--thin);padding-block:16px;align-items:start}
+.data li:first-child{border:0}
+.data b{font-variant-numeric:tabular-nums;color:var(--quiet)}
+.data strong{font-size:14px}
+.data a{display:flex;justify-content:flex-start;padding:0;width:fit-content}
+.data code{font-family:var(--font-mono,monospace)}
+footer{margin-top:24px;border-top:1px solid var(--thin);gap:20px}
+[hidden]{display:none!important}
+@media(max-width:540px){
+ .online{padding:0 16px 25px}
+ .map,.bottom{display:grid;grid-template-columns:1fr 30px 1fr}
+ .map:first-child .intake{grid-column:1/-1;grid-template-columns:1fr 1fr}
+ .map:first-child>.arr:first-of-type{grid-column:1/-1;transform:rotate(90deg);justify-self:start;margin-left:20%}
+ .node{padding:16px;gap:5px}
+ .node b{font-size:14px}
+ .node span{font-size:11px}
+ .intake .node{padding-block:16px}
+ .bottom{direction:rtl}
+ .bottom>*{direction:ltr}
+ .bottom>*:last-child{grid-column:1/-1}
+ .bottom>.arr:last-of-type{transform:rotate(90deg);grid-column:1/-1;justify-self:end;margin-left:20%}
+ .connector{height:28px;padding-right:19%}
+ .data li{grid-template-columns:26px 1fr;gap:6px}
+ .data span{grid-column:2}
+ nav{gap:16px}nav a{font-size:13px}
+ .legend{font-size:11px}
+ .arr{width:26px}
+ .info{padding:16px}
+}
+</style></head>
+<body class="online">
+<main>
+<div class="page-only"><header><a href="./">Portolan Studio</a><a href="./patterns/">部品ライブラリ</a></header>
+<h1>3つのサイトができるまで</h1>
+<p class="intro">依頼から制作、部品の再利用まで。工程を選ぶと、実装と検査の内容を確認できます。</p></div>
+<nav aria-label="図の種類"><a href="#overall" aria-current="page">全体像</a><a href="#data">データの流れ</a><a href="#stock">部品の再利用</a></nav>
+<svg style="display:none" aria-hidden="true"><symbol id="go" viewBox="0 0 32 28"><path d="M4 14H27M21 8L27 14 21 20" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<section id="overall">
+ <div class="map">
+  <div class="intake">
+  <button class="node" data-step="brief"><b>依頼と実写</b><span>目的・原票・参考先</span></button>
+  <button class="node" data-step="library"><b>部品ライブラリ</b><span>用途・相性・制約</span></button>
+  </div>
+  <svg class="arr" aria-hidden="true"><use href="#go"></use></svg>
+  <button class="node ai" data-step="ai" aria-pressed="true"><small>01　Codex CLI</small><b>Astra 6.3</b><span>構成・文章・写真を選ぶ<br>新しい組版も定義</span></button>
+  <svg class="arr" aria-hidden="true"><use href="#go"></use></svg>
+  <button class="node" data-step="check"><small>02　TypeScript</small><b>構成の検査</b><span>1つの主役、必要な操作、隣り合う部品を照合</span></button>
+ </div>
+ <div class="connector"><svg class="arr" aria-hidden="true"><use href="#go"></use></svg></div>
+ <div class="map bottom">
+ <button class="node" data-step="view"><small>03　Chrome</small><b>2案を描画</b><span>実際の写真と原稿で、PCとスマホ幅を比較</span></button>
+ <svg class="arr" aria-hidden="true"><use href="#go"></use></svg>
+ <button class="node" data-step="review"><small>04　Astra 6.3</small><b>採用・修正</b><span>制作セッションで画面を見比べ、判断を残す</span></button>
+ <svg class="arr" aria-hidden="true"><use href="#go"></use></svg>
+ <button class="node" data-step="export"><small>05　Next.js</small><b>公開用に出力</b><span>15ページを検証・公開</span></button>
+ </div>
+ <div class="feedback"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 19H10Q3 19 3 12T10 5H19M14 1L19 5 14 9" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>7通りのページ構成と3つの組版を登録し、次の制作で再利用</div>
+ <div class="legend"><span><i></i>CLIは各案件1回</span><span><i></i>再構成と閲覧は追加推論なし</span></div>
+ <div class="info" aria-live="polite"><h2 id="step-title">Astraは何を決めるか</h2><p id="step-explanation">実写と部品の見本を読み、サイト全体の方針、ページごとの章の順序、写真、コピーを決定。表紙を2案出し、繰り返し使うラベルの部品も設計します。</p><a id="step-link" href="./design/sen/">建築サイトの制作記録</a></div>
+</section>
+<section id="data" hidden>
+ <h2>入力、検査、配信の境界</h2>
+ <ol class="data">
+ <li><b>01</b><strong>架空の依頼と正本</strong><span>用意した写真と見本のJPEG、参考サイトの観察、用途・親要素・引数型を照合。必要な機能がある部品に絞ります。<a href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/tools/series/brief.ts">入力の組み立て</a></span></li>
+ <li><b>02</b><strong>Codex CLI</strong><span>モデルは <code>gpt-6.3-astra</code>。JSONで構成と組版を受け取ります。3回分のモデル表示、時刻、入力・画像・出力のハッシュを保存。<a href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/works/series/tohaku/receipt.json">陶器の実行記録</a></span></li>
+ <li><b>03</b><strong>構成と部品の検査</strong><span>ZodとTypeScriptでデータの形、主役の数、隣接禁止、操作の抜けを確認。未登録の識別子や画像があれば停止します。<a href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/tools/series/review.ts">判定と差分適用</a></span></li>
+ <li><b>04</b><strong>プレビューと採用</strong><span>実装した部品をChromeで描画。3案件の2案を各5幅で計測し、制作セッションで写真や文章の使い方を判断。採用と例外を記録します。<a href="./design/cuepin/">校正SaaSの比較</a></span></li>
+ <li><b>05</b><strong>部品を登録・再構成</strong><span>写真や原稿を切り離し、7通りの構成と3つの組版を登録。名前を手がかりに原稿を戻し、採用案と一致するか確かめます。<a href="./patterns/#layouts">建築と陶器での再利用</a></span></li>
+ <li><b>06</b><strong>Next.jsの静的出力</strong><span>GitHubの固定版と手元の正本を照合してからHTMLを生成。許可したファイルとリンクを検査し、公開後の応答を確かめます。<a href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/tools/next/export.ts">書き出しの処理</a></span></li>
+ <li><b>07</b><strong>訪問者のブラウザ</strong><span>閲覧時のモデル呼び出しはゼロ。陶器の候補と校正状況は端末の中だけで扱い、記録はテキストで持ち帰れます。<a href="./sites/cuepin/review/">承認と記録保存を試す</a></span></li>
+ </ol>
+</section>
+<section id="stock" hidden>
+ <h2>同じ選択部品を3つの用途に使う</h2>
+ <div class="info"><h2>ChoiceGroup</h2><p>一つだけ選べるボタン群です。親の枠に高さと選択色を指定し、入力は選択肢と現在値、出力は選んだ値に揃えます。</p><a href="./library/ChoiceGroup/">引数と動作見本を見る</a></div>
+ <ol class="data">
+ <li><b>01</b><strong>建築の作品索引</strong><span>住宅か文化施設を選ぶと、写真と作品名の一覧が変わります。<a href="./sites/sen/#collection">作品を絞り込む</a></span></li>
+ <li><b>02</b><strong>陶器の用途</strong><span>「飲む」「飾る」で選択。器の候補は絞り込みの外に残し、後から見比べられます。<a href="./sites/tohaku/#collection">器を選ぶ</a></span></li>
+ <li><b>03</b><strong>校正の版</strong><span>初稿と修正版を切り替えます。修正版で2件の指摘を解決するまで承認できません。<a href="./sites/cuepin/review/">初稿と修正版を見る</a></span></li>
+ </ol>
+ <div class="info"><h2>ページ全体の順序も再利用</h2><p>建築と陶器では、全体像、素材と寸法、次の作品の順に案内します。写真と見出しの位置は題材ごとに変えました。次の依頼用には、目的と素材が合う構成だけを候補に絞ります。</p><a href="./patterns/#layouts">2つの詳細画面を比較</a></div>
+ <a class="link" href="./patterns/">組み合わせと新しい組版部品</a>
+</section>
+<footer class="page-only"><a href="./">3つの完成サイト</a><a href="./patterns/">部品ライブラリ</a><a href="./architecture.html">OPEN YARDの設計図</a><a href="https://github.com/kasugayuji0716-art/portolan-studio#readme">実装と再現手順</a></footer>
+</main>
+<script>
+const notes={
+ brief:['何を受け取るか','架空の依頼、品目と料金の原票、実写、参考先の観察を分けます。CLIには公開情報と制作例だけを渡します。','https://github.com/kasugayuji0716-art/portolan-studio/blob/main/works/series/briefs.ts','3件の依頼を読む'],
+ library:['使える条件を先に渡す','43部品に視覚的な強さや必要な枠を追記。案件をまたぐ8部品と16種類のセクションを区別して、目的と相性で構成を選べます。','./patterns/','部品ライブラリ'],
+ ai:['Astraは何を決めるか','実写と部品の見本を読み、サイト全体の方針、ページごとの章の順序、写真、コピーを決定。表紙を2案出し、繰り返し使うラベルの部品も設計します。','./design/sen/','建築サイトの制作記録'],
+ check:['制約はコードで守る','主見出しが2つある、料金の合計より先に比較表を置く、許可していない写真を使う、といった構成は検査で止めます。','https://github.com/kasugayuji0716-art/portolan-studio/blob/main/tools/series/brief.ts','構成の検査処理'],
+ view:['PCとスマホで試す','320、390、768、1024、1440pxで表示。校正SaaSでは、画面をスクロールせずに2つの指摘を操作できるかを比べました。','./design/cuepin/','校正画面の比較'],
+ review:['画面を見てから決める','陶器では2つの器の大きさを比べられる別案を採用。同じ写真が連続しないよう後半の写真と文章を変え、元の回答と差分を分けて残しました。','./design/tohaku/','陶器の採用理由'],
+ export:['公開するものを限定','完成サイトは建築6、陶器6、校正サービス3ページです。ブラウザにはログイン情報もCLIも渡さず、画面操作だけで試せます。','./','完成した3サイト']
+}
+const nav=[...document.querySelectorAll('nav a')]
+const sections=[...document.querySelectorAll('section')]
+function show(){
+ const target=sections.find(s=>'#'+s.id===location.hash)||sections[0]
+ sections.forEach(s=>s.hidden=s!==target)
+ nav.forEach(a=>a.hash==='#'+target.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+}
+window.addEventListener('hashchange',show)
+show()
+const buttons=[...document.querySelectorAll('[data-step]')]
+for(const btn of buttons)btn.addEventListener('click',()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+ const [title,copy,href,label]=notes[btn.dataset.step]
+ document.getElementById('step-title').textContent=title
+ document.getElementById('step-explanation').textContent=copy
+ const link=document.getElementById('step-link')
+ link.href=href
+ link.textContent=label
+})
+</script>
+</body></html>
