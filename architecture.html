@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0eCvnlsAEmYs0b7YrFMDn4a58Nb0TainxO1V/qklbpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
@@ -126,15 +126,49 @@ figcaption i{border-top:2px dashed #456ad9;width:30px;flex-shrink:0;margin-top:1
 }
 @media(max-width:350px){.brand{font-size:14px}.tabs button{font-size:12px}.switch button{font-size:11px;padding:0 3px}}
 @media print{.standalone,.switch,.tabs,.links{display:none}main{width:100%}.node{break-inside:avoid}*{print-color-adjust:exact}}
+select{min-width:0;border:1px solid var(--line);background:var(--sheet);color:var(--fg);border-radius:8px;padding:0 13px;min-height:45px;font:inherit;font-size:14px;cursor:pointer}
+.picker,.target,.target #usage{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.picker{margin:4px 0 22px}.picker label,.target h3{font-size:14px;font-weight:600}
+.picker span{margin-left:auto;color:var(--sub);font-size:13px}
+.map,.release{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:30px}
+.release{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px;align-items:stretch}
+.map{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:30px 21px;min-height:326px}
+.rel h3{font-size:13px;color:var(--sub);margin:0 0 9px}
+.rel button,#selected,.rel .none,.target span{border-radius:9px;border:1px solid var(--line);background:var(--sheet);padding:12px 14px;display:block;text-align:left;font-size:14px;line-height:1.45;font-weight:600;width:100%;margin:7px 0;overflow-wrap:anywhere}
+.rel button:hover{border-color:#6584ee;color:var(--main)}
+.rel code,#selected code{display:block;font:12px/1.6 ui-monospace,monospace;font-weight:400;color:var(--sub);margin-top:4px}
+.map #selected{color:white;background:#234ccf;border-color:#214acf;position:relative;padding:21px 18px;margin:0;line-height:1.6}
+#selected h2{font-size:19px;margin-top:9px;line-height:1.45}#selected code,#selected>span{color:#dce7ff;font-size:12px}
+#selected p{font-size:13px;line-height:1.8;margin:13px 0 0;font-weight:400;padding-top:11px;border-top:1px solid #ffffff56}
+#selected::before,#selected::after{content:"";display:block;background:#748ec7;clip-path:polygon(0 42%,58% 42%,58% 10%,100% 50%,58% 90%,58% 58%,0 58%);width:19px;height:19px;position:absolute;top:calc(50% - 9px)}
+#selected::before{left:-26px}#selected::after{right:-26px}
+.rel .none{color:var(--sub);font-weight:400;border-style:dashed;font-size:13px}
+.target{margin:20px 0 12px}.target #usage{gap:7px}.target span{width:auto;padding:5px 10px;font-size:12px;color:var(--good);background:var(--green);border:0;margin:0}
+.model-note{margin:22px 0;padding-top:16px;border-top:1px solid var(--line)}.model-note h3{font-size:15px}.model-note p,.legend{font-size:13px;color:var(--sub);line-height:1.9;margin:7px 0}.model-note a{font-size:13px;color:var(--main);font-weight:600}
+@media(max-width:820px){.map{padding:20px 12px;gap:24px}.rel button,.rel .none{padding:11px 10px;font-size:13px}#selected::before{left:-21px}#selected::after{right:-21px}.map #selected{padding:16px}.release{grid-template-columns:1fr}}
+@media(max-width:650px){
+ .tabs{gap:4px}.tabs button{font-size:clamp(10.5px,3.05vw,13px);letter-spacing:-.015em}
+ .map{display:flex;align-items:stretch;flex-direction:column;gap:19px;padding:13px}
+ .rel h3{margin:0 0 7px;font-size:12px}
+ .rel>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.rel :is(button,.none){margin:0}
+ .rel :is(button,.none):only-child{grid-column:1/-1}
+ .map #selected{margin:9px 0 8px}
+ #selected::before,#selected::after{left:calc(50% - 10px);transform:rotate(90deg)}
+ #selected::before{top:-24px}#selected::after{top:auto;bottom:-24px}
+ .picker{gap:6px;margin:0 0 15px}.picker label{font-size:12px}.picker select{min-width:0;max-width:100%;flex:1;font-size:13px;padding-inline:6px}
+ .picker span{display:none}.target{gap:9px}.target #usage{gap:4px}.target span{padding-inline:6px;font-size:11px}
+ .target h3{font-size:12px}
+}
+[data-embed] .model-note a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
 <main>
-<header class="standalone"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#244fe6"/><path fill="#fff" d="M9 12.5 28 7l3.5 3.5L26 30l-5.3-10.8L9 12.5Z"/><path fill="#b8d2ff" d="M8 31.5 10.8 18l6.6 4 3.4 6.4L8 31.5Z"/></svg>Portolan Studio</a><a href="./#studio">制作記録に戻る ↗</a></header>
-<div class="standalone title"><p>OPEN YARD　/　システム設計図</p><h1>サイトを作り、次の依頼に部品を生かす</h1><p>架空の工房開放日を例に、AIが決めることとプログラムが確かめることを分けて示します。</p></div>
-<nav class="tabs" aria-label="設計図の種類"><button data-tab="overview" aria-pressed="true">制作の全体図</button><button data-tab="tech" aria-pressed="false">データフロー</button><button data-tab="why" aria-pressed="false">判断と制約</button></nav>
+<header class="standalone"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#244fe6"/><path fill="#fff" d="M9 12.5 28 7l3.5 3.5L26 30l-5.3-10.8L9 12.5Z"/><path fill="#b8d2ff" d="M8 31.5 10.8 18l6.6 4 3.4 6.4L8 31.5Z"/></svg>Portolan Studio</a><a href="./record/brief/">制作記録に戻る ↗</a></header>
+<div class="standalone title"><p>OPEN YARD　/　システム設計図</p><h1>AIがサイトを設計し、完成形から部品を残す</h1><p>架空の工房開放日を例に、AIが決めることとプログラムが確かめることを分けて示します。</p></div>
+<nav class="tabs" aria-label="設計図の種類"><button data-tab="overview" aria-pressed="true">全体図</button><button data-tab="parts" aria-pressed="false">部品の構造</button><button data-tab="tech" aria-pressed="false">データフロー</button><button data-tab="why" aria-pressed="false">判断と制約</button></nav>
 <section id="overview">
-<div class="explain"><div class="switch" role="group" aria-label="依頼の切り替え"><button data-job="0" aria-pressed="true">最初の依頼</button><button data-job="1" aria-pressed="false">追加の依頼</button></div><p id="edition">イベント本体と午前コースを制作</p></div>
+<div class="explain"><div class="switch" role="group" aria-label="依頼の切り替え"><button data-job="2" aria-pressed="true">現在の構成</button><button data-job="0" aria-pressed="false">最初の依頼</button><button data-job="1" aria-pressed="false">追加の依頼</button></div><p id="edition">イベント本体と午前コースを制作</p></div>
 <figure>
 <div class="canvas" id="flow" aria-live="polite">
 <article class="node" id="need"><span class="label">依頼</span><h3></h3><p></p></article>
@@ -146,14 +180,29 @@ figcaption i{border-top:2px dashed #456ad9;width:30px;flex-shrink:0;margin-top:1
 <article class="node" id="stock"><span class="label">03　部品を保存する</span><h3></h3><p></p></article>
 <article class="node" id="delivery"><h3>承認後に公開</h3><p></p></article>
 </div>
-<figcaption><i></i><span>検査した部品をGitHubのライブラリに戻します。次の依頼では、保存した版を読み、足りない機能を追加します。</span></figcaption>
+<figcaption><i></i><span>検査した部品をGitHubのライブラリに戻します。次の依頼では、保存した版を参照し、足りない機能を追加します。</span></figcaption>
 </figure>
+</section>
+<section id="parts" hidden>
+<div class="picker"><label for="component">部品を選択</label><select id="component"></select><span>10カテゴリ・43部品</span></div>
+<div class="map">
+<div class="rel"><h3>この部品を使う親</h3><div id="parents"></div></div>
+<div id="selected" aria-live="polite"><span></span><h2></h2><code></code><p></p></div>
+<div class="rel"><h3>組み込んだ子部品</h3><div id="children"></div></div>
+</div>
+<div class="target"><h3>使用ページ</h3><div id="usage"></div></div>
+<p class="legend">親や子の名前を押すと、その部品を中心にたどれます。TypeScriptの実装から抽出した関係で、操作時だけ現れる部品も含みます。</p>
+<div class="model-note"><h3>表示と判断を分ける理由</h3><p>たとえば見学カードが「ガラス工房まで7分足りない」と判定します。時刻ボタンが受け取るのは開始時刻と状態です。別のサイトでも、移動時間の計算を持ち込まずに時刻ボタンを使えます。</p><a id="to-part" target="_blank" rel="noreferrer">部品の使用例とコードを見る ↗</a></div>
 </section>
 <section id="tech" hidden>
 <div class="scenario"><div class="switch" role="group" aria-label="実行時点の切り替え"><button data-step="0">回答待ち</button><button data-step="1">検査で停止</button><button data-step="2">再検査後</button></div></div>
 <p id="note" class="case" aria-live="polite"></p>
 <figure><div class="canvas" id="network"></div></figure>
-<div class="boundary"><h3>公開時と閲覧時の境界</h3><p>出力23ファイルと入力・台帳・検査記録のハッシュを承認記録に固定。変更があれば配布を止めます。GitHub Pagesは静的なHTML・CSS・JavaScriptと実写を配信します。ブラウザ内のReactが操作を引き継ぎ、選んだ回のIDだけをlocalStorageに保存します。</p></div>
+<div class="boundary"><h3>現在の公開処理</h3><p>上の9工程は原版の再検証記録です。合格した内容と現在のライブラリから、次の3段階で公開します。</p>
+<div class="release"><article class="node"><span class="label">01　TypeScript AST</span><h3>部品の照合</h3><p>親子関係と引数をTSXから抽出。v4の48ファイルと基底版をGitHubの固定コミットに照合。</p><code>registry/v4/index.json</code></article>
+<article class="node"><span class="label">02　Next.js App Router</span><h3>静的ページを生成</h3><p>検査したJSONからページを生成。操作と端末保存はクライアント側。原版と15画面を比較。</p><code>generateStaticParams · export</code></article>
+<article class="node"><span class="label">03　GitHub Pages</span><h3>完成品を配信</h3><p>ページ、書体、実写を静的に配信。選択した回のIDは端末内に保存し、予定表を端末で作成。</p><code>localStorage · Blob</code></article></div>
+</div>
 </section>
 <section id="why" hidden><div class="decisions">
 <article><h3>どこまでがAIの仕事か</h3><p>この作例では制作時のAstra 6.3が構成、写真、文章、実装、部品の境界を決めました。Codex CLIからの実行を確認したのは、別の架空例での生成・分解・再利用の3回です。公開画面では追加のAI呼び出しはありません。</p><a href="https://github.com/kasugayuji0716-art/portolan-studio/tree/main/editions/yoinagi">CLIの実行記録 ↗</a></article>
@@ -161,11 +210,58 @@ figcaption i{border-top:2px dashed #456ad9;width:30px;flex-shrink:0;margin-top:1
 <article><h3>正本を増やす手順</h3><p>参考サイトでは公開された見せ方を観察。実写・文章・コードは別に用意しました。新しい動きを作り、完成形を確認してから保存します。新規のAIコード案はテキストで保留し、審査とテストを通した版だけを使います。</p><a href="https://github.com/kasugayuji0716-art/portolan-studio/tree/main/registry/v3.1">追加部品と採用理由 ↗</a></article>
 <article><h3>検査で保証できる範囲</h3><p>3ページを320、390、768、1024、1440pxで検査しました。同一のChromeで分解前後の全画面PNGを比較し、操作を別にテストします。ほかのOSや実機での一致、実際の交通や空席は保証していません。</p><a href="https://github.com/kasugayuji0716-art/portolan-studio/blob/main/works/trace.json">再実行ログ ↗</a></article>
 </div></section>
-<div class="links standalone"><a href="./open-yard/">完成サイト ↗</a><a href="./#library">部品ライブラリ ↗</a><a href="https://github.com/kasugayuji0716-art/portolan-studio#readme">README ↗</a></div>
+<div class="links standalone"><a href="./open-yard/">完成サイト ↗</a><a href="./library/">部品ライブラリ ↗</a><a href="https://github.com/kasugayuji0716-art/portolan-studio#readme">README ↗</a></div>
 </main>
 <script>
 const el = id => document.getElementById(id)
 const embedded = document.documentElement.hasAttribute('data-embed')
+const kit={"groups":{"actions":"ボタン","select":"選択・切り替え","navigation":"ナビゲーション","identity":"見出し・ラベル","media":"写真・ビジュアル","cards":"カード・リスト","info":"データ表示","feedback":"通知・開閉","dialogs":"ダイアログ","sections":"ページセクション"},"levels":{"element":"基本部品","pattern":"複合部品","section":"セクション"},"parts":[{"id":"TimeSlot","name":"時刻ボタン","level":"element","category":"select","parents":["VisitCard"],"components":[],"usedBy":["Site"],"purpose":"予約枠の選択可否を、押す前に伝える。"},{"id":"PhotoTrigger","name":"写真から詳細を開く","level":"pattern","category":"media","parents":["VisitCard","CourseStop"],"components":["PhotoLabel"],"usedBy":["Site","Campaign"],"purpose":"工房一覧と比較表で同じ写真の開き方を使う。"},{"id":"PlanButton","name":"件数付きボタン","level":"element","category":"actions","parents":["YardHeader"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"スクロール中も、何件選んだか分かるようにする。"},{"id":"DateRange","name":"開催日ラベル","level":"element","category":"identity","parents":["Poster"],"components":[],"usedBy":["Site"],"purpose":"イベントの開始日と終了日を一対で見せる。"},{"id":"ChoiceGroup","name":"単一選択グループ","level":"element","category":"select","parents":["ScheduleFilters","CourseCompare"],"components":[],"usedBy":["Site","Campaign"],"purpose":"日付・種類・並べ替えを共通の操作にそろえる。"},{"id":"VisitCard","name":"見学カード","level":"pattern","category":"cards","parents":["Schedule"],"components":["Advice","PhotoTrigger","TimeSlot"],"usedBy":["Site"],"purpose":"写真、見どころ、料金と時刻を一枚にまとめる。"},{"id":"SectionHeading","name":"和英の見出し","level":"element","category":"identity","parents":["Schedule","FieldGuide"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"一覧の開始位置や開催概要を見つけやすくする。"},{"id":"ActionButton","name":"アクションボタン","level":"element","category":"actions","parents":["DownloadButton","CoursePair","JourneyCard","Advice","VisitDetails","Schedule","MorningWalk"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"主な操作と、文中で選ぶ操作の強さを分ける。"},{"id":"CarouselControls","name":"写真の送り・戻し","level":"pattern","category":"select","parents":["PhotoCarousel"],"components":["IconButton"],"usedBy":["Site"],"purpose":"写真を順に見たり、一つ前の写真に戻ったりできるようにする。"},{"id":"IconButton","name":"アイコンボタン","level":"element","category":"actions","parents":["CarouselControls","PlanItem","Advice","Panel"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"写真送りや閉じる操作など、狭い場所に置く。"},{"id":"DownloadButton","name":"テキスト保存ボタン","level":"pattern","category":"actions","parents":["PlanSheet"],"components":["ActionButton"],"usedBy":["Site","Guide","Campaign"],"purpose":"完成した予定を、通信できない場所にも持って行けるようにする。"},{"id":"ScheduleFilters","name":"日付と種類の絞り込み","level":"pattern","category":"select","parents":["Schedule"],"components":["ChoiceGroup"],"usedBy":["Site"],"purpose":"日付を決めてから、見学や体験で候補を絞る。"},{"id":"ActionLink","name":"矢印付きリンク","level":"element","category":"navigation","parents":["PlanSheet","Schedule","FirstVisit","MorningWalk","CourseCompare"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"関連ページや一覧へ進む動作を区別する。"},{"id":"SectionNav","name":"ページ内ナビ","level":"element","category":"navigation","parents":["YardHeader"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"長いページで目的の章へ直接移動できるようにする。"},{"id":"YardHeader","name":"固定ヘッダー","level":"pattern","category":"navigation","parents":[],"components":["Mark","SectionNav","PlanButton"],"usedBy":["Site","Guide","Campaign"],"purpose":"どのページからでも一覧と見学プランに戻れるようにする。"},{"id":"YardFooter","name":"フッター","level":"pattern","category":"navigation","parents":[],"components":["Mark","Toast"],"usedBy":["Site","Guide","Campaign"],"purpose":"架空のイベントという注記と、先頭に戻る入口を置く。"},{"id":"Mark","name":"シンボルマーク","level":"element","category":"identity","parents":["YardHeader","YardFooter"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"三つの面を重ねた工房の印を共通化する。"},{"id":"PhotoLabel","name":"写真の番号札","level":"element","category":"identity","parents":["PhotoTrigger"],"components":[],"usedBy":["Site","Campaign"],"purpose":"写真の上に工房番号と作業の英字名を添える。"},{"id":"SlideCounter","name":"写真カウンター","level":"element","category":"identity","parents":["PhotoCarousel"],"components":[],"usedBy":["Site"],"purpose":"全体の何枚目を見ているか示す。"},{"id":"PhotoCarousel","name":"写真カルーセル","level":"pattern","category":"media","parents":["Poster"],"components":["CarouselControls","SlideCounter"],"usedBy":["Site"],"purpose":"開催日の隣で六つの仕事場を紹介する。"},{"id":"FeatureCover","name":"数値付きカバー","level":"pattern","category":"media","parents":["CourseCompare"],"components":[],"usedBy":["Campaign"],"purpose":"特集の時間や予算を、見出しと写真の近くで強調する。"},{"id":"Poster","name":"イベントの表紙","level":"section","category":"media","parents":[],"components":["DateRange","EventRibbon","PhotoCarousel"],"usedBy":["Site"],"purpose":"最初の写真で仕事内容を見せ、開催日を大きく伝える。"},{"id":"CourseStop","name":"比較用の小型カード","level":"pattern","category":"cards","parents":["CoursePair"],"components":["PhotoTrigger"],"usedBy":["Campaign"],"purpose":"二つの工房を同じ密度で並べ、順番と料金を比べる。"},{"id":"CoursePair","name":"コース比較行","level":"pattern","category":"cards","parents":["CourseCompare"],"components":["CourseStop","Transfer","ActionButton"],"usedBy":["Campaign"],"purpose":"二軒の仕事場と徒歩時間をまとめて選べるようにする。"},{"id":"JourneyCard","name":"立ち寄り先カード","level":"pattern","category":"cards","parents":["MorningWalk"],"components":["ActionButton"],"usedBy":["Guide"],"purpose":"道順に沿って、工房で見るものを詳しく紹介する。"},{"id":"PlanItem","name":"予定の明細行","level":"pattern","category":"cards","parents":["PlanSheet"],"components":["IconButton"],"usedBy":["Site","Guide","Campaign"],"purpose":"保存する前に、一件ずつ時刻や料金を確認する。"},{"id":"EventRibbon","name":"開催情報の帯","level":"pattern","category":"info","parents":["Poster"],"components":[],"usedBy":["Site"],"purpose":"場所、開場時間、入場料と次の行動を1か所に集める。"},{"id":"FactList","name":"項目と値の一覧","level":"element","category":"info","parents":["FieldGuide"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"アクセスや料金を、知りたい項目から探せるようにする。"},{"id":"PlanTotals","name":"合計サマリー","level":"element","category":"info","parents":["PlanSheet"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"選んだ件数、移動時間と1人分の料金を先に見せる。"},{"id":"Transfer","name":"移動時間と余裕","level":"element","category":"info","parents":["CoursePair","PlanSheet"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"移動に何分かかり、到着後どれだけ時間が残るか区別する。"},{"id":"TravelNote","name":"移動の補足案内","level":"element","category":"info","parents":["MorningWalk"],"components":[],"usedBy":["Guide"],"purpose":"次の立ち寄り先までの歩き方を添える。"},{"id":"Toast","name":"操作結果の通知","level":"element","category":"feedback","parents":["YardFooter"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"操作を中断せず、選択や取り消しの成功を伝える。"},{"id":"Advice","name":"選べない理由と代替案","level":"pattern","category":"feedback","parents":["VisitCard"],"components":["ActionButton","IconButton"],"usedBy":["Site"],"purpose":"時刻が重なるとき、何が問題かと選べる別の回を示す。"},{"id":"Disclosure","name":"開閉式の質問と回答","level":"element","category":"feedback","parents":["FieldGuide"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"質問だけを先に並べ、必要な答えをその場で読めるようにする。"},{"id":"EmptyState","name":"空の状態","level":"element","category":"feedback","parents":["PlanSheet"],"components":[],"usedBy":["Site","Guide","Campaign"],"purpose":"まだ何も選んでいない人に次の操作を伝える。"},{"id":"Panel","name":"サイドパネル","level":"pattern","category":"dialogs","parents":["PlanSheet","VisitDetails"],"components":["IconButton"],"usedBy":["Site","Guide","Campaign"],"purpose":"一覧のスクロール位置を保ったまま詳しい内容を見せる。"},{"id":"PlanSheet","name":"見学プラン","level":"pattern","category":"dialogs","parents":[],"components":["Panel","PlanItem","Transfer","PlanTotals","EmptyState","DownloadButton","ActionLink"],"usedBy":["Site","Guide","Campaign"],"purpose":"選択した予定を日別に並べ、端末に持ち出せるようにする。"},{"id":"VisitDetails","name":"工房の詳細","level":"pattern","category":"dialogs","parents":[],"components":["ActionButton","Panel"],"usedBy":["Site","Guide","Campaign"],"purpose":"写真を拡大し、作業の注目点と所要時間を読めるようにする。"},{"id":"Schedule","name":"工房と時間の一覧","level":"section","category":"sections","parents":[],"components":["VisitCard","ScheduleFilters","SectionHeading","ActionLink","ActionButton"],"usedBy":["Site"],"purpose":"何が見られるかと参加できる時間を一緒に選んでもらう。"},{"id":"FirstVisit","name":"初めての人への案内","level":"section","category":"sections","parents":[],"components":["ActionLink"],"usedBy":["Site"],"purpose":"初参加の人に、具体的な巡り方を一つ見せる。"},{"id":"FieldGuide","name":"開催概要とよくある質問","level":"section","category":"sections","parents":[],"components":["FactList","SectionHeading","Disclosure"],"usedBy":["Site","Guide","Campaign"],"purpose":"開催条件とよくある質問を、どのページからも確認できるようにする。"},{"id":"MorningWalk","name":"午前のモデルコース","level":"section","category":"sections","parents":[],"components":["TravelNote","JourneyCard","ActionLink","ActionButton"],"usedBy":["Guide"],"purpose":"初めての来場者が二軒をまとめて予定に入れられるようにする。"},{"id":"CourseCompare","name":"予算と時間でコースを比較","level":"section","category":"sections","parents":[],"components":["FeatureCover","CoursePair","ActionLink","ChoiceGroup"],"usedBy":["Campaign"],"purpose":"午後の空き時間と予算に合う複数の組み合わせを見つける。"}]}
+const component=el('component')
+for(const [id,title] of Object.entries(kit.groups)){
+ const group=document.createElement('optgroup')
+ group.label=title
+ for(const p of kit.parts.filter(item=>item.category===id))group.append(new Option(p.name,p.id))
+ component.append(group)
+}
+const partById=id=>kit.parts.find(p=>p.id===id)
+function related(id,keys,empty){
+ const parent=el(id)
+ parent.replaceChildren()
+ if(!keys.length){
+  const note=document.createElement('div')
+  note.className='none'
+  note.textContent=empty
+  parent.append(note)
+ }
+ for(const key of keys){
+  const entry=partById(key),button=document.createElement('button'),code=document.createElement('code')
+  button.textContent=entry.name
+  code.textContent=key
+  button.append(code)
+  button.onclick=()=>{selectPart(key);component.focus({preventScroll:true})}
+  parent.append(button)
+ }
+}
+function selectPart(id){
+ const p=partById(id)||partById('VisitCard')
+ component.value=p.id
+ const selected=el('selected')
+ selected.querySelector('span').textContent=kit.groups[p.category]+'　/　'+kit.levels[p.level]
+ selected.querySelector('h2').textContent=p.name
+ selected.querySelector('code').textContent=p.id
+ selected.querySelector('p').textContent=p.purpose
+ related('parents',p.parents,'ページに直接配置')
+ related('children',p.components,'子部品なし')
+ el('usage').replaceChildren()
+ for(const page of p.usedBy){
+  const name=document.createElement('span')
+  name.textContent={Site:'イベント本体',Guide:'午前コース',Campaign:'午後の特集'}[page]
+  el('usage').append(name)
+ }
+ el('to-part').href='https://kasugayuji0716-art.github.io/portolan-studio/library/'+p.id+'/'
+ if(!embedded&&location.protocol!=='file:')history.replaceState(null,'','#parts/'+p.id)
+}
+component.onchange=()=>selectPart(component.value)
 const scenarios = [
   {
     edition:'イベント本体と午前コースを制作',
@@ -188,18 +284,29 @@ const scenarios = [
     check:['1ページ × 5幅','順序を切り替え、二軒目が入らない場合に先の予定が保たれるかを検査。'],
     stock:['1個を追加 · v3.1','比較部品を拡張版として保存。元の10個はそのまま使える。'],
     delivery:'3ページ分の出力を固定し、審査したものとファイルの中身が同じことを確認して配布。'
+  },
+  {
+    edition:'工房開放日を題材にした3ページ',
+    need:['歩いて回れる計画','二つの工房を選び、移動できるかを確かめて予定を保存したい。'],
+    ref:['実写と案内の見せ方','公開された工場見学サイトから、写真とコースの見せ方を学ぶ。'],
+    library:['GitHub · v4','10カテゴリ・43部品。使い方や組み合わせ、参照するCSSを版で固定。'],
+    brain:'依頼に合う構成・文章・写真を選び、足りない機能を設計。徒歩時間は確認を求め、予定が重なったときには別の回を提案する仕様にしました。',
+    page:['Next.js + TypeScript','本体、午前の案内、午後の比較を作成。選んだ予定を3ページで共有。'],
+    check:['3ページ × 5幅','分解前後の画面を比較。移動に間に合わない回や満席でも試す。'],
+    stock:['小さな単位に分解','時刻ボタンは状態を表示。見学カードが予定を判定し、別の回を提案。'],
+    delivery:'確かめた版を静的ファイルにしてGitHub Pagesで配信。閲覧にログインや生成AIの呼び出しは不要です。'
   }
 ]
 const jobs = [
  ['brief','架空の依頼と参照先','要求、参考にした3ページ、写真13点の出典を確認。','request.json · photographs.json'],
  ['design','Astra 6.3 の設計','構成・文言・写真・部品の判断を保存。再検査ではこの入力を読みます。','direction.json · Zod'],
  ['facts','運営表を照合','6工房と15区間の移動時間。空欄は運営側の回答で補います。','operations.json · confirmation.json'],
- ['draft','Reactで完成形を作る','時刻表を組み込み、HTMLと操作用JSを生成。前後の見学回と移動時間を照合。','React SSR · TypeScript · esbuild'],
+ ['draft','初版の完成形を作る','運営表とAstraの判断を統合。見学回と徒歩時間を照合し、再設計の比較元を作成。','TypeScript · 検査用の原版'],
  ['layout','表示と操作を実測','横幅、重なり、44pxの操作領域、リンク先、写真を検査。','Playwright · Chrome'],
  ['registry','部品を抽出','構文木から関数と依存先を取り出し、GitHubの固定版と照合。','division.json · registry/v3'],
  ['campaign','追加依頼に対応','運営表と既存の5部品を共用。比較部品を加え、午後の候補を算出。','answer.json · registry/v3.1'],
  ['compare','分解前後を確認','3ページと5幅で全画面の画像15組を比較。予定追加と競合も操作。','Chrome · PNG · SHA-256'],
- ['package','承認するファイルを固定','検査した23ファイルと入力の内容を記録し、配布時に照合します。','trace.json · approved.json']
+ ['package','原版の承認内容を固定','原版23ファイルと入力のハッシュを固定。Next.jsで再構築する前に照合します。','trace.json · approved.json']
 ]
 const stepNotes=[
  '金工からガラス工房までの時間が未確認。構成案は保持し、運営表を使う工程だけを待機させます。',
@@ -227,7 +334,7 @@ function wires(id){
 const layers={flow:wires('flow'),network:wires('network')}
 let active='overview'
 function draw(){
-  if(active==='why')return
+  if(active==='why'||active==='parts')return
   const flow=active==='overview'
   const frame=el(flow?'flow':'network'), canvas=layers[frame.id]
   const box=frame.getBoundingClientRect()
@@ -297,18 +404,20 @@ function selectStep(n){
  draw()
 }
 function show(name){
- active=['tech','why'].includes(name)?name:'overview'
+ const [tab,id]=name.split('/')
+ active=['tech','why','parts'].includes(tab)?tab:'overview'
+ if(active==='parts')selectPart(id||'VisitCard')
  toggle('tab',active)
- for(const id of ['overview','tech','why'])el(id).hidden=id!==active
+ for(const id of ['overview','tech','why','parts'])el(id).hidden=id!==active
  draw()
 }
 document.querySelectorAll('[data-job]').forEach(b=>b.onclick=()=>selectJob(Number(b.dataset.job)))
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>selectStep(Number(b.dataset.step)))
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
  show(b.dataset.tab)
- if(!embedded)history.replaceState(null,'','#'+active)
+ if(!embedded&&active!=='parts'&&location.protocol!=='file:')history.replaceState(null,'','#'+active)
 })
-selectJob(0);selectStep(2);show(location.hash.slice(1))
+selectJob(2);selectStep(2);show(location.hash.slice(1))
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)))
 new ResizeObserver(draw).observe(el('flow'))
 new ResizeObserver(draw).observe(el('network'))
