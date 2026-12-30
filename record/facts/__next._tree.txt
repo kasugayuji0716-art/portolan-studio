@@ -1,7 +1,7 @@
-:HL["/portolan-studio/_next/static/chunks/1z96lymlv8ugg.css","style"]
+:HL["/portolan-studio/_next/static/chunks/1vi5_hov-bw-b.css","style"]
 :HL["/portolan-studio/mark.svg","image"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"job","t":"d","k":"facts","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"record","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(showcase)","h":262256,"c":"$Q2"}]]
-0:{"b":"udhLlHXyk7E15qZ8Bu2BF","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"_AVEThbDSLcuIPmgzYJGA","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
