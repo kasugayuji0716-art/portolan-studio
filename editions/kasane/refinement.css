@@ -1,0 +1,25 @@
+/* CLI の初稿を5幅で検査し、この制作セッションで追記した調整 */
+.colophon-nav a {
+  min-width: 48px;
+  justify-content: center;
+}
+.rooms-heading h2 { text-wrap: balance; }
+.cover-frame::after {
+  background: linear-gradient(180deg,rgba(6,27,38,.61),rgba(10,35,48,.33) 25%,rgba(15,39,53,.30) 44%,rgba(12,35,50,.06) 64%,rgba(8,31,45,.17) 74%,rgba(5,25,38,.60));
+}
+.cover-identity { text-shadow: 0 2px 16px rgba(6,28,40,.48); }
+.cover-controls button:focus-visible, .cover-read:focus-visible, .mast :focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .cover-identity p { font-size: 10px; }
+  .cover-frame::after {
+    background: linear-gradient(180deg,rgba(6,27,38,.60),rgba(12,35,48,.31) 25%,rgba(12,35,48,.3) 46%,rgba(15,37,52,.05) 65%,rgba(6,25,38,.60));
+  }
+  .colophon-nav a { justify-content: flex-start; }
+  .rooms-heading h2 { max-width: 11em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

@@ -1,0 +1,51 @@
+{
+  "browser": "159.0.8154.113",
+  "widths": [
+    {
+      "width": 1440,
+      "height": 8034,
+      "controls": 21,
+      "images": 10,
+      "issues": [
+        "操作領域 a 翌朝 28×48"
+      ],
+      "pngSha256": "22b63dbfa031e31abee23eb098588e687c46758000f600c821f608f16f861fe4"
+    },
+    {
+      "width": 390,
+      "height": 8624,
+      "controls": 18,
+      "images": 10,
+      "issues": [],
+      "pngSha256": "361a9ab8377895bef06d4119675469f90995d8aaf05ffad347d9f0da307d0710"
+    },
+    {
+      "width": 320,
+      "height": 8114,
+      "controls": 18,
+      "images": 10,
+      "issues": [],
+      "pngSha256": "fec3da46041091cedbe822bb544beb295d2010d8abd2f308478f8d725e054a77"
+    },
+    {
+      "width": 768,
+      "height": 6569,
+      "controls": 21,
+      "images": 10,
+      "issues": [
+        "操作領域 a 翌朝 28×48"
+      ],
+      "pngSha256": "221052f8d2b6e12063d72e0428e47fb146bb18c0a52f28d7435945176e853f93"
+    },
+    {
+      "width": 1024,
+      "height": 6681,
+      "controls": 21,
+      "images": 10,
+      "issues": [
+        "操作領域 a 翌朝 28×48"
+      ],
+      "pngSha256": "be9dedb662d8510aebb8959d7fecc6fb99aa0f994c0fc6fd720f2c70dcce367d"
+    }
+  ]
+}

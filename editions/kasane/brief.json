@@ -1,0 +1,81 @@
+{
+  "name": "汐重ね",
+  "direction": "架空の小さな入り江、汐待浦に立つ二室だけの宿「汐重ね / SHIOKASANE」。岸に着いてから翌朝まで、潮と光が移る時間を紹介する。誰かと静かに旅をしたい二人が客室と過ごし方を比べて、宿泊の目安まで分かる和文の一枚のサイト。架空の作例で予約は受け付けない。地名・料金・時刻は創作。個人情報を求めない。",
+  "art": "上質な写真集の扉のように始める。霞む海を端まで、その上に独自の小さな宿印と和欧の宿名。引き算した色、光に寄り添う書体、行間と余白の緩急。深い藍、紙の生成り、煙る銅色。写真にしっかり場所を譲り、近景と遠景、静けさと動きを往復する。時刻をデザインの軸として扱いたい。モバイルの縦構図に独自の美しさを。",
+  "references": [
+    {
+      "id": "azumi",
+      "name": "Azumi Setoda",
+      "url": "https://azumi.co/ja/setoda/",
+      "observation": "海の映像から入り、客室と食事、土地での体験へ案内する。上部に主要項目への短い入口がある。"
+    },
+    {
+      "id": "aonagi",
+      "name": "瀬戸内リトリート 青凪",
+      "url": "https://setouchi.by-onko-chishin.com/",
+      "observation": "建築の線と海の写真を大きく敷き、写真の余白に言葉を置く。全景から客室の詳細へ寄る。"
+    }
+  ],
+  "photos": [
+    {
+      "file": "media/kiri.webp",
+      "caption": "青灰の山影が重なる海、中央に遠い小舟。横長。",
+      "by": "Jonas Alcin",
+      "source": "https://www.pexels.com/photo/misty-mountains-seen-from-sea-10594345/"
+    },
+    {
+      "file": "media/yoi.webp",
+      "caption": "橙から紫へ暮れる海、遠景に漁船が一艘。横長。",
+      "by": "Andrea Gulotta",
+      "source": "https://www.pexels.com/photo/a-boat-sailing-on-the-sea-during-sunset-6733242/"
+    },
+    {
+      "file": "media/ura.webp",
+      "caption": "海から見た舟屋。墨色の瓦と深緑の山。横に長い。",
+      "by": "Do Van",
+      "source": "https://www.pexels.com/photo/view-of-ine-boathouses-ine-bay-kyoto-japan-18961650/"
+    },
+    {
+      "file": "media/niwa.webp",
+      "caption": "窓辺の椅子二脚と庭の紅葉、水面のように映る座卓。横長。",
+      "by": "雄一 田山",
+      "source": "https://www.pexels.com/photo/traditional-japanese-room-with-garden-view-34936748/"
+    },
+    {
+      "file": "media/shoji.webp",
+      "caption": "朝の白い光を透かす障子と畳、吊り照明。縦長。",
+      "by": "Gül Işık",
+      "source": "https://www.pexels.com/photo/traditional-japanese-tatami-room-interior-35680935/"
+    },
+    {
+      "file": "media/akari.webp",
+      "caption": "窓の外の木々と障子越しに届く琥珀色の光。縦長。",
+      "by": "Ariyan",
+      "source": "https://www.pexels.com/photo/traditional-japanese-room-with-tatami-and-shoji-34985823/"
+    },
+    {
+      "file": "media/sara.webp",
+      "caption": "土色の平皿に野菜と薄切りの魚、ハーブの一品。縦長。",
+      "by": "Szymon Shields",
+      "source": "https://www.pexels.com/photo/elegant-japanese-sashimi-plating-in-tokyo-restaurant-35452283/"
+    },
+    {
+      "file": "media/cha.webp",
+      "caption": "静かな席で湯気を上げる湯呑と急須。縦長。",
+      "by": "Silvio Pelegrin",
+      "source": "https://www.pexels.com/photo/cozy-afternoon-japanese-tea-ritual-31199970/"
+    },
+    {
+      "file": "media/nami.webp",
+      "caption": "傾いた日の光がちらちらと浮かぶ波の寄り。縦長。",
+      "by": "Gaspar Zaldo",
+      "source": "https://www.pexels.com/photo/ocean-water-in-close-up-shot-11315013/"
+    },
+    {
+      "file": "media/michi.webp",
+      "caption": "山の上から望む青い入り江と港町。横長。",
+      "by": "Jan Bouken",
+      "source": "https://www.pexels.com/photo/town-on-ocean-shore-in-japan-8193036/"
+    }
+  ]
+}

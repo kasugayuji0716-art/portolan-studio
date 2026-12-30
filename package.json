@@ -1,6 +1,6 @@
 {
   "name": "portolan-studio",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -18,7 +18,13 @@
     "build": "npm run check && vite build && tsx scripts/pack-site.ts",
     "preview": "vite preview --host localhost --port 4176 --strictPort",
     "e2e": "playwright test",
-    "e2e:bridge": "PORTOLAN_BRIDGE_TEST=1 playwright test"
+    "e2e:bridge": "PORTOLAN_BRIDGE_TEST=1 playwright test",
+    "edition:prompt": "tsx tools/edition/create.ts",
+    "edition:generate": "tsx tools/edition/create.ts --generate",
+    "edition:preview": "tsx tools/edition/preview.ts",
+    "edition:serve": "vite preview --host localhost --port 5178 --strictPort --outDir out",
+    "edition:finish": "tsx tools/edition/finish.ts",
+    "edition:check": "tsx tools/edition/inspect.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
@@ -33,6 +39,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "5.9",

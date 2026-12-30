@@ -14,5 +14,15 @@
     "verbatimModuleSyntax": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "registry/src", "scripts", "server", "tests", "e2e", "*.ts"]
+  "include": [
+    "src",
+    "registry/src",
+    "scripts",
+    "server",
+    "tests",
+    "e2e",
+    "*.ts",
+    "tools/edition",
+    "press"
+  ]
 }
