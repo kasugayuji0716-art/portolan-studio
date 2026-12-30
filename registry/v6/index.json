@@ -1,0 +1,230 @@
+{
+  "version": "6.0.0",
+  "base": "d8f9e60bf29e66890cb7d7e1bbc3796d10bd37f7",
+  "relations": "5bd40b822e07ae71bb4dd030f5d6cd77ab9c841b",
+  "sections": [
+    {
+      "id": "DuskCover",
+      "photoCount": 2,
+      "name": "時刻を添える写真扉",
+      "role": "lead",
+      "category": "media",
+      "need": "景色と到着の条件を一緒に伝える",
+      "anchor": "top",
+      "condition": "横長と縦長で被写体の位置を指定。旅程の入口を付ける。",
+      "parts": [
+        "IconButton"
+      ],
+      "usedBy": [
+        "tomachi"
+      ],
+      "sample": "works/commissions/screens/DuskCover.jpg"
+    },
+    {
+      "id": "ArrivalStory",
+      "photoCount": 1,
+      "name": "夜から朝の時刻表",
+      "role": "proof",
+      "category": "info",
+      "need": "現地での過ごし方を時刻で追える",
+      "anchor": "stay",
+      "condition": "実際に選べる送迎便を一つ使い、翌日との境を示す。",
+      "parts": [
+        "FactList",
+        "Disclosure"
+      ],
+      "usedBy": [
+        "tomachi"
+      ],
+      "sample": "works/commissions/screens/ArrivalStory.jpg"
+    },
+    {
+      "id": "StayPlanner",
+      "photoCount": 0,
+      "name": "送迎と宿泊費の確認",
+      "role": "action",
+      "category": "sections",
+      "need": "一緒に行く人に旅程を渡せる",
+      "anchor": "plan",
+      "condition": "送迎のない便では理由を伝えて保存を止める。",
+      "parts": [
+        "ChoiceGroup",
+        "FactList",
+        "DownloadButton"
+      ],
+      "requires": "ArrivalStory",
+      "usedBy": [
+        "tomachi"
+      ],
+      "sample": "works/commissions/screens/StayPlanner.jpg"
+    },
+    {
+      "id": "TradeCover",
+      "photoCount": 3,
+      "name": "取引条件と商品写真",
+      "role": "lead",
+      "category": "media",
+      "need": "初回と追加の下限を同じ強さで示す",
+      "anchor": "top",
+      "condition": "同じ商品を補充できる範囲を明記。商品選択と単価を同期。",
+      "parts": [
+        "IconButton"
+      ],
+      "usedBy": [
+        "kasane"
+      ],
+      "sample": "works/commissions/screens/TradeCover.jpg"
+    },
+    {
+      "id": "CupRange",
+      "photoCount": 3,
+      "name": "用途別の品番カード",
+      "role": "proof",
+      "category": "cards",
+      "need": "提供量に合う型を写真で選べる",
+      "anchor": "range",
+      "condition": "型番と提供量を全品同じ位置に。見積もりと同じ品番を使う。",
+      "parts": [
+        "ActionButton",
+        "Disclosure"
+      ],
+      "usedBy": [
+        "kasane"
+      ],
+      "sample": "works/commissions/screens/CupRange.jpg"
+    },
+    {
+      "id": "SupplyQuote",
+      "photoCount": 0,
+      "name": "初回と補充の見積もり",
+      "role": "action",
+      "category": "sections",
+      "need": "同じ型の初期費用と維持費を比較する",
+      "anchor": "quote",
+      "condition": "数量・単価・送料の明細を表示。取引区分ごとに数量を保持。",
+      "parts": [
+        "ChoiceGroup",
+        "IconButton",
+        "DownloadButton"
+      ],
+      "requires": "CupRange",
+      "usedBy": [
+        "kasane"
+      ],
+      "sample": "works/commissions/screens/SupplyQuote.jpg"
+    },
+    {
+      "id": "ShiftCover",
+      "photoCount": 1,
+      "name": "現場写真と募集条件",
+      "role": "lead",
+      "category": "media",
+      "need": "募集職種と研修の期間を伝える",
+      "anchor": "top",
+      "condition": "写真の作業が新人の担当かを明記。実際の育成内容へ誘導。",
+      "parts": [],
+      "usedBy": [
+        "misakino"
+      ],
+      "sample": "works/commissions/screens/ShiftCover.jpg"
+    },
+    {
+      "id": "FirstNinety",
+      "photoCount": 2,
+      "name": "研修期間の切り替え",
+      "role": "proof",
+      "category": "info",
+      "need": "期間ごとの仕事と労働条件を確かめる",
+      "anchor": "days",
+      "condition": "期間に対応した持ち場と質問を表示。常に勤務条件を読める。",
+      "parts": [
+        "ChoiceGroup",
+        "FactList"
+      ],
+      "usedBy": [
+        "misakino"
+      ],
+      "sample": "works/commissions/screens/FirstNinety.jpg"
+    },
+    {
+      "id": "TourPrep",
+      "photoCount": 0,
+      "name": "見学日の質問メモ",
+      "role": "action",
+      "category": "sections",
+      "need": "当日に質問したいことを持ち帰る",
+      "anchor": "visit",
+      "condition": "見学と応募の違いを明記。質問が空の状態では書き出さない。",
+      "parts": [
+        "ChoiceGroup",
+        "DownloadButton"
+      ],
+      "requires": "FirstNinety",
+      "usedBy": [
+        "misakino"
+      ],
+      "sample": "works/commissions/screens/TourPrep.jpg"
+    }
+  ],
+  "records": [
+    {
+      "id": "tomachi",
+      "sections": [
+        "DuskCover",
+        "ArrivalStory",
+        "StayPlanner"
+      ]
+    },
+    {
+      "id": "kasane",
+      "sections": [
+        "TradeCover",
+        "CupRange",
+        "SupplyQuote"
+      ]
+    },
+    {
+      "id": "misakino",
+      "sections": [
+        "ShiftCover",
+        "FirstNinety",
+        "TourPrep"
+      ]
+    }
+  ],
+  "files": {
+    "registry/v6/catalog.ts": "8a348b8906005cda0a2c7f4587003af892bd9c17ce13afe36b37c244e77e5b63",
+    "registry/v6/contract.ts": "fc5d17d03b7244dabfb468af28f8375b936d96f04604192357b6c1525a4c0771",
+    "registry/v6/rules.ts": "8d35b406eea181d374b656da53a79aae3734a0f8d407747e4b03fdca89a61c2f",
+    "registry/v6/Page.tsx": "b379aaf043cf850b6d979f820fdeb77dc9f393c9f9c4eec194c446acdf7831df",
+    "registry/v6/Elements.tsx": "047abac60c0ab4fea05adf4b55a3f6df6a15319c33836baeb7bb599e0816c7af",
+    "registry/v6/Tomachi.tsx": "28cec18c909fec6bfe19f5b2493326ca3ca7b61a46306e5bad626e060c99d8a9",
+    "registry/v6/Kasane.tsx": "ba332710d95d75caee02178f8dc29383fd477e507108ca284001a6cc25b40c1e",
+    "registry/v6/Misakino.tsx": "5675ea6ddcda9a1f374d7121612642df2bf8831eb5197eee2b78020a622cd595",
+    "registry/v6/styles/base.css": "c84e73a3e59b779c5e91c3b665f2a2b170e44595f076edbf7b41b930dd85d176",
+    "registry/v6/styles/tomachi.css": "e5e1028625bccf87a2a9e572ff788e9619eee6c5db93e5711349b8d96dde1982",
+    "registry/v6/styles/kasane.css": "e157cb49c1ce02f1fd4b9ecc13ebce356e94510e03fad7b46d64c184ea30ae67",
+    "registry/v6/styles/misakino.css": "9fa06401c74c85b2e50a08fec76fc1faca62654f042f27dd0ac672d9d20a0464",
+    "works/commissions/clients.ts": "bd5b45131e4133ca7010e626432d94024d2ba695b8c608030d149afc7ff9f4ba",
+    "works/commissions/terms.ts": "1679704db5c6ffc77d0f6451e4ce5af8a8ea33ec4085b015c4f7532cc93fcb3e",
+    "works/commissions/plans.json": "7f21537ae2f20f5e677eaf2cfcca3ac67e5fe9dcec2d6efebba1d9a7b1758910",
+    "works/commissions/screens/tomachi-desktop.jpg": "e7a419891fddca6b4c3f705f0d7beda3fce61a9f489a0e8f21fc01e44d83c4fe",
+    "works/commissions/screens/tomachi-mobile.jpg": "7baa6190662182a48dc5b0bf8984f2ee29379e8d9c9b48f04b6dece36548178b",
+    "works/commissions/screens/tomachi-action.jpg": "cd917db6e61594509ec53e06a9c31ac0eb85512ae3f2b00e80974693e6fd95f3",
+    "works/commissions/screens/kasane-desktop.jpg": "a1453dd56fa5cb3166348b808de18c37d0c8379d75284c10c3e954dc7cc79e3a",
+    "works/commissions/screens/kasane-mobile.jpg": "e7477307903d3db756ae427e487efe4f85f83b39b32f5b61532c4368fd55c1af",
+    "works/commissions/screens/kasane-action.jpg": "588b1efa2eb3ef4065c109d326f6f8e1bc3ae98a299748e9f21d7db30b27cfca",
+    "works/commissions/screens/misakino-desktop.jpg": "ee932969a354c360b7321562cf146c31822731897f6e199668e5dab6245b94cc",
+    "works/commissions/screens/misakino-mobile.jpg": "0517bdd1423f51c5bac192369c3c7eed99ddf7405e0923dc4f9b64329728667b",
+    "works/commissions/screens/misakino-action.jpg": "c92bd2f65c58a0b271ec1071c14ee9324d11e35881f76dae862e10e83e41694e",
+    "works/commissions/screens/DuskCover.jpg": "af288af9b783b4901694b9d31e213e396e42023c0ea4eda0975645eaf2e0e6c1",
+    "works/commissions/screens/ArrivalStory.jpg": "0d415c23e29c581c705f1be4883d4bda9e9b49c1f33370a348b56eb10d440811",
+    "works/commissions/screens/StayPlanner.jpg": "a06a4387ed9fdfc3e359929bf35965546a8c1cc5a669c9aa49de2461863d2d2e",
+    "works/commissions/screens/TradeCover.jpg": "34b34d03a750b013360079e20d0aed8efa66337dddf1a65f5e3f0f9afc5425d5",
+    "works/commissions/screens/CupRange.jpg": "254eb009722336fd33c9f6dee0c693d9e84804c78b590a77fea133566bed2a76",
+    "works/commissions/screens/SupplyQuote.jpg": "77adea62c6db12da058d49cd3a1fb8e6fc4cea7b8950c17698bea5200d2d4d3e",
+    "works/commissions/screens/ShiftCover.jpg": "e9cf84a95468d0c1fbb9ff726ff4a6cd050bdd53e41b1ee44dca27d1c62cb8ee",
+    "works/commissions/screens/FirstNinety.jpg": "151b17675882c096c010e9d4ca7680e4e9ae48fb74cc4724d2fc53f37b211130",
+    "works/commissions/screens/TourPrep.jpg": "a53adb1a81dba7e9c606e0a722665eef11b05f6eab145298bddfc21755ab03f8"
+  }
+}
