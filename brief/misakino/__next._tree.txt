@@ -1,0 +1,8 @@
+:HL["/portolan-studio/_next/static/chunks/071alcj09e_sq.css","style"]
+:HL["/portolan-studio/_next/static/chunks/2cf7d63os_bak.css","style"]
+:HL["/portolan-studio/mark.svg","image"]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"client","t":"d","k":"misakino","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"brief","h":262240,"c":"$Q3"}]]
+1:[["children",{"s":"(showcase)","h":262256,"c":"$Q2"}]]
+0:{"b":"rVYALdKj-3szifuspaShm","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

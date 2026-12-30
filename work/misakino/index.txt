@@ -1,0 +1,28 @@
+1:"$Sreact.fragment"
+2:"/portolan-studio/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:I[97367,["$2"],"OutletBoundary"]
+c:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$2"],"$e"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+14:I[68027,[],"default",1]
+5:X
+9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$La",[["$","script","script-0",{"src":"/portolan-studio/_next/static/chunks/02m32zvt9e-yl.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/portolan-studio/_next/static/chunks/1vqbqlz88zg5x.js","async":true,"nonce":"$undefined"}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":false,"v":null}}]]
+7:[["children",{"s":{"n":"client","t":"d","k":"misakino","s":[]},"h":131600,"d":{"r":["$","$1","c",{"children":[null,"$L8"]}],"p":false,"v":null},"c":"$Q9"}]]
+6:[["children",{"s":"work","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$5"},"c":"$Q7"}]]
+0:{"P":null,"c":["","work","misakino",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L13"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$14",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"rVYALdKj-3szifuspaShm"}
+:HL["/portolan-studio/commissions/base.css","style"]
+:HL["/portolan-studio/commissions/misakino.css","style"]
+5:C
+8:["$","html",null,{"lang":"ja","children":[["$","head",null,{"children":[["$","link",null,{"rel":"stylesheet","href":"/portolan-studio/commissions/base.css"}],["$","link",null,{"rel":"stylesheet","href":"/portolan-studio/commissions/misakino.css"}]]}],["$","body",null,{"className":"misakino","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]
+15:"/portolan-studio/_next/static/chunks/02m32zvt9e-yl.js"
+16:"/portolan-studio/_next/static/chunks/1vqbqlz88zg5x.js"
+17:I[56305,["$15","$16"],"CommissionPage"]
+a:["$","$L17",null,{"id":"misakino","plan":{"angle":"見学前に、働き始めてからの姿が分かる。","headline":["最初の90日を、","見てから決める。"],"lead":"農具をつくる、製造補助の仕事。","cta":"工場見学の準備","treatment":"暗い工場と炉の橙を生かした採用ポスター。日数を太く刻み、条件は飾らず作業日報のように並べる。","mobile":"熟練者の写真と注記を離さない。三つの期間は横スクロールなしで選べるようにして、見学日は二択にする。","choice":"火花の写真だけでは独り立ちの早さを誤解させる。入社後の検品と、応募せず見学できることを同じ画面で伝える。","omit":"応募や面接のボタンを置かず、見学を決める前に暑さや音、勤務時間を確かめられるようにする。","trial":"31日目の仕事と勤務条件を確認。4月21日を選び、音と暑さについて聞くメモを保存する。","blocks":[{"part":"ShiftCover","reason":"熟練者が写ることを明記し、初日から何を担当するのかに視線を移す。","evidence":[0],"photos":["forge-cover"]},{"part":"FirstNinety","reason":"入社後の期間を切り替えて担当の変化を知る。勤務条件は切り替えても隠さない。","evidence":[0,1],"photos":["forge","forge-detail"]},{"part":"TourPrep","reason":"仕事を読んで生まれた疑問と見学候補日をまとめる。見学後も応募の判断は本人に委ねる。","evidence":[2,0],"photos":[]}]}}]
+10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+18:I[27201,["$2"],"IconMark"]
+d:null
+13:[["$","title","0",{"children":"岬野鍛造所 ｜ 未経験者を対象にした工場見学と採用の案内（架空の制作例）"}],["$","meta","1",{"name":"description","content":"打つ姿だけでなく、検品から覚える最初の90日を見せる。"}],["$","meta","2",{"name":"referrer","content":"no-referrer"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","link","4",{"rel":"icon","href":"/portolan-studio/mark.svg"}],["$","$L18","5",{}]]

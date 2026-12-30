@@ -1,0 +1,28 @@
+1:"$Sreact.fragment"
+2:"/portolan-studio/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:I[97367,["$2"],"OutletBoundary"]
+c:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$2"],"$e"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+14:I[68027,[],"default",1]
+5:X
+9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$La",[["$","script","script-0",{"src":"/portolan-studio/_next/static/chunks/02m32zvt9e-yl.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/portolan-studio/_next/static/chunks/1vqbqlz88zg5x.js","async":true,"nonce":"$undefined"}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":false,"v":null}}]]
+7:[["children",{"s":{"n":"client","t":"d","k":"tomachi","s":[]},"h":131600,"d":{"r":["$","$1","c",{"children":[null,"$L8"]}],"p":false,"v":null},"c":"$Q9"}]]
+6:[["children",{"s":"work","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$5"},"c":"$Q7"}]]
+0:{"P":null,"c":["","work","tomachi",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L13"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$14",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"rVYALdKj-3szifuspaShm"}
+:HL["/portolan-studio/commissions/base.css","style"]
+:HL["/portolan-studio/commissions/tomachi.css","style"]
+5:C
+8:["$","html",null,{"lang":"ja","children":[["$","head",null,{"children":[["$","link",null,{"rel":"stylesheet","href":"/portolan-studio/commissions/base.css"}],["$","link",null,{"rel":"stylesheet","href":"/portolan-studio/commissions/tomachi.css"}]]}],["$","body",null,{"className":"tomachi","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]
+15:"/portolan-studio/_next/static/chunks/02m32zvt9e-yl.js"
+16:"/portolan-studio/_next/static/chunks/1vqbqlz88zg5x.js"
+17:I[56305,["$15","$16"],"CommissionPage"]
+a:["$","$L17",null,{"id":"tomachi","plan":{"angle":"「間に合う」と分かれば、金曜の夜も旅にできる。","headline":["金曜の夜を、","森でほどく。"],"lead":"20時42分着の電車に合わせて、お迎えに。","cta":"旅程と料金を確かめる","treatment":"夕暮れの空と灯りを一枚でつなぐ。ゆっくり読ませる明朝と、時刻を拾いやすい数字を使い分ける。","mobile":"木立の隙間にある夕景と右の棟を残す。時刻と「2名1泊」の単位は写真に埋もれない位置へ。","choice":"ふたりが同じ夜に出発できるかが決め手。部屋の設備より先に、お迎えに間に合う列車を伝える。","omit":"土曜への値引き誘導や、まだ空室と確認できない日付の予約ボタンは置かない。","trial":"21:18着が対象外と分かったら20:42着に変更。スープとパンを選び、2名39,600円の旅程を保存する。","blocks":[{"part":"DuskCover","reason":"夕暮れの一棟と駅着時刻を同時に見せ、仕事帰りの一泊を具体化する。","evidence":[0],"photos":["grove","gable"]},{"part":"ArrivalStory","reason":"遅い便で着いた夜から帰りの送迎までを順番に示し、夕食と朝の過ごし方が読めるようにする。","evidence":[1,2],"photos":["gable"]},{"part":"StayPlanner","reason":"帰りの送迎まで相談できるよう、選んだ便と食事、二人の合計を旅程メモにまとめる。","evidence":[0,1,2],"photos":[]}]}}]
+10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+18:I[27201,["$2"],"IconMark"]
+d:null
+13:[["$","title","0",{"children":"灯待 ｜ 金曜の一泊に絞った宿泊案内（架空の制作例）"}],["$","meta","1",{"name":"description","content":"夜の駅に迎えが来る。翌朝の支度まで、ふたり分を用意しておく。"}],["$","meta","2",{"name":"referrer","content":"no-referrer"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","link","4",{"rel":"icon","href":"/portolan-studio/mark.svg"}],["$","$L18","5",{}]]

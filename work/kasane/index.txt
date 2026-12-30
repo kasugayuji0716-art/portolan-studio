@@ -1,0 +1,28 @@
+1:"$Sreact.fragment"
+2:"/portolan-studio/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:I[97367,["$2"],"OutletBoundary"]
+c:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[97367,["$2"],"$e"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+14:I[68027,[],"default",1]
+5:X
+9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$La",[["$","script","script-0",{"src":"/portolan-studio/_next/static/chunks/02m32zvt9e-yl.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/portolan-studio/_next/static/chunks/1vqbqlz88zg5x.js","async":true,"nonce":"$undefined"}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":false,"v":null}}]]
+7:[["children",{"s":{"n":"client","t":"d","k":"kasane","s":[]},"h":131600,"d":{"r":["$","$1","c",{"children":[null,"$L8"]}],"p":false,"v":null},"c":"$Q9"}]]
+6:[["children",{"s":"work","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$5"},"c":"$Q7"}]]
+0:{"P":null,"c":["","work","kasane",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":"$L10"}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":"$L13"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$14",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"rVYALdKj-3szifuspaShm"}
+:HL["/portolan-studio/commissions/base.css","style"]
+:HL["/portolan-studio/commissions/kasane.css","style"]
+5:C
+8:["$","html",null,{"lang":"ja","children":[["$","head",null,{"children":[["$","link",null,{"rel":"stylesheet","href":"/portolan-studio/commissions/base.css"}],["$","link",null,{"rel":"stylesheet","href":"/portolan-studio/commissions/kasane.css"}]]}],["$","body",null,{"className":"kasane","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]
+15:"/portolan-studio/_next/static/chunks/02m32zvt9e-yl.js"
+16:"/portolan-studio/_next/static/chunks/1vqbqlz88zg5x.js"
+17:I[56305,["$15","$16"],"CommissionPage"]
+a:["$","$L17",null,{"id":"kasane","plan":{"angle":"導入を決める最後のひと押しは、一客割れた翌日の安心。","headline":["初回は12客から。","補充は1客から。"],"lead":"喫茶店のための、定番カップ。","cta":"仕入れ額を試算","treatment":"仕入れ台帳のような罫線と青い品番。白釉の凹凸を大きく見せ、容量と金額は桁が揃う太い数字で組む。","mobile":"上から品番、提供量、単価の順に揃える。数量の入力後に初回と補充の合計を一画面で見比べられるようにする。","choice":"焼き物の物語を先に置くと、紙のカタログと同じ誤解が残る。仕入れと買い足しの最小単位を同じ見出しで結ぶ。","omit":"まとめ買いを促す購入ボタンは置かない。正式な納期と発注は窯元に確認する前提で、稟議に必要な額だけ出す。","trial":"K-01を初回12客から13客に変更。送料が無料になり、初回22,880円と補充1客2,640円を同じメモで比較する。","blocks":[{"part":"TradeCover","reason":"12客と1客を一度に見せ、追加の一客を頼める条件も明記する。","evidence":[1,2],"photos":["bisque","steep","pale"]},{"part":"CupRange","reason":"店のレシピに合わせて選べるよう、満水容量とは別に一杯の目安を表示する。","evidence":[0],"photos":["bisque","steep","pale"]},{"part":"SupplyQuote","reason":"初回と補充で選択した同じ型の数量と送料を別々に保ち、両方の合計を持ち帰れるようにする。","evidence":[1,2],"photos":[]}]}}]
+10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+18:I[27201,["$2"],"IconMark"]
+d:null
+13:[["$","title","0",{"children":"かさね製陶 ｜ 小さな喫茶店のための仕入れカタログ（架空の制作例）"}],["$","meta","1",{"name":"description","content":"最初は同じ型を12客から。次は、割れた一客から。"}],["$","meta","2",{"name":"referrer","content":"no-referrer"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","link","4",{"rel":"icon","href":"/portolan-studio/mark.svg"}],["$","$L18","5",{}]]

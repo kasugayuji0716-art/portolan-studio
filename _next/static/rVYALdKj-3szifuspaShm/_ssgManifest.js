@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fbrief\u002F[client]","\u002Fdesign\u002F[brand]","\u002Flibrary\u002F[part]","\u002Flibrary\u002Fcategory\u002F[category]","\u002Flibrary\u002Fsection\u002F[section]","\u002Frecord\u002F[job]","\u002Fsites\u002F[...slug]","\u002Fwork\u002F[client]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

@@ -1,0 +1,707 @@
+body {
+  --paper: #f9f8f2;
+  --ink: #1b2e90;
+  --rule: #20399b51;
+  --text: #242c4f;
+  --gutter: clamp(36px, 4.9vw, 120px);
+}
+header,
+nav,
+.kasane-mark,
+.merch-info,
+.merch-info p,
+.trade-code,
+.range-intro,
+.cup-desc h3,
+.cup-desc button,
+.cup-desc button span,
+.counter,
+.counter label,
+.totals,
+.invoice-head,
+.breakdown dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  min-height: 94px;
+}
+.kasane-mark {
+  gap: 12px;
+}
+.kasane-mark > span {
+  font: 800 clamp(23px, 2.2vw, 40px)/1 Manrope;
+  letter-spacing: -0.065em;
+}
+.kasane-mark small {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-left: 6px;
+}
+nav {
+  gap: 40px;
+  font-size: 14px;
+  font-weight: 650;
+}
+nav a:last-child {
+  border: 1px solid;
+  min-height: 46px;
+  gap: 24px;
+  padding: 0 20px;
+  border-radius: 100px;
+}
+nav a:last-child:hover,
+.cup-desc button:hover,
+.cup-grid article[data-selected='true'] button {
+  background: var(--ink);
+  color: white;
+}
+.merch {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  min-height: clamp(595px, calc(91svh - 94px), 895px);
+  border-block: 1px solid var(--ink);
+  max-width: 2150px;
+  margin-inline: auto;
+}
+.merch-text {
+  align-self: center;
+  padding: clamp(50px, 6.5vw, 110px) 20px clamp(54px, 6.5vw, 110px)
+    max(var(--gutter), calc((100% - 750px) / 2));
+}
+.trade-code {
+  justify-content: flex-start;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+}
+.trade-code i {
+  width: 30px;
+  height: 1px;
+  background: currentColor;
+}
+.merch .trade-code i {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+}
+h1 {
+  font-size: clamp(32px, 4.24vw, 92px);
+  letter-spacing: -0.075em;
+  line-height: 1.48;
+  margin: 30px 0 28px;
+  font-weight: 750;
+}
+h1 span {
+  display: block;
+}
+h1 b {
+  font: 600 1.58em/0.94 Manrope;
+  letter-spacing: -0.075em;
+  padding-right: 0.057em;
+  vertical-align: -0.04em;
+}
+.merch-text > p,
+.range-intro p,
+.quote-input > p {
+  color: var(--text);
+  line-height: 2;
+  max-width: 28em;
+  letter-spacing: 0.015em;
+}
+.merch-text > p {
+  max-width: 29em;
+  font-size: clamp(14px, 1.13vw, 20px);
+  text-wrap: pretty;
+}
+.cta,
+.save button {
+  background: var(--ink);
+  color: white;
+  border-radius: 100px;
+  min-height: 56px;
+  font-weight: 600;
+}
+.cta {
+  margin-top: 38px;
+  gap: 48px;
+  padding-inline: 28px;
+}
+.cta:hover,
+.save button:enabled:hover {
+  background: #263db3;
+}
+.merch-cup {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid;
+  min-width: 0;
+}
+.merch-photo {
+  position: relative;
+  flex: 1;
+  background: #e3ddd3;
+}
+.merch-photo img {
+  position: absolute;
+  inset: 0;
+  object-position: 43% 50%;
+}
+.merch-photo span,
+.range-photo span {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  background: var(--paper);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.merch-info {
+  border-top: 1px solid;
+  gap: 15px;
+  padding: 17px clamp(24px, 3.2vw, 70px);
+}
+.merch-info p {
+  line-height: 1;
+  font-size: 16px;
+  font-weight: 640;
+}
+.merch-info b {
+  font-size: 18px;
+  margin-right: 15px;
+}
+.merch-info i {
+  height: 1em;
+  width: 1px;
+  background: currentColor;
+  margin-inline: 18px;
+}
+.merch-info small,
+.cup-desc h3 small {
+  font-size: 11px;
+  margin-left: 5px;
+}
+.range,
+.quote > .bound {
+  padding-block: clamp(75px, 8.4vw, 160px);
+}
+h2 {
+  font-size: clamp(33px, 3.6vw, 74px);
+  line-height: 1.42;
+  letter-spacing: -0.04em;
+}
+.range-intro {
+  align-items: flex-end;
+  margin: 22px 0 50px;
+  gap: 24px;
+}
+.cup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 44px);
+}
+.range-photo {
+  position: relative;
+  aspect-ratio: 1.42;
+}
+.range-photo span {
+  top: 14px;
+  left: 14px;
+  font-size: 12px;
+}
+.cup-desc {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.cup-grid article {
+  display: flex;
+  flex-direction: column;
+}
+.cup-desc p {
+  font-size: 14px;
+  color: var(--text);
+}
+.cup-desc p:first-child {
+  padding: 18px 0 6px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+}
+.cup-desc p:first-child span {
+  display: inline-block;
+  margin-left: 10px;
+}
+.cup-desc p:last-of-type {
+  font-size: 12px;
+  margin-bottom: 24px;
+}
+.cup-desc h3 {
+  font-size: clamp(23px, 2.1vw, 36px);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.cup-desc h3 span {
+  font-size: 18px;
+}
+.cup-desc button {
+  margin-top: auto;
+  border: 1px solid var(--ink);
+  padding-inline: 22px;
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 52px;
+  border-radius: 100px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.cup-desc button span {
+  gap: 8px;
+}
+.clay-note,
+.invoice > p,
+.quote-input > p.hint {
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 16px;
+  line-height: 1.8;
+}
+.quote {
+  background: #ecedf6;
+  border-block: 1px solid;
+  outline: none;
+}
+.quote > .bound {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(38px, 7vw, 115px);
+  max-width: 1200px;
+}
+.quote h2 {
+  margin: 19px 0;
+  font-size: clamp(32px, 3.1vw, 56px);
+}
+.quote-input > p.control-label {
+  margin: 25px 0 6px;
+  font-size: 13px;
+  font-weight: 650;
+}
+[role='group'] {
+  display: flex;
+  border: 1px solid;
+}
+[role='group'] button {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 48px;
+}
+[role='group'] button + button {
+  border-left: 1px solid var(--ink);
+}
+[role='group'] button:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.counter {
+  border: 1px solid;
+  border-top: none;
+}
+.counter button {
+  width: 56px;
+  height: 56px;
+}
+.counter button:disabled {
+  opacity: 0.4;
+}
+.counter button:enabled:hover {
+  background: #dcdff6;
+}
+.counter label {
+  gap: 8px;
+  font-weight: 700;
+}
+.counter input {
+  min-height: 48px;
+  text-align: center;
+  width: 4em;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  appearance: textfield;
+}
+.counter input::-webkit-inner-spin-button,
+.counter input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.quote-input p.invalid,
+.amount-error {
+  color: #9f3321;
+  font-size: 13px;
+  font-weight: 650;
+  margin-top: 10px;
+  gap: 8px;
+}
+.amount-error {
+  margin: 0 0 8px;
+}
+.invoice {
+  padding: clamp(22px, 3vw, 60px);
+  align-self: center;
+  background: var(--paper);
+  border: 1px solid;
+}
+.invoice-head {
+  justify-content: flex-start;
+  gap: 20px;
+  font-size: 14px;
+}
+.invoice-head img {
+  width: 90px;
+  height: 80px;
+}
+.invoice-head b {
+  font-size: 18px;
+}
+.totals {
+  margin: 28px 0;
+  padding-block: 22px;
+  border-block: 1px solid;
+}
+.totals > div {
+  flex: 1;
+}
+.totals > div + div {
+  padding-left: 8%;
+  border-left: 1px solid var(--rule);
+}
+.totals small {
+  font-size: 13px;
+  font-weight: 630;
+}
+.totals strong {
+  display: block;
+  margin-top: 6px;
+  font:
+    700 clamp(22px, 2.35vw, 40px)/1.3 Manrope,
+    var(--sans);
+  letter-spacing: -0.045em;
+}
+.breakdown {
+  margin-bottom: 26px;
+  color: var(--text);
+  font-size: 14px;
+}
+.breakdown h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.breakdown h3 small {
+  font-weight: 500;
+}
+.breakdown dl div {
+  padding: 3px 0;
+}
+@media (max-width: 1140px) {
+  .merch-info p {
+    font-size: 14px;
+  }
+  .merch-info b {
+    font-size: 16px;
+    margin-right: 12px;
+  }
+  .merch-info small,
+  .merch-info i {
+    display: none;
+  }
+  .merch-info p span {
+    margin-right: 10px;
+  }
+  .merch-info .pager {
+    gap: 8px;
+  }
+  .merch-info .pager span {
+    gap: 6px;
+  }
+  .merch-info .pager i {
+    display: block;
+    width: 14px;
+  }
+  .merch-info {
+    padding-inline: 18px;
+  }
+  .range-intro p {
+    font-size: 14px;
+  }
+  .quote > .bound {
+    gap: 32px;
+  }
+}
+@media (max-width: 900px) {
+  body {
+    --gutter: 4vw;
+  }
+  .merch {
+    min-height: 540px;
+  }
+  .merch-info .pager span {
+    display: none;
+  }
+  .merch-info p {
+    font-size: 13px;
+  }
+  .merch-info b {
+    font-size: 14px;
+  }
+  .quote > .bound {
+    grid-template-columns: 1fr 1.04fr;
+    gap: 24px;
+  }
+  .quote-input p {
+    font-size: 14px;
+  }
+  .cup-desc h3 {
+    font-size: 20px;
+  }
+  .cup-desc h3 span {
+    font-size: 16px;
+  }
+  .cup-desc h3 small {
+    display: none;
+  }
+  .cup-desc p {
+    font-size: 13px;
+  }
+  .invoice {
+    padding: 24px;
+  }
+  .invoice-head {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .invoice-head img {
+    width: 70px;
+    height: 70px;
+  }
+  .totals > div + div {
+    padding-left: 6%;
+  }
+  .range-intro p {
+    max-width: 24em;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    --gutter: 5.5vw;
+  }
+  header {
+    min-height: 70px;
+  }
+  .kasane-mark {
+    gap: 8px;
+  }
+  .kasane-mark svg {
+    width: 32px;
+  }
+  .kasane-mark span {
+    font-size: 22px;
+  }
+  .kasane-mark small,
+  nav a:first-child {
+    display: none;
+  }
+  nav a:last-child {
+    gap: 10px;
+    padding-inline: 14px;
+    font-size: 12px;
+  }
+  .merch {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .merch-text {
+    padding: 40px var(--gutter) 36px;
+    width: 100%;
+  }
+  .trade-code {
+    font-size: 12px;
+    gap: 10px;
+  }
+  h1 {
+    font-size: clamp(31px, 8.55vw, 54px);
+    margin: 18px 0;
+    line-height: 1.4;
+  }
+  .merch-text > p {
+    max-width: 34em;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .cta {
+    margin-top: 22px;
+    min-height: 48px;
+    font-size: 13px;
+    gap: 32px;
+    padding-inline: 22px;
+  }
+  .merch-cup {
+    border: none;
+  }
+  .merch-photo {
+    flex: none;
+    aspect-ratio: 1.52;
+  }
+  .merch-photo span {
+    top: 16px;
+    left: var(--gutter);
+    font-size: 12px;
+  }
+  .merch-info {
+    padding: 12px var(--gutter);
+  }
+  .merch-info .pager {
+    gap: 8px;
+  }
+  .merch-info .pager span {
+    display: flex;
+    font-size: 12px;
+  }
+  .range,
+  .quote > .bound {
+    padding-block: 55px;
+  }
+  .range-intro {
+    display: block;
+    margin: 15px 0 30px;
+  }
+  .range-intro p {
+    margin-top: 14px;
+  }
+  .cup-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .cup-desc h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+  .cup-desc h3 small,
+  .merch-info small {
+    display: inline;
+  }
+  .cup-desc p:last-of-type {
+    margin-bottom: 16px;
+  }
+  .quote > .bound {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .quote h2 {
+    margin: 15px 0;
+  }
+  .quote-input p br,
+  .range-intro p br {
+    display: none;
+  }
+  .invoice {
+    padding: 6vw;
+  }
+  .totals strong {
+    font-size: clamp(22px, 6.5vw, 40px);
+  }
+  .invoice-head b {
+    font-size: 16px;
+  }
+  .totals {
+    margin: 20px 0;
+    padding: 15px 0;
+  }
+}
+@media (max-width: 400px) {
+  .merch-info .pager span,
+  .merch-info small {
+    display: none;
+  }
+  .merch-info p {
+    font-size: 13px;
+  }
+  .kasane-mark span {
+    font-size: 20px;
+  }
+  .kasane-mark svg {
+    width: 30px;
+  }
+  nav a:last-child {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .merch-text {
+    padding-block: 30px;
+  }
+  .merch-text > p {
+    font-size: 13px;
+  }
+  .merch-info {
+    gap: 6px;
+  }
+  .merch-info b {
+    margin-right: 6px;
+  }
+  .merch-info p span {
+    margin-right: 6px;
+  }
+  .invoice-head {
+    font-size: 11px;
+  }
+  .invoice-head img {
+    width: 56px;
+    height: 56px;
+  }
+  .totals > div + div {
+    padding-left: 4%;
+  }
+  .totals small {
+    font-size: 12px;
+  }
+  [role='group'] button {
+    font-size: 13px;
+  }
+}
+.supply-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 42px;
+}
+.supply-notes details {
+  border-block: 1px solid var(--rule);
+  padding-block: 4px;
+}
+.supply-notes p {
+  color: var(--text);
+}
+@media (max-width: 760px) {
+  .supply-notes {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 26px;
+  }
+  .supply-notes details + details {
+    border-top: none;
+  }
+  .supply-notes summary {
+    font-size: 13px;
+  }
+}
