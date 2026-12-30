@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6.3-astra",
+  "origin": "session",
+  "sourceCommit": "150b715b0263f000d7d41adfc0d1f4ba9156f5cd",
+  "part": {
+    "id": "CourseCompare",
+    "name": "予算と時間でコースを比較",
+    "source": ["route", "MorningWalk"],
+    "file": "CourseCompare.tsx",
+    "from": "new",
+    "inside": ["Pair", "Stop"],
+    "needs": ["context", "plan", "choices"],
+    "usedBy": ["Campaign"],
+    "reason": "午前コースは決まった二軒だけを扱う。午後の時刻表、予算、目的から組み合わせを抽出して、歩く時間で並べられる新しい部品が必要になった。",
+    "contract": "満席・移動不足・予算超過の候補を除く。途中で予定が衝突したときは元のプランを変えない。該当なしなら別の回を案内する。"
+  }
+}

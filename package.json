@@ -36,7 +36,10 @@
     "yard:rebuild": "tsx tools/yard/fetch.ts",
     "yard:prompt": "tsx tools/yard/afternoon.ts --prompt",
     "yard:generate": "tsx tools/yard/afternoon.ts --generate",
-    "yard:apply": "tsx tools/yard/afternoon.ts"
+    "yard:apply": "tsx tools/yard/afternoon.ts",
+    "yard:promote": "tsx tools/yard/promote.ts",
+    "yard:feature-check": "tsx tools/yard/inspect-feature.ts",
+    "yard:feature-compare": "npm run yard:promote && tsx tools/yard/replay-feature.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

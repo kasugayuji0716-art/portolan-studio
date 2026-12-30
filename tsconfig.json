@@ -18,6 +18,8 @@
     "src",
     "registry/src",
     "registry/v3",
+    "registry/v3.1/**/*.tsx",
+    "registry/v3.1/**/*.ts",
     "scripts",
     "server",
     "tests",

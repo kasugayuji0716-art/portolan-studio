@@ -1,0 +1,46 @@
+{
+  "version": "3.1.0",
+  "base": {
+    "revision": "65065c38eae6675f7149bf10151fff9f14559ed8",
+    "digest": "d9f35b2134e71ea5ac758227ba6a57ba10fe9e4dd263a2169b6143191be18223"
+  },
+  "model": "gpt-6.3-astra",
+  "origin": "session",
+  "sourceCommit": "150b715b0263f000d7d41adfc0d1f4ba9156f5cd",
+  "part": {
+    "id": "CourseCompare",
+    "name": "予算と時間でコースを比較",
+    "source": [
+      "route",
+      "MorningWalk"
+    ],
+    "file": "CourseCompare.tsx",
+    "from": "new",
+    "inside": [
+      "Pair",
+      "Stop"
+    ],
+    "needs": [
+      "context",
+      "plan",
+      "choices"
+    ],
+    "usedBy": [
+      "Campaign"
+    ],
+    "reason": "午前コースは決まった二軒だけを扱う。午後の時刻表、予算、目的から組み合わせを抽出して、歩く時間で並べられる新しい部品が必要になった。",
+    "contract": "満席・移動不足・予算超過の候補を除く。途中で予定が衝突したときは元のプランを変えない。該当なしなら別の回を案内する。"
+  },
+  "uses": [
+    "YardHeader",
+    "FieldGuide",
+    "YardFooter",
+    "PlanSheet",
+    "VisitDetails"
+  ],
+  "files": {
+    "CourseCompare.tsx": "9603aaae6a2f5d02311e0185e3d38510514b805e12d36a0fa59d478eb10ed4ca",
+    "choices.ts": "d9b482188ec8aa34cd3f1dde8e95a68a01c0fbb8df79f1243349c787d9c75f8f",
+    "compare.css": "cb9489190b59d36683ce43ccd42bef77ffa82ad45ef814388abd282b09eed2c7"
+  }
+}
