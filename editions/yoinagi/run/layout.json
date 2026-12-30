@@ -1,0 +1,45 @@
+{
+  "browser": "159.0.8154.113",
+  "widths": [
+    {
+      "width": 1440,
+      "height": 4990,
+      "controls": 8,
+      "images": 7,
+      "issues": [],
+      "pngSha256": "61a77b84310fae120a115300df361f08e116fc1eebbaa1c2e358765af8a69e83"
+    },
+    {
+      "width": 390,
+      "height": 5329,
+      "controls": 8,
+      "images": 7,
+      "issues": [],
+      "pngSha256": "84a692c17907f1ed3bdf074410337ac7dc2e900f8b4411511de001e4b1459dbc"
+    },
+    {
+      "width": 320,
+      "height": 5205,
+      "controls": 8,
+      "images": 7,
+      "issues": [],
+      "pngSha256": "4a5a3f0e950cb2031900178b1ac603528b467d6396250eec9ddca5347bf2a886"
+    },
+    {
+      "width": 768,
+      "height": 4337,
+      "controls": 8,
+      "images": 7,
+      "issues": [],
+      "pngSha256": "ae0b3c5bd8d19bc2a3e755345287412b97add7db1703774bbf3231332bb2e3d7"
+    },
+    {
+      "width": 1024,
+      "height": 4197,
+      "controls": 8,
+      "images": 7,
+      "issues": [],
+      "pngSha256": "383b6b656b6a757f71a9bcae8f2f4f5527ea7b939f978071affc3631aaa58e91"
+    }
+  ]
+}

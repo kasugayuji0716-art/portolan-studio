@@ -26,7 +26,9 @@
     "edition:finish": "tsx tools/edition/finish.ts",
     "edition:check": "tsx tools/edition/inspect.ts",
     "edition:divide": "tsx tools/edition/divide.ts",
-    "edition:extract": "tsx tools/edition/register.ts"
+    "edition:extract": "tsx tools/edition/register.ts",
+    "edition:reuse": "tsx tools/edition/commission.ts",
+    "edition:rebuild": "tsx tools/edition/build.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

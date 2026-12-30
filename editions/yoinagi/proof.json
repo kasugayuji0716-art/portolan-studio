@@ -1,0 +1,22 @@
+{
+  "registrySha256": "559905686fcc3dc2b16b621d89417e2c1dbfe9999d1a5f75bf66ddb495218655",
+  "compositionSha256": "d4d7494f435618b98c56436f9b7f67479b8e887d35ce0d7f73345bcbbf976509",
+  "parts": [
+    "scene-carousel",
+    "landscape-introduction",
+    "paired-comparison",
+    "visitor-information"
+  ],
+  "changed": 97,
+  "files": {
+    "index.html": "66e629f404e5a68f38470fbd84bf0a20da535cf9fc3e416c01d7cea90e37835f",
+    "style.css": "63a0f3032a742e42d9aaebb9d285bfb6f5cb71504b23d9abd7ec88168595142e",
+    "reader.js": "78ac876a29e52a73b8edc99f82d1733f21a2ee616eb7fa39940217bcf864de65",
+    "media/yoi.webp": "f457a070dbc7e9276d84045a742f5b7e8bb16243f9ee618456dd985a4493ecbe",
+    "media/kiri.webp": "6b6f5c50c61def9097c99fc2264c66ee93b98973ac5ac8b40289de7377423adc",
+    "media/cha.webp": "75f7399dd30fce4bbee8267496968c33fb54213e2894c9cf7c49bdb4f4d8a7c1",
+    "media/ura.webp": "d1c3b8abb5d32397dd57568f74bf860d70e90e64fec890fdfa151111789eb7f1",
+    "media/nami.webp": "a402608bcffe833d5b0f2c00dcfdc9ee538025a175d93cfdd69128278ef7a051",
+    "media/akari.webp": "a1fdbe4d67255de3a2ad374a5f5851b694951da3bee60090ec5ac78c169b512d"
+  }
+}
