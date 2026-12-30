@@ -184,7 +184,7 @@ export async function extract() {
     }
   })
   const index = {
-    version: '3.0.0',
+    version: '3.0.1',
     sourceCommit: design.sourceCommit,
     model: design.model,
     origin: design.origin,

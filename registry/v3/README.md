@@ -1,6 +1,6 @@
 # Portolan Library 3　動作を含むReact部品
 
-[OPEN YARD の完成時点](https://github.com/kasugayuji0716-art/portolan-studio/tree/094beca9ea31a234b65a3d985fc5128b35fe6b28/works/open-yard/production) から、[Astra 6.3 が決めた境界](../../works/open-yard/inputs/division.json) で10個の部品を切り出しました。表示のまとまりだけで分けると、日程判定や選択中の状態がページごとに食い違います。そこで、操作の意味と守る条件を [台帳](index.json) に残し、部品全体から [状態](context.tsx) と [時刻の判定](plan.ts) を共有します。
+[OPEN YARD の完成時点](https://github.com/kasugayuji0716-art/portolan-studio/tree/8a5aff83ae6b1f88a343bc453043755ae2f7f3e6/works/open-yard/production) から、[Astra 6.3 が決めた境界](../../works/open-yard/inputs/division.json) で10個の部品を切り出しました。表示のまとまりだけで分けると、日程判定や選択中の状態がページごとに食い違います。そこで、操作の意味と守る条件を [台帳](index.json) に残し、部品全体から [状態](context.tsx) と [時刻の判定](plan.ts) を共有します。
 
 | 実装 | 元にした考え方 | 再利用時の条件 |
 | --- | --- | --- |

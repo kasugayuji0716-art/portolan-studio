@@ -1,7 +1,7 @@
 {
   "model": "gpt-6.3-astra",
   "origin": "session",
-  "sourceCommit": "094beca9ea31a234b65a3d985fc5128b35fe6b28",
+  "sourceCommit": "8a5aff83ae6b1f88a343bc453043755ae2f7f3e6",
   "decision": "金工からガラスへ移れることを完成ページで確認してから、単独で差し替えられる動作を部品として切り出す。時刻の判定は一か所で共有し、見た目の規則と一緒に版を固定する。",
   "extras": [
     {

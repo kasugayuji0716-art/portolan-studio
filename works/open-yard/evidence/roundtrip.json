@@ -1,6 +1,6 @@
 {
-  "workSha256": "b1785902ca2f967643b7ded0135f0f8411e1b65f29a22d83ef160a8676f063e0",
-  "registrySha256": "d9f35b2134e71ea5ac758227ba6a57ba10fe9e4dd263a2169b6143191be18223",
+  "workSha256": "3a896880e6a6502cfb6adca26339416f63744c2c3621ee6a82c955bd3f7009f9",
+  "registrySha256": "60c7d106a6a7d360fe70139763ccb11e7eb5de8bba3a2b150a168998d524d540",
   "htmlWithoutBundleName": {
     "index.html": "5146b754cad5ed972f1614e33684e33b31446bcfbaefe59665d0e9fe38c656ee",
     "guide/index.html": "a499ab331564fc5c85066342ce8230b61203e8aee0668479cf1cf4f6acbfe728"
@@ -8,11 +8,11 @@
   "resources": [
     {
       "css": "design-fb1f4907e2.css",
-      "js": "reader-da4e27229e.js"
+      "js": "reader-692598f647.js"
     },
     {
       "css": "design-fb1f4907e2.css",
-      "js": "reader-473d5c6bdd.js"
+      "js": "reader-9c1689875a.js"
     }
   ],
   "browser": "159.0.8154.113",
